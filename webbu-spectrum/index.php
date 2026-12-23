@@ -29,8 +29,13 @@ function wb_catalog($key,$label,$home){
     while($query->have_posts()){
         $query->the_post();
         echo '<a class="card" href="'.esc_url(wb_url(get_the_ID())).'">';
-        if($key==='products'||has_post_thumbnail()) wb_picture();
-        echo '<div><small>'.($key==='news'?esc_html(get_the_date('d.m.Y')):wb_t('Thiết bị phân tích','분석 장비')).'</small><h3>'.esc_html(wb_title(get_the_ID())).' ↗</h3></div></a>';
+        if(has_post_thumbnail()) wb_picture();
+        elseif($key==='products'){
+            $codes=['d1'=>'XRF','d2'=>'OES','d3'=>'ICP-MS'];
+            $sample=get_post_meta(get_the_ID(),'_wb_sample',true);
+            if(isset($codes[$sample])) echo '<span class="code">'.$codes[$sample].'</span>';
+        }
+        echo '<div><small>'.($key==='news'?esc_html(get_the_date('d.m.Y')):wb_t('Thiết bị phân tích','분석 장비')).'</small><h3>'.esc_html(wb_title(get_the_ID())).' →</h3></div></a>';
     }
     wp_reset_postdata();
     echo '</div>';
@@ -71,7 +76,7 @@ elseif(is_singular()&&have_posts()){
     <?php wb_picture(true); ?></section>
     <?php foreach(['products','news'] as $key) wb_catalog($key,$menu[$key],true);
     $video=get_theme_mod('wb_movie')?wp_get_attachment_url(get_theme_mod('wb_movie')):false;
-    if(!$video&&get_option('wb_demo')) $video=get_theme_file_uri('demo.mp4');
+    if(!$video&&get_option('wb_demo')&&!get_theme_mod('wb_hide_demo')) $video=get_theme_file_uri('demo.mp4');
     if($video) echo '<details><summary>▷ &nbsp; '.wb_t('Video giới thiệu','소개 영상').'</summary><video controls playsinline preload="none" src="'.esc_url($video).'"></video></details>';
     } else {
         echo '<article><h1>'.esc_html(wb_title($id)).'</h1>';

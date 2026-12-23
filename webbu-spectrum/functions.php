@@ -48,6 +48,8 @@ add_filter('document_title_parts',function($parts){
 });
 add_action('customize_register',function($c){
     $c->add_section('wb',['title'=>'Web Bư · Logo và liên hệ','priority'=>10]);
+    $c->add_setting('wb_hide_demo',['sanitize_callback'=>'absint']);
+    $c->add_control('wb_hide_demo',['section'=>'wb','type'=>'checkbox','label'=>'Ẩn video mẫu']);
     foreach(['brand'=>'Logo hãng','company'=>'Logo công ty','hero'=>'Ảnh đầu trang','movie'=>'Video MP4','phone'=>'Điện thoại','zalo'=>'Số Zalo','email'=>'Email','vi'=>'Địa chỉ VI','ko'=>'Địa chỉ KO'] as $key=>$label){
         $media=in_array($key,['brand','company','hero','movie'],true);
         $id='wb_'.$key;

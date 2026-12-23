@@ -1,0 +1,9 @@
+# Nhật ký 23/12/2026
+
+- Đọc dfspectrometer.com, chọn nhóm thiết bị, tin và liên hệ. Giới hạn menu ở bốn trang. Không có thương mại điện tử.
+- Build và cài 20 kỹ năng từ WordPress/agent-skills tại e6d9f2b vào .codex/skills của dự án. Giấy phép tại .codex/LICENSE.
+- Tạo bộ khởi tạo theo yêu cầu, lưu ID trong wb_pages, tránh sửa nội dung cũ. Dùng chung một bài cho VI và KO. Phiên bản này chưa tự dịch.
+- Tạo ảnh minh họa, video mẫu và nhãn dòng máy. Tránh lặp một ảnh đại diện cho nhiều máy khác nhau. Cho phép ẩn video.
+- Thử trên WordPress Playground PHP 8.3. Đăng nhập, mở Giao diện → Web Bư, gửi form tạo mẫu. Trang chủ mới, bốn mục ở cả hai ngôn ngữ và liên kết chi tiết sản phẩm, tin đầu tiên trả HTTP 200.
+- Chưa đo tốc độ trên hosting thực, chưa kiểm tra cuộc gọi thật. Chưa có file logo chính thức. Kho Git cục bộ chưa kết nối remote.
+- Kiểm tra Chromium ở 375 và 1200 px, không tràn ngang. Preview dùng HTML trang chủ, CSS và ảnh local, bỏ thanh quản trị.

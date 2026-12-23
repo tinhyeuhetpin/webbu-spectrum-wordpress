@@ -63,3 +63,6 @@ aside{right:4px;bottom:5%}
 aside a{width:40px;height:40px}
 body:has(aside a) main{padding-right:26px}
 }
+.code{display:flex;align-items:center;justify-content:center;height:130px;font:bold 34px Arial;letter-spacing:2px;color:#135272;background:repeating-linear-gradient(110deg,transparent 0 13px,#ffffff55 14px 15px),#e4f1f7}
+.card:nth-child(2) .code{background-color:#daf3ef;color:#07685e}
+.card:nth-child(3) .code{background-color:#e9ecf5;color:#324579}
