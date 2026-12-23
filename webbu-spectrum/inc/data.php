@@ -24,10 +24,19 @@ function wb_sections(){
     ];
 }
 function wb_get($key,$default=''){
-    $option='wbc_global_wbc_'.$key;
+    static $options;
     if(get_option('wbc_schema') && function_exists('wbc_acf') && wbc_acf()){
-        $value=get_option($option,null);
-        if($value!==null) return $value;
+        if(!isset($options)){
+            $options=[];
+            foreach(array_merge(wbc_shared(),['vi','ko','hours_vi','hours_ko','intro_vi','intro_ko']) as $name){
+                $options[$name]='wbc_global_wbc_'.$name;
+            }
+            if(function_exists('wp_prime_option_caches')) wp_prime_option_caches(array_values($options));
+        }
+        if(isset($options[$key])){
+            $value=get_option($options[$key],null);
+            if($value!==null) return $value;
+        }
     }
     return get_theme_mod('wb_'.$key,$default);
 }

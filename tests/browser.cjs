@@ -46,13 +46,14 @@ for(let [url,name] of [['vi/san-pham/','05-product-list'],['vi/tin-tuc/','07-new
 if(!process.env.WB_QA_KEY)return
 await go('wp-login.php')
 await p.fill('#user_login','tester');await p.fill('#user_pass',fs.readFileSync(process.env.WB_QA_KEY,'utf8'));await p.click('#wp-submit')
+await p.waitForLoadState('load')
 for(let [url,name] of [['admin.php?page=wb','11-admin-overview'],['admin.php?page=wb-general','12-admin-general-settings'],['edit-tags.php?taxonomy=wb_product_category&post_type=wb_device','18-admin-categories'],['admin.php?page=mlang','19-admin-polylang'],['admin.php?page=wb-upgrade','20-admin-migration']]){
  await go('wp-admin/'+url);console.log(name,await p.title())
  await shot(name,false)
 }
 for(let [id,groups] of [[process.env.WB_HOME||7,{'slides':'13-admin-banner','blocks':'14-admin-homepage'}],[process.env.WB_DEVICE||11,{'model':'15-admin-product','gallery':'16-admin-gallery','specs':'17-admin-specifications'}]]){
  await go('wp-admin/post.php?post='+id+'&action=edit')
- await p.waitForTimeout(2000)
+ await p.waitForTimeout(5000)
  await p.keyboard.press('Escape')
  const splitter=p.locator('[role=separator][aria-label="Drag to resize"]')
  if(await splitter.count()){

@@ -66,7 +66,8 @@ function wb_video($block=[]){
     $url=(wb_get('movie')?wp_get_attachment_url(absint(wb_get('movie'))):false)?:(!wb_get('hide_demo')?get_theme_file_uri('demo.mp4'):'');
     if(isset($block['url'])) $url=$block['url'];
     if(!empty($block['movie'])) $url=wp_get_attachment_url($block['movie']);
-    $embed=preg_match('~^https?://(?:www\.|m\.)?(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})~',$block['youtube']??wb_get('youtube'),$m);
+    $video=!empty($block['youtube'])?$block['youtube']:(isset($block['url'])||!empty($block['movie'])?'':wb_get('youtube'));
+    $embed=preg_match('~^https?://(?:www\.|m\.)?(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})~',$video,$m);
     if(!$embed&&!$url) return;
     echo '<button class="player" aria-label="'.wb_t('Mở video','영상 열기').'" data-'.($embed?'youtube="'.$m[1]:'mp4="'.esc_url($url)).'">';
     wb_pic('poster','Video',($block['image']??0)?:wb_get('poster'));wb_icon('play');echo '</button>';
