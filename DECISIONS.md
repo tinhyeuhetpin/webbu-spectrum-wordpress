@@ -7,3 +7,7 @@
 
 ## WB-003 · 23/12/2026
 Dùng Core đăng ký dữ liệu độc lập theme. Chọn ACF PHP với tên wbc_* riêng để bảo toàn meta v2. Tách từng Page bằng Polylang, dùng chung logo, đồng bộ model, thương hiệu, gallery. Không đồng bộ bảng theo chỉ số. Cấu hình dịch chung dùng hai ô VI/KO. Tạm chuyển hướng 302 và giữ prefix thiet-bi, bai-viet để tránh xung đột slug Page. Chỉ ghi trên bản sao, backup SQLite, rollback mềm bảo vệ bài đã sửa.
+
+## WB-004 · 23/12/2026
+
+Giữ nguyên schema nền 2.1.0 và hai thư mục kỹ thuật để nhận ZIP thay thế. Thêm trường theo ID trang hoặc term. Không đồng bộ lựa chọn VI và KO sau khi tạo. Thứ tự nhóm chính theo sort, tên rồi ID. Giữ selected cũ, chỉ nâng cấp sau khi xem trước và xác nhận. Không thay tên riêng hay chạy thay thế toàn database.

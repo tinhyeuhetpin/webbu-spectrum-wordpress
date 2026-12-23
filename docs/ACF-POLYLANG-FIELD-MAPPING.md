@@ -1,3 +1,19 @@
+# Bổ sung 2.2.0
+
+Giữ 14 nhóm, dùng nguyên key field_wbc_root_blocks và layout_wbc_* trên hai Page đã liên kết. Bảng 2.1 bên dưới là hồ sơ cũ. Cấu hình mới thay phần selected của tin và bỏ điều khiển ảnh chung không dùng của groups, products, news. Không xóa meta ảnh cũ khi nâng cấp.
+
+| Nơi lưu | Trường | Quy tắc |
+|---|---|---|
+|Term wb_product_category|wbc_short_label, wbc_show_label, wbc_display_title, wbc_short_description|Theo ID term, độc lập VI/KO. Chỉ dự phòng nhãn mẫu nếu chưa từng lưu|
+|Term|wbc_picture, wbc_banner, wbc_sort, wbc_visible|Tái sử dụng key cũ, visible chỉ cho nhóm tự động|
+|groups|enabled, title, body, selection_mode, show_labels, show_descriptions, show_empty_categories, desktop_columns|Bật, tiêu đề, mô tả dùng trường có sẵn|
+|groups.cards|category, enabled, short_label, display_title, short_description, image, label_mode|Repeater, taxonomy chọn ID đơn. Không gán term cho Page|
+|products|selection_mode, selected, count, fill|Relationship ID wb_device, sắp theo lựa chọn nếu thủ công|
+|news|featured_news, secondary_mode, secondary_news, secondary_count, fill|Post Object ID và Relationship ID wb_news. selected được giữ cho 2.1, ẩn trong trình sửa|
+|news|show_date, show_topic, show_excerpt, view_all_label|Thiết lập riêng của trang|
+
+Key trường con là field_wbc_block_ + tên layout + dấu gạch dưới + tên trường. Trường trong repeater thêm cards_ trước tên. Bố cục copy_once khi tạo bản dịch, chỉnh từng trang sau đó. Không bật đồng bộ toàn bộ custom fields. Lựa chọn sai ngôn ngữ không được hiển thị. Giữ sync model, hãng, gallery như bản 2.1.
+
 # Ma trận ACF và Polylang 2.1.0
 
 Các key con dùng đường dẫn logic. Với Options, chế độ dịch Polylang trong định nghĩa không quyết định lưu trữ. Các trường dùng chung có một giá trị, trường dịch có hai tên riêng. Bài dịch sẵn không bị thay bằng bản sao mới. Giá trị kỹ thuật và tên dòng độc lập, không ghép theo chỉ số.

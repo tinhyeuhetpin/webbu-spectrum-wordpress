@@ -1,26 +1,18 @@
-# Hướng dẫn biên tập 2.1.0
+# Quản trị MaxLab 2.2.0
 
-## Thiết lập chung
+## Mở đúng trang
 
-Trong Web Bư → Tổng quan, kiểm tra trạng thái plugin và bản dịch. Tại Cài đặt chung, nhập tên công ty và tên ngắn. Mở Logo và nhận diện, chọn ảnh từ thư viện cho hai logo sáng và hai logo tối. Đặt chiều cao desktop, mobile và khoảng cách. Bấm Lưu thay đổi. Để đổi favicon, mở Cài đặt → Tổng quan → Biểu tượng trang.
+Vào MaxLab → Nội dung trang chủ → VI hoặc KO. Trong trình soạn trang, mở Meta Boxes ở cạnh dưới nếu đang thu gọn, kéo thanh phân cách lên. Tìm MaxLab — Homepage → Bố cục trang chủ. Bấm Lưu hoặc Cập nhật ở góc trên sau khi chỉnh. Mở trang ngoài bằng cửa sổ riêng và kiểm tra đúng ngôn ngữ.
 
-Trong Liên hệ, nhập hotline, Zalo, email, URL bản đồ, mạng xã hội và các ô địa chỉ, giờ làm việc VI và KO riêng. Bỏ trống kênh chưa xác nhận. Các công tắc ẩn chỉ áp dụng cho nút nổi. Ở Chân trang, nhập lời giới thiệu theo từng ngôn ngữ.
+- Kéo tiêu đề khối để đổi vị trí. Mỗi loại dùng một lần. Tắt Hiển thị để giữ dữ liệu nhưng ẩn khối.
+- Trong Danh mục sản phẩm, chọn tự động hoặc thủ công. Xem [cách đổi XRF và tùy chỉnh thẻ](CATEGORY-GUIDE.md).
+- Trong Sản phẩm nổi bật, chọn thủ công rồi tìm sản phẩm và kéo các mục đã chọn để đổi vị trí. Đặt số lượng từ 1 đến 48. Tắt tự bù nếu chỉ muốn hiện đúng danh sách. Tự động ưu tiên sản phẩm đánh dấu Nổi bật theo số ưu tiên, thứ tự, ngày mới và ID giảm dần. Bật tự bù để lấy thêm sản phẩm mới nhất.
+- Trong Tin tức và hoạt động, chọn bài lớn bên trái và bài phụ bên phải. Xem [hướng dẫn tin](FEATURED-NEWS-GUIDE.md).
+- Trong Banner, chọn ảnh desktop và mobile, tiêu đề, nút, liên kết, độ phủ. Video theo khối ưu tiên tệp hoặc YouTube riêng.
+- Trong Logo và nhận diện, chọn riêng logo DFAIC và công ty, cả bản nền tối. Cài đặt chung quản lý tên đầy đủ và tên ngắn. Liên hệ quản lý số điện thoại, email, Zalo, bản đồ và nút nổi. Chân trang có phần giới thiệu VI và KO.
 
-## Banner và bố cục
+## Sản phẩm
 
-1. Vào Banner hoặc Nội dung trang chủ, chọn VI hay KO. Hai mục mở đúng trang để biên tập. Kéo thanh phân cách khu vực dưới trình soạn thảo lên nếu bảng trường đang thu gọn.
-2. Trong Banner, chọn Thêm dòng. Đặt tên nội bộ, bật hiển thị, chọn ảnh ngang 1920 × 640 và ảnh di động 900 × 600. Điền tiêu đề, mô tả, văn bản thay thế, hai nhãn nút và liên kết. Kiểm tra màu chữ, độ phủ, căn lề. Dùng tay nắm bên trái để đổi thứ tự.
-3. Trong Homepage, bấm Thêm khối và chọn bố cục. Kéo thanh tiêu đề để đổi vị trí, bấm mũi tên để thu gọn, dùng Hiển thị để tạm ẩn. Giữ ít nhất một banner đang hiển thị. Khi có dòng banner, sửa chữ ngay trong dòng đó. Sản phẩm nổi bật và Tin mới cho chọn bài thủ công. Để trống để lấy tự động.
-4. Ở Video có thể chọn MP4, poster hoặc URL YouTube. Kiểm tra từng bản dịch sau khi lưu. Ảnh và nội dung của khối video có thể thay theo trang.
+Vào MaxLab → Sản phẩm để thêm hoặc sửa. Nhập tên, model, ảnh đại diện, thư viện, thông số và liên kết tài liệu hợp lệ. Dùng dấu cộng Polylang để tạo bản dịch. Model, hãng và thư viện dùng chung theo cấu hình ACF. Không bật đồng bộ toàn bộ custom fields. Chọn một hoặc nhiều danh mục. Danh mục chính là nhóm đứng trước theo thứ tự, tên rồi ID. Sản phẩm liên quan ưu tiên lựa chọn riêng. Nếu không có lựa chọn hợp lệ, hệ thống tìm trong các nhóm của sản phẩm.
 
-## Danh mục, sản phẩm và tin
-
-- Danh mục sản phẩm cho phép đặt tên, slug, mô tả, cha, ảnh, thứ tự và trạng thái trên trang chủ. Chọn đúng ngôn ngữ và liên kết danh mục tương ứng qua Polylang.
-- Mở Sản phẩm → Thêm mới. Nhập tên, nội dung chính, ảnh đại diện và chọn danh mục. Nhập model, thương hiệu, xuất xứ và mô tả ngắn. Bật Nổi bật để đặt ưu tiên.
-- Trong Gallery, chọn ảnh từ Thư viện, kéo ảnh để sắp xếp và dùng dấu x để bỏ khỏi danh sách. Chọn MP4, poster hoặc nhập URL YouTube. Thiết lập văn bản thay thế riêng cho banner. Ảnh gallery dùng tên sản phẩm của bản dịch làm văn bản thay thế.
-- Đặc điểm và ứng dụng nhập mỗi ý một dòng. Trong Technical Specifications, thêm dòng, điền mã, nhóm, tên, giá trị, đơn vị và ghi chú. Có thể thêm, kéo, xóa từng dòng. Tự cập nhật cả hai ngôn ngữ khi thông số thay đổi.
-- Product Documents cho chọn loại tài liệu, tệp PDF hoặc URL và ngôn ngữ. Chọn thêm thiết bị liên quan hoặc để trống để lấy máy cùng nhóm.
-- Vào Tin tức → Thêm mới, nhập nội dung, chuyên mục, mô tả và ảnh đại diện.
-- Tạo bản Hàn bằng dấu cộng ở cột 한국어 của bài Việt. Kiểm tra và dịch mọi nội dung sao chép trước khi xuất bản. Model, thương hiệu và gallery có thể thay đổi cả hai bản khi lưu. Chỉ bật đồng bộ theo trường. Không bật đồng bộ toàn bộ bài.
-
-Xem INSTALLATION.md để cài mới, MIGRATION-GUIDE.md để nâng cấp và ROLLBACK-GUIDE.md để hoàn tác.
+Nếu chưa thấy cập nhật, kiểm tra trang tĩnh, trạng thái xuất bản, ngôn ngữ, thứ tự, tùy chỉnh từng thẻ và cache CDN. Không nhập lại mẫu trên website có dữ liệu. Quản trị viên thực hiện thay đổi toàn site. Editor sửa nội dung được cấp quyền qua Trang.
