@@ -1,5 +1,13 @@
 # Nhật ký 23/12/2026
 
+## WB-002 · Quản lý Git · 23/12/2026
+
+- Xác minh origin, nhánh feature/redesign-v2 và lịch sử v1 bằng Git. GitHub Desktop đã đăng ký thư mục dự án.
+- Bổ sung quy tắc loại trừ tệp WordPress cục bộ, cơ sở dữ liệu, bản sao lưu, khóa và nhật ký. Kiểm tra bằng git check-ignore và rà soát tệp đang theo dõi.
+- Ghi quy trình kiểm thử, commit theo nhóm chức năng, cập nhật nhật ký và push vào AGENTS.md.
+
+## Khởi tạo v1
+
 - Đọc dfspectrometer.com, chọn nhóm thiết bị, tin và liên hệ. Giới hạn menu ở bốn trang. Không có thương mại điện tử.
 - Build và cài 20 kỹ năng từ WordPress/agent-skills tại e6d9f2b vào .codex/skills của dự án. Giấy phép tại .codex/LICENSE.
 - Tạo bộ khởi tạo theo yêu cầu, lưu ID trong wb_pages, tránh sửa nội dung cũ. Dùng chung một bài cho VI và KO. Phiên bản này chưa tự dịch.
