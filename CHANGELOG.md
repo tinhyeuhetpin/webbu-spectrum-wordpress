@@ -39,3 +39,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-004 · 02–05 · Bỏ index và hậu tố cố định trong routing, templates và footer. Thêm categories.php, fields.php, editor.php cho nhãn, thẻ thủ công và lựa chọn bài. Lint đạt, 14 nhóm, tự động 6 thẻ, thủ công rỗng 0. Cần nối truy vấn và thử lưu.
 
 - 23/12/2026 · WB-004 · 06–10 · catalog.php từng gom toàn bộ ID, CSS chọn bài đầu. Đã tách selection.php, sửa front-page.php, CSS và mặc định mẫu. SQLite tìm ICP được 2 máy, chọn 4 tin và 6 máy. Cần thử nâng cấp và giao diện.
+
+- 23/12/2026 · WB-004 · 12 · Tránh ghi đè khi đổi phiên bản. Thêm upgrade.php, tools.php và package.ps1. WordPress nhận ZIP đúng thư mục, 46 thay đổi rồi 0, hoàn tác 46, chạy lại đạt. Có cảnh báo kết nối WordPress.org. Tiếp theo thử cài mới.
