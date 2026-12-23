@@ -60,3 +60,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-005 · 04–05 · products.php, sheets.php và transfers.php thêm ghép cột, nháp và kiểm tra trùng. Thử đọc lại XLSX, CSV, openpyxl, model 00123, VI/KO và chặn hai dòng trùng. Chỉ nạp trong admin, giới hạn 500 dòng. Cần thử dữ liệu thật trên staging.
 
 - 23/12/2026 · WB-005 · 06 · config.php, transfers.php giới hạn theo schema ACF và site, xem trước, snapshot và hoàn tác. Thử phục hồi màu và tiêu đề rồi hoàn tác đạt. Chỉ admin theo yêu cầu. Không tự ghép ID khác site.
+
+- 23/12/2026 · WB-005 · 07–09 · Thống kê tùy chọn 507 byte gzip và rà nội dung theo lô. Trình duyệt không gửi lúc mở trang, giả lập bấm điện thoại nhận HTTP 200. Đã mở các màn hình quản trị và lint PHP.

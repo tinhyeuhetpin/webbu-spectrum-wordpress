@@ -62,3 +62,6 @@ add_action('admin_notices',function(){
 foreach(['fields','admin','seeds','migration','hosting','tools','workflow'] as $file) require_once __DIR__.'/includes/'.$file.'.php';
 
 if(is_admin()) require_once __DIR__.'/includes/transfers.php';
+
+require_once __DIR__.'/includes/stats.php';
+if(is_admin()) require_once __DIR__.'/includes/check.php';
