@@ -31,3 +31,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 
 - Thêm cài mẫu riêng cho hosting demo sau khi quản trị viên xác nhận sao lưu, xuất bản và đổi trang chủ. Giữ trang cũ, lưu cấu hình đọc trước khi đổi và kiểm tra hai trang VI/KO. Giữ schema 2.1.0 cùng giới hạn nâng cấp trên bản thử.
 - Đã lint PHP, cài ZIP sạch trên WordPress SQLite local mô phỏng production với ACF Pro và Polylang Pro. Tái hiện shortcode [sbq_home], kiểm tra thiếu xác nhận không ghi, chạy hai lần giữ nguyên ID và trang cũ. Đạt 19 cặp nội dung, 6 cặp danh mục, 9 khối mỗi trang chủ. Playwright kiểm tra VI/KO ở 9 độ rộng, không thấy ảnh hỏng. Chưa thử trên MySQL hoặc triển khai hosting.
+
+- 23/12/2026 · WB-004 · XRF trùng từ mã cũ. Đã đối chiếu 14 URL và ghi baseline trong docs/WB-004-*.md, AGENTS.md. Chưa biết Core thật. Tiếp theo sửa thương hiệu.
