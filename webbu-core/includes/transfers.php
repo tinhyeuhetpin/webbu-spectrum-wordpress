@@ -47,6 +47,7 @@ function ml_tools(){
     }
     echo '</div>';
 }
+if(($_REQUEST['action']??'')==='ml_json') require_once __DIR__.'/config.php';
 add_action('admin_post_ml_export',function(){
     ml_check_access();
     require_once __DIR__.'/sheets.php';
