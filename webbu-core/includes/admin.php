@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 add_action('admin_menu',function(){
-    add_menu_page('Web Bư','Web Bư','manage_options','wb','wbc_overview','dashicons-admin-site',25);
+    add_menu_page('MaxLab','MaxLab','manage_options','wb','wbc_overview','dashicons-admin-site',25);
     add_submenu_page('wb','Tổng quan','Tổng quan','manage_options','wb','wbc_overview');
     foreach(['banner'=>'Banner','home'=>'Nội dung trang chủ','demo'=>'Dữ liệu mẫu','upgrade'=>'Công cụ nâng cấp','help'=>'Hướng dẫn sử dụng'] as $key=>$label){
         add_submenu_page('wb',$label,$label,'manage_options','wb-'.$key,'wbc_screen');
@@ -16,8 +16,8 @@ add_action('admin_menu',function(){
 },999);
 function wbc_overview(){
     if(!current_user_can('manage_options')) return;
-    echo '<div class="wrap"><h1>Web Bư · Spectrum</h1><table class="widefat striped">';
-    $info=['Theme'=>wp_get_theme()->get('Version'),'Web Bư Core'=>WBC_PLUGIN_VERSION,'ACF Pro'=>wbc_acf()?ACF_VERSION:'Thiếu',
+    echo '<div class="wrap"><h1>MaxLab · Spectrum</h1><table class="widefat striped">';
+    $info=['Theme'=>wp_get_theme()->get('Version'),'MaxLab Core'=>WBC_PLUGIN_VERSION,'ACF Pro'=>wbc_acf()?ACF_VERSION:'Thiếu',
         'Polylang Pro'=>defined('POLYLANG_PRO')?POLYLANG_VERSION:'Thiếu','Ngôn ngữ'=>wbc_pll()?(pll_current_language()?:'vi + ko'):'Chưa cấu hình',
         'Dữ liệu'=>get_option('wbc_schema',get_option('wb_data_version','Chưa nhập'))];
     foreach(['wb_device'=>'Sản phẩm','wb_news'=>'Tin tức'] as $type=>$label){
@@ -41,7 +41,7 @@ function wbc_screen(){
         echo '<p>Chọn đúng ngôn ngữ rồi sửa nhóm '.($page==='wb-home'?'Homepage để kéo thả khối':'Banner để chọn ảnh desktop và mobile').'. Lưu trang sau khi chỉnh.</p>';
         $home=get_option('wb_pages')['home']??0;
         if(!$home || get_option('show_on_front')!=='page' || get_option('page_on_front')!=$home){
-            echo '<p>Trang chủ Web Bư chưa được đặt. <a href="'.esc_url(admin_url('admin.php?page=wb-demo')).'">Kiểm tra dữ liệu mẫu</a></p>';
+            echo '<p>Trang chủ MaxLab chưa được đặt. <a href="'.esc_url(admin_url('admin.php?page=wb-demo')).'">Kiểm tra dữ liệu mẫu</a></p>';
         }
         foreach(['vi','ko'] as $l){
             $id=$home && wbc_pll()?pll_get_post($home,$l):0;

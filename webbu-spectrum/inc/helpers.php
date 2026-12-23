@@ -1,8 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 add_action('wp_enqueue_scripts',function(){
-    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.1.0');
-    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.1.0',true);
+    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.2.0');
+    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.2.0',true);
 });
 add_action('wp',function(){
     if(defined('WPSEO_VERSION')||defined('RANK_MATH_VERSION')||defined('AIOSEO_VERSION')||defined('SEOPRESS_VERSION')) return;
@@ -35,7 +35,7 @@ function wb_logo($dark=false){
     $vars='';
     foreach(['height'=>'h','mobile_height'=>'m','gap'=>'space'] as $key=>$v) if(wb_get($key)) $vars.='--logo-'.$v.':'.absint(wb_get($key)).'px;';
     echo '<a class="logos" style="'.esc_attr($vars).'" href="'.wb_link('home').'">';
-    foreach(['brand'=>'DFAIC','company'=>wb_get('short_name')?:wb_get('name')?:'Web Bư'] as $k=>$v) echo '<strong>'.(wp_get_attachment_image(absint(($dark?wb_get($k.'_dark'):0)?:wb_get($k)),'medium',false,['alt'=>$v,'loading'=>'eager'])?:esc_html($v)).'</strong>';
+    foreach(['brand'=>'DFAIC','company'=>wb_get('short_name')?:wb_get('name')?:wb_brand()] as $k=>$v) echo '<strong>'.(wp_get_attachment_image(absint(($dark?wb_get($k.'_dark'):0)?:wb_get($k)),'medium',false,['alt'=>$v,'loading'=>'eager'])?:esc_html($v)).'</strong>';
     echo '</a>';
 }
 function wb_pic($key,$alt,$id=0,$first=false){
