@@ -46,6 +46,7 @@ add_action('wp_loaded',function(){
     if(get_option('wbc_flush')){flush_rewrite_rules(false);delete_option('wbc_flush');}
 });
 function wbc_field($name,$id=false){
+    if(isset($GLOBALS['ml_preview_values']['wbc_'.$name]) && $id==get_queried_object_id()) return $GLOBALS['ml_preview_values']['wbc_'.$name];
     return wbc_acf()?get_field('wbc_'.$name,$id):null;
 }
 function wbc_shared(){
@@ -58,4 +59,4 @@ add_action('admin_notices',function(){
     if(!defined('POLYLANG_PRO')||!wbc_pll()) $missing[]='Polylang Pro (vi mặc định và ko)';
     if($missing) echo '<div class="notice notice-warning"><p>MaxLab · Kiểm tra '.esc_html(implode(', ',$missing)).'</p></div>';
 });
-foreach(['fields','admin','seeds','migration','hosting','tools'] as $file) require_once __DIR__.'/includes/'.$file.'.php';
+foreach(['fields','admin','seeds','migration','hosting','tools','workflow'] as $file) require_once __DIR__.'/includes/'.$file.'.php';

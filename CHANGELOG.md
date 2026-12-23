@@ -54,3 +54,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-005 · 13–14 · forms.php, contact.php, template và CSS tích hợp danh sách CF7, nhà cung cấp email và QR nội bộ. Form cũ được giữ. Thử 2 lần tạo, AJAX lỗi và thành công ± email, mã 160 px giải đúng. PNG 1758 byte. Chưa gửi SMTP thật, cần đo Network.
 
 - 23/12/2026 · WB-005 · 12,16 · v23.php và tools.php chỉ đọc lúc mở nâng cấp. Thử nhãn và liên hệ 3 thay đổi rồi 0, hoàn tác 3, giữ Sự kiện. Chưa đo trên MySQL.
+
+- 23/12/2026 · WB-005 · 01–03 · workflow.php, editor.js và quick.js dùng quyền và nonce. Đã thấy 11 liên kết, preview ACF chứa thay đổi chưa lưu, trang công khai không đổi, bản sao là nháp. Không tải JS này cho khách. Cần kiểm tra cache hosting.
