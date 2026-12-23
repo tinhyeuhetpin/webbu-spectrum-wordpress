@@ -56,3 +56,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-005 · 12,16 · v23.php và tools.php chỉ đọc lúc mở nâng cấp. Thử nhãn và liên hệ 3 thay đổi rồi 0, hoàn tác 3, giữ Sự kiện. Chưa đo trên MySQL.
 
 - 23/12/2026 · WB-005 · 01–03 · workflow.php, editor.js và quick.js dùng quyền và nonce. Đã thấy 11 liên kết, preview ACF chứa thay đổi chưa lưu, trang công khai không đổi, bản sao là nháp. Không tải JS này cho khách. Cần kiểm tra cache hosting.
+
+- 23/12/2026 · WB-005 · 04–05 · products.php, sheets.php và transfers.php thêm ghép cột, nháp và kiểm tra trùng. Thử đọc lại XLSX, CSV, openpyxl, model 00123, VI/KO và chặn hai dòng trùng. Chỉ nạp trong admin, giới hạn 500 dòng. Cần thử dữ liệu thật trên staging.

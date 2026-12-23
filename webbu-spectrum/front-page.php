@@ -19,7 +19,7 @@ foreach($wb_order as $k=>$position):
     if($k==='groups' && !($cards=wb_home_groups($block))) continue;
     if(in_array($k,['products','news'],true)){
         $mode=$k==='news'?'secondary_mode':'selection_mode';
-        if(!metadata_exists('post',get_queried_object_id(),'wbc_blocks_'.$index.'_'.$mode)){
+        if(!isset($GLOBALS['ml_preview_values']) && !metadata_exists('post',get_queried_object_id(),'wbc_blocks_'.$index.'_'.$mode)){
             unset($block[$mode],$block['fill'],$block['secondary_news']);
         }
         $picks=wb_home_picks($block,$k==='news');

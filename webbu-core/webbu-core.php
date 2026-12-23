@@ -60,3 +60,5 @@ add_action('admin_notices',function(){
     if($missing) echo '<div class="notice notice-warning"><p>MaxLab · Kiểm tra '.esc_html(implode(', ',$missing)).'</p></div>';
 });
 foreach(['fields','admin','seeds','migration','hosting','tools','workflow'] as $file) require_once __DIR__.'/includes/'.$file.'.php';
+
+if(is_admin()) require_once __DIR__.'/includes/transfers.php';
