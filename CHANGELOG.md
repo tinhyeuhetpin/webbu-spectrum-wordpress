@@ -45,3 +45,4 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-004 · 10–11 · Lỗi mặc định nhãn trống, dự phòng ngôn ngữ và truy vấn nhóm cha trong inc, mẫu chi tiết và editor.php đã sửa. Thêm kiểm thử tests/maxlab*, ảnh thực tế và xử lý blogname cũ. Đạt kiểm tra CLI, hai ngôn ngữ × 9 cỡ, lưu kéo thả và lọc nhóm. Chưa có MySQL. Tiếp theo đóng gói.
 
 - 23/12/2026 · WB-004 · 12 · Tài liệu 2.1 thiếu tùy chọn mới. Cập nhật README, HANDOVER, DECISIONS, PROJECT-STATUS, docs và scripts/deliver.ps1. Đã thử xuất ZIP, 20 ảnh và checksum. Cần kiểm tra staging MySQL trước khi triển khai.
+- 23/12/2026 · WB-004 · Đổi nhãn mặc định trên thẻ bài viết từ “Kiến thức” thành “Tin tức” trong webbu-spectrum/inc/catalog.php. Giữ chuyên mục riêng, ngày đăng và nhãn KO. Lint PHP, cài ZIP sạch, nhập hai lượt và kiểm tra 4 thẻ trang chủ cùng 6 thẻ danh sách mỗi ngôn ngữ đều đạt.
