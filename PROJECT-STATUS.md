@@ -1,2 +1,2 @@
-# WB-002 · 23/12/2026
-Bản 2.0.0 để duyệt trên staging. Nhánh feature/redesign-v2, mốc v1 là 00bab63. Đã cài ZIP tại local và đo Lighthouse. Chưa phát hành production. Cần duyệt hình ảnh, thông tin liên hệ, tiếng Hàn, nội dung sản phẩm và dịch vụ. Xem docs/TEST-REPORT.md và docs/ROADMAP.md.
+# WB-003 · 23/12/2026
+2.1.0 trên feature/acf-polylang-v2.1 từ feature/redesign-v2. Bản kiểm thử SQLite đã chạy trên local. Chưa merge hoặc triển khai production. Đã kiểm tra cả hai plugin Pro do chủ dự án cung cấp. Chưa xác thực được nguồn phát hành bằng chữ ký. Các hạn chế và kết quả theo hạng mục ở docs/WB-003-IMPLEMENTATION.md và docs/TEST-REPORT.md.

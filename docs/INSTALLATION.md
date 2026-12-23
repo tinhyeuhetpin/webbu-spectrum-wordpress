@@ -1,7 +1,12 @@
-# Cài và nâng cấp 2.0.0
+# Cài Web Bư Spectrum 2.1.0
 
-1. Sao lưu cơ sở dữ liệu, uploads, theme hiện tại và ghi lại lựa chọn tại Cài đặt → Đọc. Thử trên staging trước. Bảo đảm máy chủ cho tải ít nhất 5 MB.
-2. Trong Giao diện → Thêm giao diện → Tải giao diện lên, chọn webbu-spectrum-v2.0.0-install.zip. Nếu đang dùng v1, kiểm tra không có sửa đổi trực tiếp trong thư mục theme trước khi chọn thay phiên bản. Kích hoạt Web Bư Spectrum.
-3. Mở Web Bư → Dữ liệu mẫu, đọc danh sách giữ và tạo. Nếu muốn đặt lại trang chủ, chọn ô thay trang chủ. Xác nhận xuất bản rồi nhấn Khởi tạo / bổ sung / nâng cấp v2. Công cụ này xuất bản cả tin và máy mẫu. Không chạy trên trang công khai nếu chưa duyệt. Bài đã có được giữ nguyên. Xử lý thủ công các bài đang ở thùng rác hoặc chưa đăng.
-4. Mở lại công cụ, kiểm tra phiên bản 2.0.0 và trang chủ. Kiểm tra Cài đặt → Đọc, xóa cache, xem từng ngôn ngữ khi đăng xuất. Làm theo ADMIN-GUIDE.md.
-5. Muốn quay lại, phục hồi theme v1 và lựa chọn trang chủ đã ghi. Muốn khôi phục toàn bộ dữ liệu về thời điểm trước nhập, dùng bản sao lưu sau khi bảo toàn các thay đổi mới.
+Bản này dành cho môi trường thử nghiệm WordPress dùng SQLite Database Integration và phần mở rộng SQLite3. Đã thử trên PHP 8.4.13 và WordPress 7.2. Môi trường WordPress phải là local, development hoặc staging để công cụ ghi dữ liệu hoạt động. Không cấu hình production thành local.
+
+1. Sao lưu site trước khi thay đổi. Nếu có dữ liệu v2, đi theo MIGRATION-GUIDE.md để tránh nhập mẫu lên dữ liệu thật.
+2. Với website mới, cài và kích hoạt bản chính thức ACF Pro, sau đó Polylang Pro. Hai plugin thương mại không có trong ZIP. Không nhập license production trên bản thử.
+3. Vào Plugin → Cài mới → Tải plugin, chọn webbu-core-v2.1.0-install.zip và kích hoạt. Trong Giao diện → Thêm giao diện → Tải lên, chọn webbu-spectrum-v2.1.0-install.zip và kích hoạt.
+4. Tạo vi (mặc định) và ko trong Languages. Bật đường dẫn theo tên bài viết, hiển thị thư mục ngôn ngữ cho cả hai, bỏ tiền tố language. Tắt đồng bộ toàn bộ custom fields. Xem POLYLANG-CONFIGURATION.md.
+5. Mở Web Bư → Tổng quan. Trong Dữ liệu mẫu, xem trước và xác nhận Backup SQLite. Sau đó chọn đặt trang chủ, xác nhận và bấm Khởi tạo mới. Chờ schema 2.1.0. Dùng Bổ sung mẫu khi cần điền các mục còn thiếu.
+6. Mở /vi/ và /ko/ ở cửa sổ riêng tư. Duyệt logo, nội dung liên hệ, thiết bị, điều kiện hậu mãi và ảnh trước khi công khai. Không dùng ảnh AI để xác nhận thông số thiết bị.
+
+Để kiểm tra tệp nhận được, đối chiếu kết quả Get-FileHash với checksums.sha256. Không tải bản source qua màn hình cài theme.

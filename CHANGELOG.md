@@ -18,3 +18,16 @@
 
 ## 2.0.0 · WB-002 · 23/12/2026
 Tách functions.php và index.php thành inc, header, footer và front-page. Bổ sung hình, WOFF2, quản trị Web Bư, nhập mẫu không ghi đè, tìm kiếm và bộ lọc, tin tức, video và liên hệ. Xem docs/TEST-REPORT.md và HANDOVER.md.
+
+## WB-003 · 2.1.0 · 23/12/2026
+- WB-003 · Đã chụp baseline, kiểm tra Git, ZIP và kích hoạt plugin trên local.
+- WB-003 · Tách CPT, taxonomy, 14 nhóm ACF, quản trị và nâng cấp theo lô. Hai lần chạy giữ 19 cặp và một nháp chưa dịch.
+- WB-003 · Đã kiểm tra 9 chiều rộng VI/KO, URL cũ, model đồng bộ, bố cục độc lập và rollback mềm trên local.
+- WB-003 · Tiền tố wbc_ bảo toàn 103 mục meta v2. Kiểm tra ZIP sạch, nhập hai lần, tắt bật ba plugin, phục hồi SQLite và rollback 18 bản chưa sửa.
+- WB-003 · Đo truy vấn PHP giảm từ 150 xuống 57. Đã kiểm tra lặp nhập từ ZIP sạch và liên kết hai chiều của bài và nhóm.
+- WB-003 · Bổ sung ma trận ACF, hướng dẫn phục hồi, bàn giao và báo cáo Lighthouse trung vị ba lượt. Xác minh tệp kiểm thử PHP và JS.
+
+## WB-003 · Web Bư Core 2.1.1 · 23/12/2026
+
+- Thêm cài mẫu riêng cho hosting demo sau khi quản trị viên xác nhận sao lưu, xuất bản và đổi trang chủ. Giữ trang cũ, lưu cấu hình đọc trước khi đổi và kiểm tra hai trang VI/KO. Giữ schema 2.1.0 cùng giới hạn nâng cấp trên bản thử.
+- Đã lint PHP, cài ZIP sạch trên WordPress SQLite local mô phỏng production với ACF Pro và Polylang Pro. Tái hiện shortcode [sbq_home], kiểm tra thiếu xác nhận không ghi, chạy hai lần giữ nguyên ID và trang cũ. Đạt 19 cặp nội dung, 6 cặp danh mục, 9 khối mỗi trang chủ. Playwright kiểm tra VI/KO ở 9 độ rộng, không thấy ảnh hỏng. Chưa thử trên MySQL hoặc triển khai hosting.

@@ -42,3 +42,10 @@ node_modules/
 .vscode/
 .DS_Store
 Thumbs.db
+
+/webbu-plugins/
+advanced-custom-fields-pro*/
+polylang-pro*/
+*.bak
+*.dump
+*.sqlite*

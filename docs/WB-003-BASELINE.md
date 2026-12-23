@@ -1,0 +1,3 @@
+# WB-003 · 23/12/2026
+Web Bư Spectrum 2.0.0, feature/redesign-v2, 35d7977ceafb21eac60f6b781e4ed2e1f565c254. Git sạch sau fetch. Theme cổ điển dùng functions.php cho CPT, inc/admin.php cho theme mods và post meta, inc/demo.php tạo 4 Page, 9 máy, 6 tin. ID ở wb_pages và wb_seed_*. inc/data.php định nghĩa nhóm và nội dung mẫu. Bản Hàn đọc _wb_title, _wb_body và trường có hậu tố ko trên cùng ID theo wb_lang.
+Cần bảo toàn URL cũ, hai logo, banner, chín khối và footer, video theo yêu cầu, lọc máy và dữ liệu tự sửa. Rủi ro gồm dịch thiếu, slug trùng, ghép sai nhóm và ghi đè bố cục. Đã chụp bốn ảnh trước nâng cấp ở 1440 và 390 px, VI và KO trong dist/v2.1.0/screenshots.
