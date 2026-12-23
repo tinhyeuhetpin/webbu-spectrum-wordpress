@@ -6,3 +6,5 @@
 - Duyệt trước khi bổ sung bộ lọc ứng dụng, PDF catalogue hoặc URL ngôn ngữ riêng. Chưa có nhu cầu cài plugin bổ sung.
 - Để khôi phục Git sau giải nén, chạy git clone webbu.bundle webbu. Sau khi có kho trống, đặt origin tới URL kho mới bằng git remote set-url origin URL rồi git push -u origin main.
 - Tạo ZIP từ thư mục gốc với zip -r webbu-spectrum.zip webbu-spectrum. Không đóng gói .codex vào theme.
+
+Ghi chú trên áp dụng cho 1.0.0. Từ 2.0.0 xem HANDOVER.md.

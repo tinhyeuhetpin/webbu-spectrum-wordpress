@@ -7,3 +7,6 @@
 - Thử trên WordPress Playground PHP 8.3. Đăng nhập, mở Giao diện → Web Bư, gửi form tạo mẫu. Trang chủ mới, bốn mục ở cả hai ngôn ngữ và liên kết chi tiết sản phẩm, tin đầu tiên trả HTTP 200.
 - Chưa đo tốc độ trên hosting thực, chưa kiểm tra cuộc gọi thật. Chưa có file logo chính thức. Kho Git cục bộ chưa kết nối remote.
 - Kiểm tra Chromium ở 375 và 1200 px, không tràn ngang. Preview dùng HTML trang chủ, CSS và ảnh local, bỏ thanh quản trị.
+
+## 2.0.0 · WB-002 · 23/12/2026
+Tách functions.php và index.php thành inc, header, footer và front-page. Bổ sung hình, WOFF2, quản trị Web Bư, nhập mẫu không ghi đè, tìm kiếm và bộ lọc, tin tức, video và liên hệ. Xem docs/TEST-REPORT.md và HANDOVER.md.
