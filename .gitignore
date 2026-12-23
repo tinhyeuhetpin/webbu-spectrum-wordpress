@@ -1,0 +1,7 @@
+.qa/
+dist/
+*.zip
+*.bundle
+wp-config.php
+.env*
+*.sql
