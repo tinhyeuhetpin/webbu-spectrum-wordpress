@@ -1,105 +1,62 @@
 <?php
-defined('ABSPATH') || exit;
-$pages=get_option('wb_pages',[]);
+get_header();
 $id=get_queried_object_id();
-$route=is_page()?array_search($id,$pages):false;
-$menu=['home'=>wb_t('Trang chủ','홈'),'products'=>wb_t('Sản phẩm','제품'),'news'=>wb_t('Tin tức','소식'),'contact'=>wb_t('Liên hệ','문의')];
-$phone=get_theme_mod('wb_phone','');
-$zalo=preg_replace('/\D/','',get_theme_mod('wb_zalo',''));
-$email=get_theme_mod('wb_email','');
-$links=[
-    [wb_t('Gọi ngay','전화'),$phone,$phone?'tel:'.preg_replace('/[^0-9+]/','',$phone):'','M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q4 17 3 6q0-3 2-3Z'],
-    ['Zalo',$zalo,$zalo?'https://zalo.me/'.$zalo:'',''],
-    ['Email',$email,$email?'mailto:'.$email:'','M2 5h20v14H2ZM2 5l10 8L22 5']
-];
-function wb_picture($hero=false){
-    $pic=$hero?get_theme_mod('wb_hero'):get_post_thumbnail_id();
-    if($pic) echo wp_get_attachment_image($pic,$hero?'large':'medium_large',false,['loading'=>$hero?'eager':'lazy']);
-    else echo '<img src="'.esc_url(get_theme_file_uri('lab.webp')).'" alt="" width="1050" height="700" '.($hero?'fetchpriority="high"':'loading="lazy"').'>';
+$route=is_page()?array_search($id,get_option('wb_pages',[])):false;
+$news=is_singular('wb_news');
+$product=is_singular('wb_device');
+$title=is_singular()?wb_title($id):(is_404()?'404':get_bloginfo('name'));
+$back=$news?'news':'products';
+?>
+<div class="banner"><div class="wrap"><a href="<?=wb_link('home')?>"><?=wb_nav()['home']?></a>
+<?php if($news||$product) echo ' / <a href="'.wb_link($back).'">'.wb_nav()[$back].'</a>';?>
+<h1><?=esc_html($title)?></h1></div></div>
+<div class="wrap band">
+<?php if(is_singular()){
+the_post();
+if($route==='contact'){
+    echo '<div class="split inquiry">';
+    wb_pic('about',wb_t('Phòng thí nghiệm','실험실'));
+    echo '<div>';wb_logo();
+    echo '<h2>'.wb_t('Tư vấn lựa chọn thiết bị','장비 선정 상담').'</h2>';
+    wb_contact();
 }
-function wb_catalog($key,$label,$home){
-    $page=max(1,absint($_GET['wb_p']??1));
-    $query=new WP_Query(['post_type'=>$key==='products'?'wb_device':'wb_news','post_status'=>'publish',
-        'posts_per_page'=>$home?3:9,'paged'=>$home?1:$page,'no_found_rows'=>$home]);
-    $url=wb_url(get_option('wb_pages')[$key]);
-    echo '<section class="catalog '.$key.'">';
-    if($home) echo '<div class="row"><h2>'.$label.'</h2><a href="'.esc_url($url).'">'.wb_t('Xem tất cả','전체 보기').' →</a></div>';
-    echo '<div class="grid">';
-    if(!$query->have_posts()) echo '<p>'.wb_t('Đang cập nhật.','준비 중입니다.').'</p>';
-    while($query->have_posts()){
-        $query->the_post();
-        echo '<a class="card" href="'.esc_url(wb_url(get_the_ID())).'">';
-        if(has_post_thumbnail()) wb_picture();
-        elseif($key==='products'){
-            $codes=['d1'=>'XRF','d2'=>'OES','d3'=>'ICP-MS'];
-            $sample=get_post_meta(get_the_ID(),'_wb_sample',true);
-            if(isset($codes[$sample])) echo '<span class="code">'.$codes[$sample].'</span>';
+if($product) echo '<div class="split detail"><div class="gallery">';
+if($news||$product){
+    wb_pic(wb_cover($id),$title,get_post_thumbnail_id($id),true);
+    if($product){
+        $images=array_filter(array_map('absint',explode(',',wb_meta($id,'gallery'))));
+        if(!$images && !has_post_thumbnail() && preg_match('/^p[1-6]$/',wb_meta($id,'sample'))){
+            $group=wb_meta($id,'group');
+            foreach([wb_cover($id),$group] as $pic){echo '<button class="thumb">';wb_pic($pic,$title);echo '</button>';}
+            echo '<p>'.wb_t('Ảnh minh họa dòng máy, không thể hiện cấu hình thực tế.','제품군 예시 이미지로 실제 구성과 다를 수 있습니다.').'</p>';
         }
-        echo '<div><small>'.($key==='news'?esc_html(get_the_date('d.m.Y')):wb_t('Thiết bị phân tích','분석 장비')).'</small><h3>'.esc_html(wb_title(get_the_ID())).' →</h3></div></a>';
-    }
-    wp_reset_postdata();
-    echo '</div>';
-    if(!$home){
-        if($page>1) echo '<a href="'.esc_url(add_query_arg('wb_p',$page-1,$url)).'">← '.wb_t('Trang trước','이전').' </a>';
-        if($page<$query->max_num_pages) echo '<a href="'.esc_url(add_query_arg('wb_p',$page+1,$url)).'">'.wb_t('Trang sau','다음').' →</a>';
-    }
-    echo '</section>';
+        if($images){
+            array_unshift($images,get_post_thumbnail_id($id));
+            foreach($images as $img){echo '<button class="thumb">';wb_pic(wb_cover($id),$title,$img);echo '</button>';}
+        }
+        echo '</div><div><h2>'.esc_html(wb_meta($id,'model')?:$title).'</h2>';
+    }else echo '<p>'.esc_html(get_the_date('d/m/Y')).'</p>';
 }
-?><!doctype html>
-<html lang="<?= wb_lang() ?>"><head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><?php wp_head(); ?></head>
-<body <?php body_class(); ?>><?php wp_body_open(); ?>
-<header><div class="wrap row">
-<a class="brands" href="<?= esc_url(wb_url(0)) ?>">
-<?php foreach(['brand'=>'DFAIC','company'=>'Web Bư'] as $key=>$name){
-    echo '<b>'.(wp_get_attachment_image(get_theme_mod('wb_'.$key),'medium',false,['alt'=>$name])?:$name).'</b>';
-} ?></a>
-<nav><?php foreach($pages as $key=>$pid){ ?>
-<a <?= $key===$route?'aria-current="page"':'' ?> href="<?= esc_url(wb_url($pid)) ?>"><?= $menu[$key] ?></a>
-<?php } ?></nav>
-<div class="langs"><?php foreach(['vi'=>'VI','ko'=>'한국어'] as $lang=>$label){ ?>
-<a lang="<?= $lang ?>" class="<?= wb_lang()===$lang?'active':'' ?>" href="<?= esc_url(add_query_arg('wb_lang',$lang)) ?>"><?= $label ?></a>
-<?php } ?></div></div></header>
-<main class="wrap">
-<?php if(is_404()){echo '<h1>404</h1>';}
-elseif(is_singular()&&have_posts()){
-    the_post();
-    $translation=get_post_meta($id,'_wb_body',true);
-    $body=function() use($translation){
-        if(wb_lang()==='ko'&&$translation&&!post_password_required()) echo apply_filters('the_content',$translation);
-        else the_content();
-    };
-    if($route==='home'){ ?>
-    <section class="hero"><div><small>DFAIC &nbsp; / &nbsp; SPECTROMETRY</small>
-    <h1><?= esc_html(wb_title($id)) ?></h1>
-    <?php $body(); ?>
-    <a class="btn" href="<?= esc_url(wb_url($pages['products'])) ?>"><?= wb_t('Xem sản phẩm','제품 보기') ?> &nbsp; →</a></div>
-    <?php wb_picture(true); ?></section>
-    <?php foreach(['products','news'] as $key) wb_catalog($key,$menu[$key],true);
-    $video=get_theme_mod('wb_movie')?wp_get_attachment_url(get_theme_mod('wb_movie')):false;
-    if(!$video&&get_option('wb_demo')&&!get_theme_mod('wb_hide_demo')) $video=get_theme_file_uri('demo.mp4');
-    if($video) echo '<details><summary>▷ &nbsp; '.wb_t('Video giới thiệu','소개 영상').'</summary><video controls playsinline preload="none" src="'.esc_url($video).'"></video></details>';
-    } else {
-        echo '<article><h1>'.esc_html(wb_title($id)).'</h1>';
-        if(has_post_thumbnail()) the_post_thumbnail('large');
-        $body();
-        if(is_singular('wb_device')&&!empty($pages['contact'])) echo '<a class="btn" href="'.esc_url(wb_url($pages['contact'])).'">'.$menu['contact'].' →</a>';
-        if($route==='contact'){
-            echo '<p>'.esc_html(get_theme_mod('wb_'.wb_lang(),'')).'</p>';
-            foreach($links as [$label,$value,$url]){
-                echo '<p class="line">'.$label.' &nbsp; '.($url?'<a href="'.esc_url($url).'">'.esc_html($value).'</a>':wb_t('Đang cập nhật','준비 중')).'</p>';
-            }
-        }
-        echo '</article>';
-        if(in_array($route,['news','products'],true)) wb_catalog($route,$menu[$route],false);
+echo '<article>'.apply_filters('the_content',post_password_required()?get_the_password_form():wb_body($id)).'</article>';
+if($route==='contact'){
+    echo '<h3>'.wb_t('Thông tin cần chuẩn bị','상담 준비 사항').'</h3><ul>';
+    foreach([wb_t('Dạng mẫu và vật liệu nền','시료 형태와 매질'),wb_t('Nguyên tố và khoảng hàm lượng dự kiến','분석 원소와 예상 농도 범위'),wb_t('Số mẫu cần kiểm tra mỗi ngày','일일 검사 시료 수')] as $item) echo '<li>'.$item.'</li>';
+    echo '</ul></div></div>';
+}
+if($product){
+    foreach(['features'=>wb_t('Đặc điểm','특징'),'uses'=>wb_t('Ứng dụng','응용'),'spec'=>wb_t('Thông số kỹ thuật','기술 사양')] as $k=>$v){
+        $text=wb_t('',wb_meta($id,$k.'_ko'))?:wb_meta($id,$k);
+        if($text) echo '<h3>'.$v.'</h3>'.nl2br(esc_html($text));
     }
-} else {
-    while(have_posts()){the_post();echo '<h2><a href="'.esc_url(wb_url(get_the_ID())).'">'.esc_html(wb_title(get_the_ID())).'</a></h2>';}
-    the_posts_navigation();
-} ?>
-</main>
-<aside><?php foreach($links as [$label,$value,$url,$icon]){
-    if(!$url) continue;
-    echo '<a href="'.esc_url($url).'" aria-label="'.$label.'" title="'.$label.'">'.($icon?'<svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="'.$icon.'"/></svg>':'Zalo').'</a>';
-} ?></aside>
-<footer><div class="wrap">© <?= esc_html(wp_date('Y').' '.get_bloginfo('name')) ?></div></footer>
-<?php wp_footer(); ?></body></html>
+    if(wb_meta($id,'pdf')) echo '<p><a href="'.esc_url(wb_meta($id,'pdf')).'">Catalogue PDF</a></p>';
+    if(wb_meta($id,'clip')) echo '<video controls preload="none" src="'.esc_url(wb_meta($id,'clip')).'"></video>';
+    wb_cta();echo '</div></div>';
+}
+if($news||$product){
+    echo '<p><a href="'.wb_link($back).'">'.wb_nav()[$back].'</a></p>';
+    wb_catalog($news,true,$id);
+}
+if($route==='products'||$route==='news') wb_catalog($route==='news');
+}else{while(have_posts()):the_post();?><h2><a href="<?=esc_url(wb_url(get_the_ID()))?>"><?=esc_html(wb_title(get_the_ID()))?></a></h2><?php endwhile;the_posts_pagination();}?>
+</div><?php get_footer();?>
+
