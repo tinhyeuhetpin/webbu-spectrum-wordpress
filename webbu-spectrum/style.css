@@ -76,11 +76,11 @@ p{color:#465d70;margin:0 0 16px}
 .player img{width:100%;height:100%;object-fit:cover}
 .player svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#005baae8;color:white;border-radius:50%;width:66px;height:66px;padding:14px}
 .lead{gap:18px}
-.lead>a:first-child{grid-row:span 3;height:100%}
-.lead>a+a{display:grid;grid-template-columns:30% 1fr;gap:18px;padding:12px;align-items:center}
-.lead>a+a img{aspect-ratio:1.3;margin:0}
-.lead>a+a p{-webkit-line-clamp:2;margin:0}
-.lead>a+a b{display:none}
+.lead>.news-featured{grid-row:1 / span var(--rows,3);height:100%}
+.lead>.news-secondary{display:grid;grid-template-columns:30% 1fr;gap:18px;padding:12px;align-items:center}
+.lead>.news-secondary img{aspect-ratio:1.3;margin:0}
+.lead>.news-secondary p{-webkit-line-clamp:2;margin:0}
+.lead>.news-secondary b{display:none}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:32px;padding:50px 0}
 footer p,footer a{color:#d4e3f2;margin:8px 0}
 footer .logos strong:first-child{color:white}
@@ -131,7 +131,7 @@ h1,.slide h2,.banner h1{font-size:32px}
 .band{padding:32px 0}.grid:not(.lead),.foot{grid-template-columns:100%;gap:15px}
 .family{display:grid;padding:15px}.family p{margin:0}
 .band .row{display:block;margin-bottom:18px}h2{margin-bottom:16px}
-.lead>a+a{display:block}.lead>a+a img{aspect-ratio:1.8;margin-bottom:10px}
+.lead>.news-secondary{display:block}.lead>.news-secondary img{aspect-ratio:1.8;margin-bottom:10px}
 .float{display:flex;right:8px;bottom:env(safe-area-inset-bottom);padding:5px}
 .float:has(a:not([hidden])){background:#fff;width:100%;right:0;justify-content:center}
 body:has(.float a){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
@@ -163,3 +163,7 @@ body:has(.float a){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 .family,.card,nav a,footer a{overflow-wrap:anywhere}
 .family:not(:has(img)){grid-template-columns:1fr}
 nav a[aria-current]{color:var(--blue)}
+
+.lead-1{grid-template-columns:1fr}.lead-1 .news-featured{max-width:750px;margin:auto}.lead-2{--rows:1}.lead-3{--rows:2}
+@media(min-width:901px){.lead>.news-secondary{grid-column:2}}
+@media(max-width:900px){.lead>.news-featured{grid-row:auto}}

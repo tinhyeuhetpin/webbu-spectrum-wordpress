@@ -21,7 +21,7 @@ function wbc_choices($layout){
     if($layout==='products') return [
         'selection_mode'=>$manual,'selected'=>['Sản phẩm','relationship',['post_type'=>['wb_device'],'return_format'=>'id','post_status'=>['publish']]],
         'count'=>['Số sản phẩm','number',['min'=>1,'max'=>48,'default_value'=>6]],
-        'fill'=>['Tự bù sản phẩm mới nhất','true_false',['default_value'=>1]]
+        'fill'=>['Tự bù sản phẩm mới nhất','true_false',['default_value'=>0]]
     ];
     if($layout!=='news') return [];
     $query=['post_type'=>['wb_news'],'return_format'=>'id','post_status'=>['publish']];

@@ -69,12 +69,3 @@ add_action('template_redirect',function(){
     foreach(['find','group','wb_p'] as $key) if(isset($_GET[$key])) $url=add_query_arg($key,rawurlencode(sanitize_text_field(wp_unslash($_GET[$key]))),$url);
     if(wp_safe_redirect($url,302)) exit;
 },-20);
-function wb_related_ids($selection){
-    $ids=[];
-    foreach((array)$selection as $id){
-        $id=absint($id);
-        if($id && wb_poly()) $id=pll_get_post($id,wb_lang());
-        if($id && get_post_status($id)==='publish') $ids[]=$id;
-    }
-    return array_values(array_unique($ids));
-}
