@@ -26,7 +26,7 @@ add_filter('document_title_parts',function($parts){
     return $parts;
 });
 
-foreach(['routing','data','helpers','categories','catalog','details'] as $module) require_once __DIR__.'/inc/'.$module.'.php';
+foreach(['routing','data','helpers','categories','catalog','details','contact'] as $module) require_once __DIR__.'/inc/'.$module.'.php';
 if(!defined('WBC_VERSION')){
     add_action('admin_notices',function(){
         if(current_user_can('manage_options')) echo '<div class="notice notice-warning"><p>MaxLab Spectrum cần MaxLab Core để quản lý sản phẩm và tin tức.</p></div>';

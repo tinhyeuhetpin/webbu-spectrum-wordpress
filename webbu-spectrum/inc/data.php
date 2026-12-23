@@ -28,7 +28,7 @@ function wb_get($key,$default=''){
     if(get_option('wbc_schema') && function_exists('wbc_acf') && wbc_acf()){
         if(!isset($options)){
             $options=[];
-            foreach(array_merge(function_exists('ml_appearance')?array_keys(ml_appearance()+ml_dates()):[],wbc_shared(),['vi','ko','hours_vi','hours_ko','intro_vi','intro_ko']) as $name){
+            foreach(array_merge(function_exists('ml_appearance')?array_keys(ml_appearance()+ml_dates()+(function_exists('ml_contact_fields')?ml_contact_fields()+ml_qr_fields():[])):[],wbc_shared(),['vi','ko','hours_vi','hours_ko','intro_vi','intro_ko']) as $name){
                 $options[$name]='wbc_global_wbc_'.$name;
             }
             if(function_exists('wp_prime_option_caches')) wp_prime_option_caches(array_values($options));

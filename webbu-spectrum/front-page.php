@@ -61,7 +61,7 @@ elseif($k==='groups'):?>
 <?php if($body) echo '<p>'.esc_html($body).'</p>';?>
 <div class="grid columns-<?=intval($block['desktop_columns']??3)?>">
 <?php foreach($cards as $card) wb_group_card($card,$block);?></div>
-<?php elseif($k==='contact'): echo $heading;wb_contact();if(!empty($block['button'])) echo '<a class="btn" href="'.esc_url($block['link']?:wb_link('contact')).'">'.esc_html($block['button']).'</a>';else wb_cta();
+<?php elseif($k==='contact'): wb_consult('home',$heading,$block);
 else: ?>
 <div class="row"><?=$heading?><a href="<?=wb_link($k)?>"><?=esc_html(($block['view_all_label']??'')?:wb_t('Xem tất cả','전체 보기'))?><?php wb_icon('next');?></a></div>
 <?php if($body) echo '<p>'.esc_html($body).'</p>'; wb_catalog($k==='news',true,0,$picks,$block);endif;?>

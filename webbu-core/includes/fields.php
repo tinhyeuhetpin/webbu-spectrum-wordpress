@@ -4,6 +4,7 @@ defined('ABSPATH') || exit;
 // Keys are based on the data path, never the label or row position.
 require_once __DIR__.'/editor.php';
 require_once __DIR__.'/appearance.php';
+require_once __DIR__.'/forms.php';
 function wbc_fields($path,$definitions){
     $fields=[];
     foreach($definitions as $name=>$definition){
@@ -96,6 +97,8 @@ function wbc_schema_fields(){
     $add('Video','options_page:wb-video',['movie'=>$media,'poster'=>$image,'youtube'=>['YouTube','url'],'hide_demo'=>['Ẩn video mẫu','true_false']]);
     $add('Topbar','options_page:wb-appearance',ml_appearance());
     $add('Ngày đăng tin','options_page:wb-appearance',ml_dates());
+    $add('Biểu mẫu tư vấn','options_page:wb-contact',ml_contact_fields());
+    $add('Mã QR','options_page:wb-contact',ml_qr_fields());
     return $groups;
 }
 add_action('acf/init',function(){
