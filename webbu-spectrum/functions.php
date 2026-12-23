@@ -6,7 +6,7 @@ add_action('after_setup_theme', function(){
     add_theme_support('responsive-embeds');
 });
 add_action('wp_enqueue_scripts', function(){
-    wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.1.0');
+    wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.2.0');
 });
 function wb_lang(){
     if(wb_poly()) return pll_current_language()==='ko'?'ko':'vi';
@@ -26,9 +26,11 @@ add_filter('document_title_parts',function($parts){
     return $parts;
 });
 
-foreach(['routing','data','helpers','catalog','details'] as $module) require_once __DIR__.'/inc/'.$module.'.php';
+foreach(['routing','data','helpers','categories','catalog','details'] as $module) require_once __DIR__.'/inc/'.$module.'.php';
 if(!defined('WBC_VERSION')){
     add_action('admin_notices',function(){
-        if(current_user_can('manage_options')) echo '<div class="notice notice-warning"><p>Web Bư Spectrum cần Web Bư Core để quản lý sản phẩm và tin tức.</p></div>';
+        if(current_user_can('manage_options')) echo '<div class="notice notice-warning"><p>MaxLab Spectrum cần MaxLab Core để quản lý sản phẩm và tin tức.</p></div>';
     });
 }
+
+function wb_brand(){return defined('WBC_BRAND')?WBC_BRAND:'MaxLab';}

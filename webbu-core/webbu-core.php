@@ -1,13 +1,14 @@
 <?php
 /**
- * Plugin Name: Web Bư Core
- * Version: 2.1.1
+ * Plugin Name: MaxLab Core
+ * Version: 2.2.0
  * Requires PHP: 7.4
  * Requires at least: 6.2
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
-define('WBC_PLUGIN_VERSION','2.1.1');
+define('WBC_BRAND','MaxLab');
+define('WBC_PLUGIN_VERSION','2.2.0');
 define('WBC_VERSION','2.1.0'); // Existing data schema.
 define('WBC_TAX','wb_product_category');
 function wbc_acf(){
@@ -55,6 +56,6 @@ add_action('admin_notices',function(){
     $missing=[];
     if(!wbc_acf()) $missing[]='ACF Pro';
     if(!defined('POLYLANG_PRO')||!wbc_pll()) $missing[]='Polylang Pro (vi mặc định và ko)';
-    if($missing) echo '<div class="notice notice-warning"><p>Web Bư · Kiểm tra '.esc_html(implode(', ',$missing)).'</p></div>';
+    if($missing) echo '<div class="notice notice-warning"><p>MaxLab · Kiểm tra '.esc_html(implode(', ',$missing)).'</p></div>';
 });
 foreach(['fields','admin','seeds','migration','hosting','tools'] as $file) require_once __DIR__.'/includes/'.$file.'.php';

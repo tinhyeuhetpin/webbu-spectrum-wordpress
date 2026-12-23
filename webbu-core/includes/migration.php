@@ -41,6 +41,7 @@ function wbc_terms(){
                 $id=(int)$term['term_id'];
                 pll_set_term_language($id,$lang);
                 $obj=get_term($id,WBC_TAX);
+                wbc_fill($obj,'short_label',$row[0]);
                 wbc_fill($obj,'picture',$mods['wb_'.$key.'_pic']??0);
                 wbc_fill($obj,'sort',count($map)*10+$i);
                 wbc_fill($obj,'visible',1);
@@ -67,6 +68,10 @@ function wbc_home($id,$lang){
         $b=['acf_fc_layout'=>$key,'enabled'=>empty($m['wb_hide_'.$key])?1:0,'name'=>$r[0],
             'title'=>wbc_old($key.'_title',$lang)?:$r[$i],'body'=>wbc_old($key.'_text',$lang)?:($r[2+$i]??''),
             'image'=>$m['wb_'.$key]??0];
+        if($key==='products'){
+            $b['selection_mode']='automatic';
+            $b['fill']=1;
+        }
         if(in_array($key,['solutions','service'])){
             foreach(explode("\n",$b['body']) as $line){
                 $parts=explode('|',$line,2);

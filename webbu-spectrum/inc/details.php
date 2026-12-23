@@ -13,6 +13,8 @@ function wb_details($id){
             if($text && !metadata_exists('post',$id,'wbc_'.$key)) echo '<h3>'.$label.'</h3><p>'.nl2br(esc_html($text)).'</p>';
             continue;
         }
+        $rows=array_filter($rows,function($row){return is_array($row) && array_filter($row,function($v){return $v!==null && $v!==false && $v!=='';});});
+        if(!$rows) continue;
         echo '<h3>'.$label.'</h3>';
         if($key==='specs'){
             echo '<div class="spec"><table><thead><tr>';

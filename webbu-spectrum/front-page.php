@@ -8,12 +8,23 @@ asort($wb_order,SORT_NUMERIC);
 $sections['stats']=['Số liệu','통계'];
 $blocks=wb_read('blocks',get_queried_object_id());
 $custom=is_array($blocks);
-if($custom) $wb_order=array_column($blocks,null,'acf_fc_layout');
+if($custom) $wb_order=$blocks;
 $first=true;
 foreach($wb_order as $k=>$position):
+    $index=$k;
+    if($custom) $k=$position['acf_fc_layout'];
     if(!isset($sections[$k])) continue;
     $block=$custom?$position:[];
-    if(($custom?empty($block['enabled']):wb_get('hide_'.$k))||($k==='video' && wb_get('hide_demo') && !wb_get('movie') && !wb_get('youtube'))) continue;
+    if(($custom?empty($block['enabled']):wb_get('hide_'.$k))||($k==='video' && wb_get('hide_demo') && empty($block['movie']) && empty($block['youtube']) && !wb_get('movie') && !wb_get('youtube'))) continue;
+    if($k==='groups' && !($cards=wb_home_groups($block))) continue;
+    if(in_array($k,['products','news'],true)){
+        $mode=$k==='news'?'secondary_mode':'selection_mode';
+        if(!metadata_exists('post',get_queried_object_id(),'wbc_blocks_'.$index.'_'.$mode)){
+            unset($block[$mode],$block['fill'],$block['secondary_news']);
+        }
+        $picks=wb_home_picks($block,$k==='news');
+        if(!$picks) continue;
+    }
     $r=$sections[$k];
     $title=wb_copy($k.'_title',$r);
     $body=isset($r[2])?wb_copy($k.'_text',array_slice($r,2)):'';
@@ -46,15 +57,13 @@ if($k==='about'){echo '<strong>'.nl2br(esc_html(wb_copy('stats',['','']))).'</st
 echo $heading;
 foreach($block['items']??[] as $item) echo '<h3>'.esc_html($item['title']).'</h3><p>'.esc_html($item['body']).'</p>';
 elseif($k==='groups'):?>
-<?=$heading?><div class="grid">
-<?php foreach(wb_families(true) as $key=>$g):?>
-<a class="family" href="<?=wb_link('products',$key)?>">
-<div><b><?=esc_html($g[0])?></b><h3><?=esc_html(wb_copy($key,[$g[1],$g[2]]))?></h3><p><?=esc_html(wb_copy($key.'_desc',array_slice($g,3)))?></p><?php wb_icon('next');?></div>
-<?php wb_pic($g[5]??$key,wb_group($key),$g[6]??wb_get($key.'_pic'));?></a>
-<?php endforeach;?></div>
+<?=$heading?>
+<?php if($body) echo '<p>'.esc_html($body).'</p>';?>
+<div class="grid columns-<?=intval($block['desktop_columns']??3)?>">
+<?php foreach($cards as $card) wb_group_card($card,$block);?></div>
 <?php elseif($k==='contact'): echo $heading;wb_contact();if(!empty($block['button'])) echo '<a class="btn" href="'.esc_url($block['link']?:wb_link('contact')).'">'.esc_html($block['button']).'</a>';else wb_cta();
 else: ?>
-<div class="row"><?=$heading?><a href="<?=wb_link($k)?>"><?=wb_t('Xem tất cả','전체 보기')?><?php wb_icon('next');?></a></div>
-<?php wb_catalog($k==='news',true,0,$block['selected']??[]);endif;?>
+<div class="row"><?=$heading?><a href="<?=wb_link($k)?>"><?=esc_html(($block['view_all_label']??'')?:wb_t('Xem tất cả','전체 보기'))?><?php wb_icon('next');?></a></div>
+<?php if($body) echo '<p>'.esc_html($body).'</p>'; wb_catalog($k==='news',true,0,$picks,$block);endif;?>
 </div></section>
 <?php endforeach;get_footer();?>

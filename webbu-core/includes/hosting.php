@@ -40,7 +40,7 @@ function wbc_host_setup(){
             if(!get_option('wbc_host_started')){
                 if(get_option('wb_pages') || get_option('wbc_schema') || get_option('wbc_progress') || wbc_sources()
                     || get_terms(['taxonomy'=>WBC_TAX,'hide_empty'=>false,'lang'=>'','number'=>1])){
-                    throw new RuntimeException('Đã có dữ liệu Web Bư. Kiểm tra trên bản thử bằng Công cụ nâng cấp trước khi đổi trang chủ.');
+                    throw new RuntimeException('Đã có dữ liệu MaxLab. Kiểm tra trên bản thử bằng Công cụ nâng cấp trước khi đổi trang chủ.');
                 }
                 add_option('wbc_host_started',time(),'','no');
             }
@@ -84,7 +84,7 @@ function wbc_host_screen(){
                 if(($_POST[$key]??'')!=='1') throw new RuntimeException('Chưa ghi dữ liệu. Cần xác nhận cả ba mục.');
             }
             wbc_host_setup();
-            echo '<div class="notice notice-success"><p>Đã đặt trang chủ Web Bư VI và KO. Hãy xóa cache và kiểm tra cả hai ngôn ngữ.</p></div>';
+            echo '<div class="notice notice-success"><p>Đã đặt trang chủ MaxLab VI và KO. Hãy xóa cache và kiểm tra cả hai ngôn ngữ.</p></div>';
         }catch(RuntimeException $e){
             echo '<div class="notice notice-error"><p>'.esc_html($e->getMessage()).'</p></div>';
         }
@@ -93,7 +93,7 @@ function wbc_host_screen(){
     $home=get_option('wb_pages')['home']??0;
     echo '<p>Trang chủ hiện tại · '.($front?'#'.$front.' '.esc_html(get_the_title($front)):'Bài viết mới nhất').'</p>';
     if($home && wbc_live()){
-        echo '<p>Web Bư · VI #'.intval($home).' · KO #'.intval(pll_get_post($home,'ko')).'</p>';
+        echo '<p>MaxLab · VI #'.intval($home).' · KO #'.intval(pll_get_post($home,'ko')).'</p>';
         if($front==$home) return;
     }else{
         echo '<p>Chưa hoàn tất cài mẫu. Mỗi ngôn ngữ có 4 trang, 9 sản phẩm và 6 tin. Chỉ dùng cho website demo. Trang cũ vẫn được giữ lại.</p>';
@@ -105,8 +105,8 @@ function wbc_host_screen(){
     wp_nonce_field('wbc_install_host');
     foreach(['backup'=>'Tôi đã sao lưu cơ sở dữ liệu và tệp trên hosting, đã kiểm tra khả năng khôi phục.',
         'publish'=>'Tôi đồng ý xuất bản dữ liệu mẫu nếu chưa cài.',
-        'front'=>'Đặt trang chủ Web Bư thay trang hiện tại.'] as $name=>$label){
+        'front'=>'Đặt trang chủ MaxLab thay trang hiện tại.'] as $name=>$label){
         echo '<p><label><input required type="checkbox" name="'.$name.'" value="1"> '.$label.'</label></p>';
     }
-    echo '<button class="button button-primary" name="wbc_install" value="1">Cài và đặt trang chủ Web Bư</button></form>';
+    echo '<button class="button button-primary" name="wbc_install" value="1">Cài và đặt trang chủ MaxLab</button></form>';
 }

@@ -2,6 +2,7 @@
 defined('ABSPATH') || exit;
 
 // Keys are based on the data path, never the label or row position.
+require_once __DIR__.'/editor.php';
 function wbc_fields($path,$definitions){
     $fields=[];
     foreach($definitions as $name=>$definition){
@@ -19,6 +20,10 @@ function wbc_fields($path,$definitions){
         if(in_array($type,['image','file','gallery'],true)) $field+=['return_format'=>'id','preview_size'=>'medium','instructions'=>'Chọn từ thư viện. Ảnh máy nên dùng nền sáng, 800 × 600 px.'];
         if($type==='true_false') $field+=['ui'=>1];
         if($type==='number') $field+=['min'=>0];
+        if(in_array($name,['cards','selected','secondary_news'],true) && strpos($path,'block_')===0 && $key!=='block_news_selected'){
+            $mode=$name==='secondary_news'?'secondary_mode':'selection_mode';
+            $field['conditional_logic']=[[['field'=>'field_wbc_'.$path.'_'.$mode,'operator'=>'==','value'=>'manual']]];
+        }
         $fields[]=$field;
     }
     return $fields;
@@ -27,7 +32,7 @@ function wbc_schema_fields(){
     $groups=[];
     $add=function($title,$screen,$defs)use(&$groups){
         [$param,$value]=explode(':',$screen);
-        $groups[]=['key'=>'group_wbc_'.sanitize_title($title),'title'=>'WB — '.$title,
+        $groups[]=['key'=>'group_wbc_'.sanitize_title($title),'title'=>'MaxLab — '.$title,
             'fields'=>wbc_fields('root',$defs),'location'=>[[['param'=>$param,'operator'=>'==','value'=>$value]]],
             'menu_order'=>count($groups)];
     };
@@ -51,12 +56,11 @@ function wbc_schema_fields(){
         'color'=>['Màu chữ','color_picker'],'overlay'=>['Độ phủ nền %','range',['min'=>0,'max'=>100,'default_value'=>0]]
     ]]]);
     $layouts=[];
-    foreach(['hero'=>'Banner','groups'=>'Danh mục','products'=>'Sản phẩm nổi bật','about'=>'Giới thiệu','stats'=>'Số liệu','solutions'=>'Năng lực','service'=>'Dịch vụ','video'=>'Video','news'=>'Tin mới','contact'=>'Liên hệ'] as $k=>$label){
-        $specific=['products'=>['selected'=>$rel],'news'=>['selected'=>['Tin tức','relationship',['post_type'=>['wb_news'],'return_format'=>'id']]],
-            'video'=>['movie'=>$media,'youtube'=>['YouTube','url']],'contact'=>['button'=>'Nút liên hệ','link'=>['URL','url']]][$k]??[];
+    foreach(['hero'=>'Banner','groups'=>'Danh mục sản phẩm','products'=>'Sản phẩm nổi bật','about'=>'Giới thiệu','stats'=>'Số liệu','solutions'=>'Năng lực','service'=>'Dịch vụ','video'=>'Video','news'=>'Tin tức và hoạt động','contact'=>'Liên hệ'] as $k=>$label){
+        $specific=wbc_choices($k)?:(['video'=>['movie'=>$media,'youtube'=>['YouTube','url']],'contact'=>['button'=>'Nút liên hệ','link'=>['URL','url']]][$k]??[]);
         if(in_array($k,['solutions','service','stats'])) $specific['items']=['Nội dung','repeater',$items];
         $layouts['layout_wbc_'.$k]=['key'=>'layout_wbc_'.$k,'name'=>$k,'label'=>$label,'display'=>'block','max'=>1,
-            'sub_fields'=>wbc_fields('block_'.$k,['name'=>['Tên quản trị','text',['default_value'=>$label]],'enabled'=>$on]+$items+$specific)];
+            'sub_fields'=>wbc_fields('block_'.$k,['name'=>['Tên quản trị','text',['default_value'=>$label]],'enabled'=>$on]+ (in_array($k,['groups','news','products'])?array_diff_key($items,['image'=>1]):$items)+$specific)];
     }
     $add('Homepage',$home,['blocks'=>['Bố cục trang chủ','flexible_content',['layouts'=>$layouts,'button_label'=>'Thêm khối','max'=>10]]]);
     $device='post_type:wb_device';
@@ -73,7 +77,15 @@ function wbc_schema_fields(){
         'kind'=>['Loại','select',['choices'=>['catalogue'=>'Catalogue','datasheet'=>'Datasheet','manual'=>'Manual','certificate'=>'Certificate','other'=>'Khác']]],
         'pdf'=>['Tệp PDF','file',['mime_types'=>'pdf']],'url'=>['URL ngoài','url'],'language'=>'Ngôn ngữ','body'=>'Mô tả']],
         'related_tab'=>['Sản phẩm liên quan','tab'],'related'=>$rel]);
-    $add('Product Categories','taxonomy:'.WBC_TAX,['picture'=>$image,'banner'=>['Ảnh banner','image'],'sort'=>['Thứ tự','number'],'visible'=>$on]);
+    $add('Product Categories','taxonomy:'.WBC_TAX,[
+        'short_label'=>['Nhãn viết tắt','text',['instructions'=>'Dòng chữ nhỏ phía trên tên danh mục. Ví dụ OES, XRF hoặc Handheld XRF.']],
+        'show_label'=>['Hiển thị nhãn viết tắt','true_false',['default_value'=>1,'instructions'=>'Tắt để ẩn dòng nhãn trên thẻ.']],
+        'display_title'=>['Tiêu đề hiển thị','text',['instructions'=>'Để trống để dùng tên danh mục. Không đổi đường dẫn.']],
+        'short_description'=>['Mô tả ngắn','textarea',['rows'=>3,'instructions'=>'Dùng trên thẻ. Để trống để dùng mô tả danh mục.']],
+        'picture'=>['Ảnh đại diện','image'],'banner'=>['Ảnh banner','image',['instructions'=>'Ảnh ngang trên trang danh mục.']],
+        'sort'=>['Thứ tự','number',['instructions'=>'Số nhỏ đứng trước. Nếu bằng nhau, sắp theo tên rồi ID.']],
+        'visible'=>['Hiện tự động trên trang chủ','true_false',['default_value'=>1,'instructions'=>'Chế độ thủ công dùng công tắc từng dòng.']]
+    ]);
     $add('News Settings','post_type:wb_news',['lead'=>['Mô tả ngắn','textarea'],'topic'=>'Chuyên mục']);
     $add('Contact','options_page:wb-contact',['phone'=>'Hotline','zalo'=>'Số Zalo','email'=>['Email','email'],'map'=>['Bản đồ','url'],
         'vi'=>'Địa chỉ VI','ko'=>'Địa chỉ KO','hours_vi'=>'Giờ làm việc VI','hours_ko'=>'Giờ làm việc KO',

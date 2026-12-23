@@ -31,3 +31,18 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 
 - Thêm cài mẫu riêng cho hosting demo sau khi quản trị viên xác nhận sao lưu, xuất bản và đổi trang chủ. Giữ trang cũ, lưu cấu hình đọc trước khi đổi và kiểm tra hai trang VI/KO. Giữ schema 2.1.0 cùng giới hạn nâng cấp trên bản thử.
 - Đã lint PHP, cài ZIP sạch trên WordPress SQLite local mô phỏng production với ACF Pro và Polylang Pro. Tái hiện shortcode [sbq_home], kiểm tra thiếu xác nhận không ghi, chạy hai lần giữ nguyên ID và trang cũ. Đạt 19 cặp nội dung, 6 cặp danh mục, 9 khối mỗi trang chủ. Playwright kiểm tra VI/KO ở 9 độ rộng, không thấy ảnh hỏng. Chưa thử trên MySQL hoặc triển khai hosting.
+
+- 23/12/2026 · WB-004 · XRF trùng từ mã cũ. Đã đối chiếu 14 URL và ghi baseline trong docs/WB-004-*.md, AGENTS.md. Chưa biết Core thật. Tiếp theo sửa thương hiệu.
+
+- 23/12/2026 · WB-004 · 01 · Tên cũ nằm trong PHP và style.css của theme và Core. Đã đổi mặc định, giữ DFAIC. Lint và quét chuỗi VI/KO đạt. Tên lưu cần bước nâng cấp sau.
+
+- 23/12/2026 · WB-004 · 02–05 · Bỏ index và hậu tố cố định trong routing, templates và footer. Thêm categories.php, fields.php, editor.php cho nhãn, thẻ thủ công và lựa chọn bài. Lint đạt, 14 nhóm, tự động 6 thẻ, thủ công rỗng 0. Cần nối truy vấn và thử lưu.
+
+- 23/12/2026 · WB-004 · 06–10 · catalog.php từng gom toàn bộ ID, CSS chọn bài đầu. Đã tách selection.php, sửa front-page.php, CSS và mặc định mẫu. SQLite tìm ICP được 2 máy, chọn 4 tin và 6 máy. Cần thử nâng cấp và giao diện.
+
+- 23/12/2026 · WB-004 · 12 · Tránh ghi đè khi đổi phiên bản. Thêm upgrade.php, tools.php và package.ps1. WordPress nhận ZIP đúng thư mục, 46 thay đổi rồi 0, hoàn tác 46, chạy lại đạt. Có cảnh báo kết nối WordPress.org. Tiếp theo thử cài mới.
+
+- 23/12/2026 · WB-004 · 10–11 · Lỗi mặc định nhãn trống, dự phòng ngôn ngữ và truy vấn nhóm cha trong inc, mẫu chi tiết và editor.php đã sửa. Thêm kiểm thử tests/maxlab*, ảnh thực tế và xử lý blogname cũ. Đạt kiểm tra CLI, hai ngôn ngữ × 9 cỡ, lưu kéo thả và lọc nhóm. Chưa có MySQL. Tiếp theo đóng gói.
+
+- 23/12/2026 · WB-004 · 12 · Tài liệu 2.1 thiếu tùy chọn mới. Cập nhật README, HANDOVER, DECISIONS, PROJECT-STATUS, docs và scripts/deliver.ps1. Đã thử xuất ZIP, 20 ảnh và checksum. Cần kiểm tra staging MySQL trước khi triển khai.
+- 23/12/2026 · WB-004 · Đổi nhãn mặc định trên thẻ bài viết từ “Kiến thức” thành “Tin tức” trong webbu-spectrum/inc/catalog.php. Giữ chuyên mục riêng, ngày đăng và nhãn KO. Lint PHP, cài ZIP sạch, nhập hai lượt và kiểm tra 4 thẻ trang chủ cùng 6 thẻ danh sách mỗi ngôn ngữ đều đạt.

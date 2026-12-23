@@ -77,8 +77,14 @@ function wbc_process($action){
         }
     }finally{delete_option('wbc_running');}
 }
+require_once __DIR__.'/upgrade.php';
 function wbc_tools($demo){
     if(!current_user_can('manage_options')) return;
+    if(!$demo && get_option('wbc_schema')){
+        wbc_upgrade_screen();
+        if(wp_get_environment_type()==='production' || !defined('FQDB')) return;
+        echo '<h2>Công cụ cũ · v2 → 2.1 trên bản thử</h2>';
+    }
     if($demo && (wp_get_environment_type()==='production' || !defined('FQDB'))){
         wbc_host_screen();
         return;
@@ -98,7 +104,7 @@ function wbc_tools($demo){
     if($backup=get_option('wbc_backup')) echo '<p>Backup trong thư mục tạm máy chủ · '.esc_html(basename($backup['file'])).'</p>';
     echo '<form method="post">';
     wp_nonce_field('wbc_operation');
-    if($demo) echo '<p><label><input type="checkbox" name="front"> Đặt trang chủ Web Bư thay trang hiện tại</label></p>';
+    if($demo) echo '<p><label><input type="checkbox" name="front"> Đặt trang chủ MaxLab thay trang hiện tại</label></p>';
     echo '<p>Rollback mềm chuyển các bản Hàn mới chưa chỉnh sửa về nháp, giữ dữ liệu gốc và các trường đã bổ sung. Khôi phục đầy đủ cần bản sao riêng.</p><p><label><input type="checkbox" name="confirm"> Xác nhận thao tác ghi trên bản thử. Nhập mẫu sẽ xuất bản nội dung.</label></p>';
     foreach($actions as $key=>$label) echo '<button class="button" name="operation" value="'.$key.'">'.$label.'</button> ';
     echo '</form><h2>Nhật ký</h2>';

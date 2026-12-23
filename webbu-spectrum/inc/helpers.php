@@ -1,20 +1,20 @@
 <?php
 defined('ABSPATH') || exit;
 add_action('wp_enqueue_scripts',function(){
-    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.1.0');
-    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.1.0',true);
+    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.2.0');
+    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.2.0',true);
 });
 add_action('wp',function(){
     if(defined('WPSEO_VERSION')||defined('RANK_MATH_VERSION')||defined('AIOSEO_VERSION')||defined('SEOPRESS_VERSION')) return;
     remove_action('wp_head','rel_canonical');
     add_action('wp_head',function(){
-        if(wb_poly() && is_tax(WBC_TAX)){echo '<link rel="canonical" href="'.esc_url(get_term_link(get_queried_object())).'">';return;}
+        if(wb_tax() && is_tax('wb_product_category')){ $link=get_term_link(get_queried_object()); if(is_wp_error($link)) return; echo '<link rel="canonical" href="'.esc_url($link).'">';return;}
         if(!is_singular()) return;
         $desc=is_front_page()?wb_copy('hero_text',array_slice(wb_sections()['hero'],2)):wp_trim_words(wp_strip_all_tags(strip_shortcodes(wb_body(get_queried_object_id()))),30,'…');
         if(!post_password_required()) echo '<meta name="description" content="'.esc_attr($desc?:wb_title(get_queried_object_id()).' · '.get_bloginfo('name')).'">';
 
         $url=get_permalink(get_queried_object_id());
-        foreach(['group','wb_p'] as $k) if(!empty($_GET[$k])) $url=add_query_arg($k,sanitize_key($_GET[$k]),$url);
+        foreach(['group','wb_p'] as $k) if(!empty($_GET[$k]) && is_string($_GET[$k])) $url=add_query_arg($k,sanitize_key($_GET[$k]),$url);
         if(!wb_poly()) foreach(['vi','ko'] as $l) echo '<link rel="alternate" hreflang="'.$l.'" href="'.esc_url(add_query_arg('wb_lang',$l,$url)).'">';
         echo '<link rel="canonical" href="'.esc_url(wb_poly()?$url:add_query_arg('wb_lang',wb_lang(),$url)).'">';
     });
@@ -23,7 +23,7 @@ function wb_nav(){
     return ['home'=>wb_t('Trang chủ','홈'),'products'=>wb_t('Sản phẩm','제품'),'news'=>wb_t('Tin tức','소식'),'contact'=>wb_t('Liên hệ','문의')];
 }
 function wb_link($key,$group=''){
-    if($group && isset(wb_terms()[$group])) return esc_url(get_term_link(wb_terms()[$group]));
+    if($group && ($family=wb_family($group))) return esc_url($family['url']);
     $url=wb_url(wb_route_id($key));
     return esc_url($group?add_query_arg('group',$group,$url):$url);
 }
@@ -35,7 +35,7 @@ function wb_logo($dark=false){
     $vars='';
     foreach(['height'=>'h','mobile_height'=>'m','gap'=>'space'] as $key=>$v) if(wb_get($key)) $vars.='--logo-'.$v.':'.absint(wb_get($key)).'px;';
     echo '<a class="logos" style="'.esc_attr($vars).'" href="'.wb_link('home').'">';
-    foreach(['brand'=>'DFAIC','company'=>wb_get('short_name')?:wb_get('name')?:'Web Bư'] as $k=>$v) echo '<strong>'.(wp_get_attachment_image(absint(($dark?wb_get($k.'_dark'):0)?:wb_get($k)),'medium',false,['alt'=>$v,'loading'=>'eager'])?:esc_html($v)).'</strong>';
+    foreach(['brand'=>'DFAIC','company'=>wb_get('short_name')?:wb_get('name')?:wb_brand()] as $k=>$v) echo '<strong>'.(wp_get_attachment_image(absint(($dark?wb_get($k.'_dark'):0)?:wb_get($k)),'medium',false,['alt'=>$v,'loading'=>'eager'])?:esc_html($v)).'</strong>';
     echo '</a>';
 }
 function wb_pic($key,$alt,$id=0,$first=false){
@@ -55,7 +55,7 @@ function wb_contact($mode=''){
         echo '</a>';
     }
     if(!$mode){
-        foreach([wb_get(wb_lang())?:wb_get('vi'),wb_copy('hours',['',''])] as $v) if($v) echo '<p>'.esc_html($v).'</p>';
+        foreach([wb_get(wb_lang()),wb_copy('hours',['',''])] as $v) if($v) echo '<p>'.esc_html($v).'</p>';
         if(wb_get('map')) echo '<a href="'.esc_url(wb_get('map')).'">'.wb_t('Mở bản đồ','지도 보기').'</a>';
     }
 }

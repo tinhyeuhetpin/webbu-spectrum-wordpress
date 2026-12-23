@@ -1,3 +1,10 @@
+# Việc cần duyệt sau WB-004
+
+- Bản sao staging dùng phiên bản MySQL hoặc MariaDB, cache, PHP và plugin chính thức tương ứng hosting. Đối chiếu tùy chỉnh trước khi triển khai.
+- Đo dữ liệu lớn, xem xét chỉ mục tìm kiếm chuyên biệt nếu có bằng chứng về truy vấn chậm. Chưa thêm bảng, plugin hoặc dịch vụ.
+- Kiểm tra Safari và thiết bị thật, quy trình Media Library, bàn phím và đọc màn hình. Phê duyệt biên tập song ngữ trước khi đổi nhãn thật.
+- Chưa đổi URL, thiết kế tổng thể hay cấu trúc dữ liệu sang hệ thống khác.
+
 # Việc cần duyệt sau WB-003
 - Xác nhận phiên bản plugin chính thức cập nhật, kiểm thử tương thích trước khi lên staging có dữ liệu thật.
 - Xem xét phương án snapshot và khôi phục riêng cho MySQL hoặc MariaDB, kiểm thử xung đột với thay đổi sau nâng cấp và dữ liệu lớn.

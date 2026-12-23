@@ -12,7 +12,7 @@
 <header><div class="wrap row"><?php wb_logo(); ?>
 <button class="toggle" aria-expanded="false" aria-label="Menu"><?php wb_icon('menu');?></button>
 <nav><?php foreach(wb_nav() as $k=>$v): ?>
-<div class="drop"><a href="<?=wb_link($k)?>"><?=$v?></a>
+<div class="drop"><a <?=wb_route()===$k||($k==='products'&&(is_tax('wb_product_category')||is_singular('wb_device')))||($k==='news'&&is_singular('wb_news'))?'aria-current="page"':''?> href="<?=wb_link($k)?>"><?=$v?></a>
 <?php if($k==='products'): ?><button aria-label="<?=wb_t('Danh mục','제품 분류')?>" aria-expanded="false"><?php wb_icon('down');?></button>
 <div hidden><?php foreach(wb_families() as $key=>$g) echo '<a href="'.wb_link('products',$key).'">'.esc_html(wb_group($key)).'</a>';?></div>
 <?php endif;?></div><?php endforeach;?></nav>
