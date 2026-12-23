@@ -65,7 +65,8 @@ function ml_product_data($row,$update){
     return compact('lang','model','title','id','post','terms','fields','images');
 }
 function ml_save_product($item){
-    $id=wp_insert_post(wp_slash($item['post']),true);
+    $post=wp_slash($item['post']);
+    $id=$item['id']?wp_update_post($post,true):wp_insert_post($post,true);
     if(is_wp_error($id)) throw new RuntimeException($id->get_error_message());
     if(!$item['id']) pll_set_post_language($id,$item['lang']);
     if($item['terms']) wp_set_object_terms($id,$item['terms'],WBC_TAX);
