@@ -79,6 +79,10 @@ function wbc_process($action){
 }
 function wbc_tools($demo){
     if(!current_user_can('manage_options')) return;
+    if($demo && (wp_get_environment_type()==='production' || !defined('FQDB'))){
+        wbc_host_screen();
+        return;
+    }
     $actions=$demo?['new'=>'Khởi tạo mới','supplement'=>'Bổ sung mẫu']:['migrate'=>'Nâng cấp / tiếp tục','repair'=>'Bổ sung liên kết thiếu','rollback'=>'Rollback mềm'];
     $actions=['preview'=>'Dry-run','backup'=>'Backup SQLite']+$actions;
     $action=sanitize_key($_POST['operation']??'preview');
@@ -87,7 +91,7 @@ function wbc_tools($demo){
         if(isset($actions[$action]) && $action!=='preview' && isset($_POST['confirm'])){
             try{wbc_process($action);echo '<p>Đã xử lý yêu cầu.</p>';}
             catch(RuntimeException $e){echo '<p>'.esc_html($e->getMessage()).'</p>';}
-        }
+        }elseif($action!=='preview') echo '<p>Chưa ghi dữ liệu. Hãy đánh dấu xác nhận.</p>';
     }
     $state=get_option('wbc_progress',get_option('wbc_history',[]));
     echo '<p>Schema '.esc_html(get_option('wbc_schema','v2')).' · Còn '.count($state['pending']??[]).' mục trong lô. Mỗi lượt tối đa 25 mục.</p>';
