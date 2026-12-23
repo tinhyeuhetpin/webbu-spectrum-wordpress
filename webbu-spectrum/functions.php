@@ -6,7 +6,7 @@ add_action('after_setup_theme', function(){
     add_theme_support('responsive-embeds');
 });
 add_action('wp_enqueue_scripts', function(){
-    wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.2.0');
+    wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.3.0');
 });
 function wb_lang(){
     if(wb_poly()) return pll_current_language()==='ko'?'ko':'vi';

@@ -48,3 +48,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-004 · Đổi nhãn mặc định trên thẻ bài viết từ “Kiến thức” thành “Tin tức” trong webbu-spectrum/inc/catalog.php. Giữ chuyên mục riêng, ngày đăng và nhãn KO. Lint PHP, cài ZIP sạch, nhập hai lượt và kiểm tra 4 thẻ trang chủ cùng 6 thẻ danh sách mỗi ngôn ngữ đều đạt.
 
 - 23/12/2026 · WB-005 · 16 · AGENTS.md và baseline ghi màu sai, tải CF7 thừa trên 2.2.0. Kiểm tra Git và QR đạt, cách ly tài nguyên gốc. Đo local, tiếp theo sửa giao diện.
+
+- 23/12/2026 · WB-005 · 11–12 · Sửa màu .row trong style.css, thêm appearance.php, ngày theo vị trí và nhãn KO. Lint đạt, không thêm JS khách. Cần đo lại Chrome và di chuyển nhãn đã lưu.

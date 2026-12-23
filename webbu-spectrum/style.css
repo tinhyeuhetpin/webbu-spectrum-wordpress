@@ -1,6 +1,6 @@
 /*
 Theme Name: MaxLab Spectrum
-Version: 2.2.0
+Version: 2.3.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 */
@@ -20,10 +20,21 @@ svg{vertical-align:middle;flex:none}
 .row{justify-content:space-between;gap:24px}
 .bar,footer,.float a{background:var(--navy);color:white}
 .bar{position:relative;z-index:6;font-size:14px}
-.bar .row{min-height:42px}
+.bar{background:var(--bar-background,#0a3158);color:var(--bar-text_color,#fff)}
+.bar .row{min-height:var(--bar-height,42px);flex-wrap:wrap}
+.bar .phone,.bar .phone:visited{color:var(--bar-phone_color,#fff)}
+.bar .email,.bar .email:visited{color:var(--bar-email_color,#fff)}
+.bar .row>a:is(:hover,:focus),.bar button:is(:hover,:focus){color:var(--bar-hover_color,#bdefff)}
+.bar .row>span{flex:1;min-width:0}
+.bar .drop button{white-space:nowrap}
+.bar-off{display:none}
+@media(min-width:851px){.mobile-language{display:none}}
+@media(max-width:850px){.bar-mobile-off{display:none}.bar .row>span{flex-basis:45%}.bar .row>a{order:2;font-size:11px;gap:4px}}
+.single-wb_news main article{margin:20px auto 0;max-width:850px}
+
 .bar span{margin-right:auto}
 .bar button{border:1px solid #ffffff60;border-radius:999px;padding:3px 12px}
-.bar button:hover,.bar a:hover,footer a:hover{color:#9ceaff}
+footer a:hover{color:#9ceaff}
 header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #1232}
 .admin-bar header{top:32px}
 header .row{min-height:80px}
@@ -60,7 +71,7 @@ p{color:#465d70;margin:0 0 16px}
 .family{display:grid;align-items:center;grid-template-columns:55% 45%;padding-right:10px;background:linear-gradient(100deg,#f3f8fc,white)}
 .family img{mix-blend-mode:multiply;width:100%}
 .family:hover,.card:hover{border-color:#599acf;box-shadow:0 7px 20px #0a315811}
-.family b,small,.card b,.row>a:not(.logos),.family svg,.pages a{color:var(--blue);font-weight:600}
+.family b,small,.card b,main .row>a:not(.logos),.family svg,.pages a{color:var(--blue);font-weight:600}
 .family p,.card p{font-size:15px}
 .family h3{font-size:19px}
 .products,.solutions,.video,.contact{background:var(--gray)}
@@ -109,7 +120,7 @@ header .row{flex-wrap:wrap;gap:0;min-height:61px}
 nav .drop{flex-wrap:wrap;justify-content:space-between;padding:7px 0}
 nav .drop>div{position:static;box-shadow:none;width:100%;background:var(--gray)}
 nav button{padding:0 10px}
-.bar .row>a{display:none}
+.bar .row>a{max-width:100%}
 .split,.lead{grid-template-columns:100%;gap:24px}
 .solutions .split>img{order:0}
 .slide{display:flex;flex-direction:column-reverse;padding:30px 0 0}

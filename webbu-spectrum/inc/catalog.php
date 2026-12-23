@@ -60,7 +60,8 @@ function wb_catalog($news=false,$home=false,$exclude=0,$selected=[],$block=[]){
         $title=wb_title($id);
         $class='';
         if($news){
-            $topic=wb_read('topic',$id)?:wb_t('Tin tức','기술 자료');
+            $topic=wb_read('topic',$id)?:wb_t('Tin tức','소식');
+            if($exclude || !$home) $block['show_date']=wb_get($exclude?'show_related_news_date':'show_archive_news_date',1);
             $label=implode(' · ',array_filter([($block['show_topic']??true)?$topic:'',($block['show_date']??true)?get_the_date('d/m/Y',$id):'']));
             if($home && !$exclude) $class=$position?' news-secondary':' news-featured';
         }else $label=wb_product_groups($id)[0]['display_title']??wb_t('Thiết bị','장비');

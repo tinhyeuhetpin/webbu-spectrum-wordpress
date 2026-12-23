@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: MaxLab Core
- * Version: 2.2.0
+ * Version: 2.3.0
  * Requires PHP: 7.4
  * Requires at least: 6.2
  * License: GPL-2.0-or-later

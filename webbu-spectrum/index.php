@@ -46,7 +46,7 @@ if($news||$product){
             foreach($images as $img){echo '<button class="thumb">';wb_pic(wb_cover($id),$title,$img);echo '</button>';}
         }
         echo '</div><div><h2>'.esc_html(wb_read('model',$id)?:wb_meta($id,'model')?:$title).'</h2>';
-    }else echo '<p>'.esc_html(get_the_date('d/m/Y')).'</p>';
+    }elseif(wb_get('show_single_news_date',false)) echo '<p>'.esc_html(get_the_date('d/m/Y')).'</p>';
 }
 echo '<article>'.apply_filters('the_content',post_password_required()?get_the_password_form():wb_body($id)).'</article>';
 if($route==='contact'){
