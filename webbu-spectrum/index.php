@@ -1,17 +1,24 @@
 <?php
 get_header();
 $id=get_queried_object_id();
-$route=is_page()?array_search($id,get_option('wb_pages',[])):false;
+$route=wb_route();
+$category=wb_poly() && is_tax(WBC_TAX);
 $news=is_singular('wb_news');
 $product=is_singular('wb_device');
 $title=is_singular()?wb_title($id):(is_404()?'404':get_bloginfo('name'));
+if($category) $title=single_term_title('',false);
 $back=$news?'news':'products';
 ?>
 <div class="banner"><div class="wrap"><a href="<?=wb_link('home')?>"><?=wb_nav()['home']?></a>
-<?php if($news||$product) echo ' / <a href="'.wb_link($back).'">'.wb_nav()[$back].'</a>';?>
+<?php if($news||$product||$category) echo ' / <a href="'.wb_link($back).'">'.wb_nav()[$back].'</a>';?>
 <h1><?=esc_html($title)?></h1></div></div>
 <div class="wrap band">
-<?php if(is_singular()){
+<?php if($category){
+    $term=get_queried_object();
+    if($pic=get_term_meta($term->term_id,'wb_banner',true)) wb_pic('hero',$title,$pic,true);
+    echo wp_kses_post(term_description());
+    wb_catalog();
+}elseif(is_singular()){
 the_post();
 if($route==='contact'){
     echo '<div class="split inquiry">';
@@ -24,7 +31,8 @@ if($product) echo '<div class="split detail"><div class="gallery">';
 if($news||$product){
     wb_pic(wb_cover($id),$title,get_post_thumbnail_id($id),true);
     if($product){
-        $images=array_filter(array_map('absint',explode(',',wb_meta($id,'gallery'))));
+        $images=wb_read('gallery',$id);
+        if(!is_array($images) && !metadata_exists('post',$id,'wb_gallery')) $images=array_filter(array_map('absint',explode(',',wb_meta($id,'gallery'))));
         if(!$images && !has_post_thumbnail() && preg_match('/^p[1-6]$/',wb_meta($id,'sample'))){
             $group=wb_meta($id,'group');
             foreach([wb_cover($id),$group] as $pic){echo '<button class="thumb">';wb_pic($pic,$title);echo '</button>';}
@@ -44,12 +52,7 @@ if($route==='contact'){
     echo '</ul></div></div>';
 }
 if($product){
-    foreach(['features'=>wb_t('Đặc điểm','특징'),'uses'=>wb_t('Ứng dụng','응용'),'spec'=>wb_t('Thông số kỹ thuật','기술 사양')] as $k=>$v){
-        $text=wb_t('',wb_meta($id,$k.'_ko'))?:wb_meta($id,$k);
-        if($text) echo '<h3>'.$v.'</h3>'.nl2br(esc_html($text));
-    }
-    if(wb_meta($id,'pdf')) echo '<p><a href="'.esc_url(wb_meta($id,'pdf')).'">Catalogue PDF</a></p>';
-    if(wb_meta($id,'clip')) echo '<video controls preload="none" src="'.esc_url(wb_meta($id,'clip')).'"></video>';
+    wb_details($id);
     wb_cta();echo '</div></div>';
 }
 if($news||$product){
@@ -59,4 +62,3 @@ if($news||$product){
 if($route==='products'||$route==='news') wb_catalog($route==='news');
 }else{while(have_posts()):the_post();?><h2><a href="<?=esc_url(wb_url(get_the_ID()))?>"><?=esc_html(wb_title(get_the_ID()))?></a></h2><?php endwhile;the_posts_pagination();}?>
 </div><?php get_footer();?>
-

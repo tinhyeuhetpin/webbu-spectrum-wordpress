@@ -9,13 +9,16 @@ add_action('wp_enqueue_scripts', function(){
     wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.1.0');
 });
 function wb_lang(){
+    if(wb_poly()) return pll_current_language()==='ko'?'ko':'vi';
     return ($_GET['wb_lang']??get_theme_mod('wb_default'))==='ko' ? 'ko':'vi';
 }
 function wb_t($vi,$ko){ return wb_lang()==='ko'?$ko:$vi; }
 function wb_url($id){
+    if(wb_poly()) return $id?(wb_target(wb_lang(),$id)?:'#'):pll_home_url(wb_lang());
     return add_query_arg('wb_lang',wb_lang(),$id?get_permalink($id):home_url('/'));
 }
 function wb_title($id){
+    if(wb_poly()) return get_the_title($id);
     return wb_t('',get_post_meta($id,'_wb_title',true))?:get_the_title($id);
 }
 add_filter('document_title_parts',function($parts){
@@ -23,7 +26,7 @@ add_filter('document_title_parts',function($parts){
     return $parts;
 });
 
-foreach(['data','helpers','catalog'] as $module) require_once __DIR__.'/inc/'.$module.'.php';
+foreach(['routing','data','helpers','catalog','details'] as $module) require_once __DIR__.'/inc/'.$module.'.php';
 if(!defined('WBC_VERSION')){
     add_action('admin_notices',function(){
         if(current_user_can('manage_options')) echo '<div class="notice notice-warning"><p>Web Bư Spectrum cần Web Bư Core để quản lý sản phẩm và tin tức.</p></div>';

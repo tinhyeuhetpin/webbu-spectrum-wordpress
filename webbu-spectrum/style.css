@@ -44,7 +44,7 @@ h3{font-size:20px;margin:8px 0}
 p{color:#465d70;margin:0 0 16px}
 .hero{background:#dff1fc}
 .slide{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(440px,35vw,540px);padding:38px 0}
-.slide>img,.slide:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:80% center;z-index:-2}
+.slide>picture>img,.slide:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:80% center;z-index:-2}
 .slide:after{content:"";background:linear-gradient(90deg,#e7f6ffd9 0%,#e7f6ffbb 38%,transparent 62%);z-index:-1}
 .pitch{width:48%;max-width:570px}
 .pitch p{font-size:18px;max-width:510px;color:#224562}
@@ -113,7 +113,7 @@ nav button{padding:0 10px}
 .split,.lead{grid-template-columns:100%;gap:24px}
 .solutions .split>img{order:0}
 .slide{display:flex;flex-direction:column-reverse;padding:30px 0 0}
-.slide>img{position:static;height:clamp(215px,48vw,330px);object-position:right}
+.slide>picture>img{position:static;height:clamp(215px,48vw,330px);object-position:right}
 .slide:after{background:linear-gradient(#e4f4ff 0%,#e4f4ff calc(100% - clamp(215px,48vw,330px)),transparent calc(100% - clamp(215px,48vw,330px) + 42px))}
 .pitch{width:100%;padding-bottom:15px}
 .family{display:flex;flex-direction:column-reverse;align-items:flex-start}
@@ -144,3 +144,17 @@ body:has(.float a){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 .hero{text-align:center}.slide{text-align:left}.pager{padding:8px 16px;background:white;border:1px solid var(--line)}
 @media(min-width:1101px){.listing>a:first-child{grid-column:span 2;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:20px}}
 @media(max-width:650px){.float:has(.up:only-child){width:auto;background:transparent;right:6px}}
+
+.slide picture{display:contents}
+.slide:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,var(--shade));z-index:-1}
+.slide.right .pitch{margin-left:auto}
+.slide .pitch :is(h1,h2,p){color:var(--ink)}
+.spec{overflow:auto;margin-bottom:20px}
+.spec table{border-collapse:collapse;min-width:390px;width:100%}
+.spec td,.spec th{padding:8px;border:1px solid var(--line);text-align:left}
+.detail,.detail>div{min-width:0}
+.spec th{background:var(--gray)}
+.drop [aria-disabled]{display:block;color:#526575;padding:8px}
+.logos{gap:var(--logo-space,18px)}
+.logos img{height:var(--logo-h,46px)}
+@media(max-width:650px){.logos img{height:var(--logo-m,38px)}.logos{gap:var(--logo-space,10px)}}

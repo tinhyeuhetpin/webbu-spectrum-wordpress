@@ -1,37 +1,41 @@
 <?php
 defined('ABSPATH') || exit;
 add_action('wp_enqueue_scripts',function(){
-    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.0.0');
-    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.0.0',true);
+    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.1.0');
+    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.1.0',true);
 });
 add_action('wp',function(){
     if(defined('WPSEO_VERSION')||defined('RANK_MATH_VERSION')||defined('AIOSEO_VERSION')||defined('SEOPRESS_VERSION')) return;
     remove_action('wp_head','rel_canonical');
     add_action('wp_head',function(){
+        if(wb_poly() && is_tax(WBC_TAX)){echo '<link rel="canonical" href="'.esc_url(get_term_link(get_queried_object())).'">';return;}
         if(!is_singular()) return;
         $desc=is_front_page()?wb_copy('hero_text',array_slice(wb_sections()['hero'],2)):wp_trim_words(wp_strip_all_tags(strip_shortcodes(wb_body(get_queried_object_id()))),30,'…');
         if(!post_password_required()) echo '<meta name="description" content="'.esc_attr($desc?:wb_title(get_queried_object_id()).' · '.get_bloginfo('name')).'">';
 
         $url=get_permalink(get_queried_object_id());
         foreach(['group','wb_p'] as $k) if(!empty($_GET[$k])) $url=add_query_arg($k,sanitize_key($_GET[$k]),$url);
-        foreach(['vi','ko'] as $l) echo '<link rel="alternate" hreflang="'.$l.'" href="'.esc_url(add_query_arg('wb_lang',$l,$url)).'">';
-        echo '<link rel="canonical" href="'.esc_url(add_query_arg('wb_lang',wb_lang(),$url)).'">';
+        if(!wb_poly()) foreach(['vi','ko'] as $l) echo '<link rel="alternate" hreflang="'.$l.'" href="'.esc_url(add_query_arg('wb_lang',$l,$url)).'">';
+        echo '<link rel="canonical" href="'.esc_url(wb_poly()?$url:add_query_arg('wb_lang',wb_lang(),$url)).'">';
     });
 });
 function wb_nav(){
     return ['home'=>wb_t('Trang chủ','홈'),'products'=>wb_t('Sản phẩm','제품'),'news'=>wb_t('Tin tức','소식'),'contact'=>wb_t('Liên hệ','문의')];
 }
 function wb_link($key,$group=''){
-    $url=wb_url(get_option('wb_pages')[$key]??0);
+    if($group && isset(wb_terms()[$group])) return esc_url(get_term_link(wb_terms()[$group]));
+    $url=wb_url(wb_route_id($key));
     return esc_url($group?add_query_arg('group',$group,$url):$url);
 }
 function wb_icon($k){
     $paths=['globe'=>'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20','down'=>'M6 9l6 6 6-6','next'=>'M3 12h17m-7-7 7 7-7 7','menu'=>'M2 5h20M2 12h20M2 19h20','up'=>'M5 13l7-7 7 7M12 6v15','phone'=>'M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q4 17 3 6q0-3 2-3Z','email'=>'M2 5h20v14H2ZM2 5l10 8L22 5','zalo'=>'M3 17a10 9 0 1 1 5 3L2 22zM8 8h8l-8 8h8','play'=>'M7 4l12 8-12 8z'];
     echo '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'.$paths[$k].'"/></svg>';
 }
-function wb_logo(){
-    echo '<a class="logos" href="'.wb_link('home').'">';
-    foreach(['brand'=>'DFAIC','company'=>wb_get('name')?:'Web Bư'] as $k=>$v) echo '<strong>'.(wp_get_attachment_image(absint(wb_get($k)),'medium',false,['alt'=>$v,'loading'=>'eager'])?:esc_html($v)).'</strong>';
+function wb_logo($dark=false){
+    $vars='';
+    foreach(['height'=>'h','mobile_height'=>'m','gap'=>'space'] as $key=>$v) if(wb_get($key)) $vars.='--logo-'.$v.':'.absint(wb_get($key)).'px;';
+    echo '<a class="logos" style="'.esc_attr($vars).'" href="'.wb_link('home').'">';
+    foreach(['brand'=>'DFAIC','company'=>wb_get('short_name')?:wb_get('name')?:'Web Bư'] as $k=>$v) echo '<strong>'.(wp_get_attachment_image(absint(($dark?wb_get($k.'_dark'):0)?:wb_get($k)),'medium',false,['alt'=>$v,'loading'=>'eager'])?:esc_html($v)).'</strong>';
     echo '</a>';
 }
 function wb_pic($key,$alt,$id=0,$first=false){
@@ -58,12 +62,12 @@ function wb_contact($mode=''){
 function wb_cta(){
     echo '<a class="btn" href="'.wb_link('contact').'">'.wb_t('Liên hệ tư vấn','상담 문의').'</a>';
 }
-function wb_video(){
+function wb_video($block=[]){
     $url=(wb_get('movie')?wp_get_attachment_url(absint(wb_get('movie'))):false)?:(!wb_get('hide_demo')?get_theme_file_uri('demo.mp4'):'');
-    $embed=preg_match('~^https?://(?:www\.|m\.)?(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})~',wb_get('youtube'),$m);
+    if(isset($block['url'])) $url=$block['url'];
+    if(!empty($block['movie'])) $url=wp_get_attachment_url($block['movie']);
+    $embed=preg_match('~^https?://(?:www\.|m\.)?(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})~',$block['youtube']??wb_get('youtube'),$m);
     if(!$embed&&!$url) return;
     echo '<button class="player" aria-label="'.wb_t('Mở video','영상 열기').'" data-'.($embed?'youtube="'.$m[1]:'mp4="'.esc_url($url)).'">';
-    wb_pic('poster','Video',wb_get('poster'));wb_icon('play');echo '</button>';
+    wb_pic('poster','Video',($block['image']??0)?:wb_get('poster'));wb_icon('play');echo '</button>';
 }
-
-

@@ -22,3 +22,4 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 ## WB-003 · 2.1.0 · 23/12/2026
 - WB-003 · Đã chụp baseline, kiểm tra Git, ZIP và kích hoạt plugin trên local.
 - WB-003 · Tách CPT, taxonomy, 14 nhóm ACF, quản trị và nâng cấp theo lô. Hai lần chạy giữ 19 cặp và một nháp chưa dịch.
+- WB-003 · Đã kiểm tra 9 chiều rộng VI/KO, URL cũ, model đồng bộ, bố cục độc lập và rollback mềm trên local.

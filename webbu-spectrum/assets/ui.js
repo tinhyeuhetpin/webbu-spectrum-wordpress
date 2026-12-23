@@ -18,7 +18,7 @@ document.addEventListener('keydown',e=>{
 const up=document.querySelector('.float .up')
 function scrollState(){if(up)up.hidden=scrollY<480}
 scrollState();addEventListener('scroll',scrollState,{passive:true})
-document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>document.querySelectorAll('.slide').forEach((s,i)=>s.hidden=i!==Number(b.dataset.slide)))
+document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>document.querySelectorAll('.slide').forEach((s,i)=>{s.hidden=i!==Number(b.dataset.slide);const t=s.querySelector('template');if(!s.hidden&&t)t.replaceWith(t.content)}))
 document.querySelectorAll('.thumb').forEach(b=>b.onclick=()=>b.parentNode.firstElementChild.replaceWith(b.firstElementChild.cloneNode()))
 document.querySelectorAll('.player').forEach(b=>b.onclick=()=>{
  const y=b.dataset.youtube,el=document.createElement(y?'iframe':'video')
