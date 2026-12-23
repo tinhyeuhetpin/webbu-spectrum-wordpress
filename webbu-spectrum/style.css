@@ -158,3 +158,8 @@ body:has(.float a){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 .logos{gap:var(--logo-space,18px)}
 .logos img{height:var(--logo-h,46px)}
 @media(max-width:650px){.logos img{height:var(--logo-m,38px)}.logos{gap:var(--logo-space,10px)}}
+
+@media(min-width:1101px){.columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}.columns-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.family,.card,nav a,footer a{overflow-wrap:anywhere}
+.family:not(:has(img)){grid-template-columns:1fr}
+nav a[aria-current]{color:var(--blue)}

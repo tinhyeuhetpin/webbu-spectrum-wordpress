@@ -14,6 +14,7 @@ foreach($wb_order as $k=>$position):
     if(!isset($sections[$k])) continue;
     $block=$custom?$position:[];
     if(($custom?empty($block['enabled']):wb_get('hide_'.$k))||($k==='video' && wb_get('hide_demo') && !wb_get('movie') && !wb_get('youtube'))) continue;
+    if($k==='groups' && !($cards=wb_home_groups($block))) continue;
     $r=$sections[$k];
     $title=wb_copy($k.'_title',$r);
     $body=isset($r[2])?wb_copy($k.'_text',array_slice($r,2)):'';
@@ -46,12 +47,10 @@ if($k==='about'){echo '<strong>'.nl2br(esc_html(wb_copy('stats',['','']))).'</st
 echo $heading;
 foreach($block['items']??[] as $item) echo '<h3>'.esc_html($item['title']).'</h3><p>'.esc_html($item['body']).'</p>';
 elseif($k==='groups'):?>
-<?=$heading?><div class="grid">
-<?php foreach(wb_families(true) as $key=>$g):?>
-<a class="family" href="<?=wb_link('products',$key)?>">
-<div><b><?=esc_html($g[0])?></b><h3><?=esc_html(wb_copy($key,[$g[1],$g[2]]))?></h3><p><?=esc_html(wb_copy($key.'_desc',array_slice($g,3)))?></p><?php wb_icon('next');?></div>
-<?php wb_pic($g[5]??$key,wb_group($key),$g[6]??wb_get($key.'_pic'));?></a>
-<?php endforeach;?></div>
+<?=$heading?>
+<?php if($body) echo '<p>'.esc_html($body).'</p>';?>
+<div class="grid columns-<?=intval($block['desktop_columns']??3)?>">
+<?php foreach($cards as $card) wb_group_card($card,$block);?></div>
 <?php elseif($k==='contact'): echo $heading;wb_contact();if(!empty($block['button'])) echo '<a class="btn" href="'.esc_url($block['link']?:wb_link('contact')).'">'.esc_html($block['button']).'</a>';else wb_cta();
 else: ?>
 <div class="row"><?=$heading?><a href="<?=wb_link($k)?>"><?=wb_t('Xem tất cả','전체 보기')?><?php wb_icon('next');?></a></div>

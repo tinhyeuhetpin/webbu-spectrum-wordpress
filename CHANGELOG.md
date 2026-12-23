@@ -35,3 +35,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-004 · XRF trùng từ mã cũ. Đã đối chiếu 14 URL và ghi baseline trong docs/WB-004-*.md, AGENTS.md. Chưa biết Core thật. Tiếp theo sửa thương hiệu.
 
 - 23/12/2026 · WB-004 · 01 · Tên cũ nằm trong PHP và style.css của theme và Core. Đã đổi mặc định, giữ DFAIC. Lint và quét chuỗi VI/KO đạt. Tên lưu cần bước nâng cấp sau.
+
+- 23/12/2026 · WB-004 · 02–05 · Bỏ index và hậu tố cố định trong routing, templates và footer. Thêm categories.php, fields.php, editor.php cho nhãn, thẻ thủ công và lựa chọn bài. Lint đạt, 14 nhóm, tự động 6 thẻ, thủ công rỗng 0. Cần nối truy vấn và thử lưu.

@@ -31,10 +31,11 @@ function wb_catalog($news=false,$home=false,$exclude=0,$selected=[]){
     }
     if(!$news&&!$home){
         $group=wb_poly() && is_tax(WBC_TAX)?get_queried_object()->slug:sanitize_title($_GET['group']??'');
-        if(wb_poly() && isset(wbc_groups()[$group])) $group.='-'.wb_lang();
+        $family=wb_family($group);
+        if($family) $group=$family['slug'];
         $term=sanitize_text_field(wp_unslash($_GET['find']??''));
-        if(isset(wb_terms()[$group])) $args['tax_query'][]=['taxonomy'=>WBC_TAX,'terms'=>[wb_terms()[$group]->term_id]];
-        elseif(isset(wb_groups()[$group])) $args['meta_query'][]=['key'=>'_wb_group','value'=>$group];
+        if(!empty($family['term_id'])) $args['tax_query'][]=['taxonomy'=>WBC_TAX,'terms'=>[$family['term_id']]];
+        elseif($family) $args['meta_query'][]=['key'=>'_wb_group','value'=>$group];
         if($term!==''){
             $ids=get_posts(['post_type'=>$type,'s'=>$term,'search_columns'=>['post_title'],'fields'=>'ids','numberposts'=>-1]);
             $matches=get_posts(['post_type'=>$type,'fields'=>'ids','numberposts'=>-1,'meta_query'=>['relation'=>'OR',['key'=>'wbc_model','value'=>$term,'compare'=>'LIKE'],['key'=>'_wb_title','value'=>$term,'compare'=>'LIKE'],['key'=>'_wb_model','value'=>$term,'compare'=>'LIKE']]]);
@@ -76,8 +77,8 @@ function wb_catalog($news=false,$home=false,$exclude=0,$selected=[]){
         $title=wb_title($id);
         $label=$news?wb_t('Kiến thức','기술 자료').' · '.get_the_date('d/m/Y',$id):(isset(wb_groups()[$key])?wb_group($key):wb_t('Thiết bị','장비'));
         if(wb_poly()&&!$news){
-            $terms=get_the_terms($id,WBC_TAX);
-            $label=$terms&&!is_wp_error($terms)?$terms[0]->name:wb_t('Thiết bị','장비');
+            $terms=wb_product_groups($id);
+            $label=$terms&&!is_wp_error($terms)?$terms[0]['display_title']:wb_t('Thiết bị','장비');
         }
         if($news && wb_read('topic',$id)) $label=wb_read('topic',$id).' · '.get_the_date('d/m/Y',$id);
         $summary=wb_read($news?'lead':'summary',$id)?:wb_body($id);

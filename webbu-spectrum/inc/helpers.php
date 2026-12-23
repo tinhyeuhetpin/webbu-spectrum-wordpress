@@ -8,7 +8,7 @@ add_action('wp',function(){
     if(defined('WPSEO_VERSION')||defined('RANK_MATH_VERSION')||defined('AIOSEO_VERSION')||defined('SEOPRESS_VERSION')) return;
     remove_action('wp_head','rel_canonical');
     add_action('wp_head',function(){
-        if(wb_poly() && is_tax(WBC_TAX)){echo '<link rel="canonical" href="'.esc_url(get_term_link(get_queried_object())).'">';return;}
+        if(wb_tax() && is_tax('wb_product_category')){ $link=get_term_link(get_queried_object()); if(is_wp_error($link)) return; echo '<link rel="canonical" href="'.esc_url($link).'">';return;}
         if(!is_singular()) return;
         $desc=is_front_page()?wb_copy('hero_text',array_slice(wb_sections()['hero'],2)):wp_trim_words(wp_strip_all_tags(strip_shortcodes(wb_body(get_queried_object_id()))),30,'…');
         if(!post_password_required()) echo '<meta name="description" content="'.esc_attr($desc?:wb_title(get_queried_object_id()).' · '.get_bloginfo('name')).'">';
@@ -23,7 +23,7 @@ function wb_nav(){
     return ['home'=>wb_t('Trang chủ','홈'),'products'=>wb_t('Sản phẩm','제품'),'news'=>wb_t('Tin tức','소식'),'contact'=>wb_t('Liên hệ','문의')];
 }
 function wb_link($key,$group=''){
-    if($group && isset(wb_terms()[$group])) return esc_url(get_term_link(wb_terms()[$group]));
+    if($group && ($family=wb_family($group))) return esc_url($family['url']);
     $url=wb_url(wb_route_id($key));
     return esc_url($group?add_query_arg('group',$group,$url):$url);
 }
@@ -55,7 +55,7 @@ function wb_contact($mode=''){
         echo '</a>';
     }
     if(!$mode){
-        foreach([wb_get(wb_lang())?:wb_get('vi'),wb_copy('hours',['',''])] as $v) if($v) echo '<p>'.esc_html($v).'</p>';
+        foreach([wb_get(wb_lang()),wb_copy('hours',['',''])] as $v) if($v) echo '<p>'.esc_html($v).'</p>';
         if(wb_get('map')) echo '<a href="'.esc_url(wb_get('map')).'">'.wb_t('Mở bản đồ','지도 보기').'</a>';
     }
 }

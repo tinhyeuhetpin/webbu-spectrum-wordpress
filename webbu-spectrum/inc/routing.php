@@ -33,10 +33,10 @@ function wb_switch($lang){
         if(empty($_GET[$key])||!is_string($_GET[$key])) continue;
         $v=sanitize_text_field(wp_unslash($_GET[$key]));
         if($key==='group'){
-            $term=get_term_by('slug',$v,WBC_TAX);
-            $to=$term?pll_get_term($term->term_id,$lang):0;
-            if(!$to) continue;
-            $v=get_term($to)->slug;
+            $term=wb_family(sanitize_title($v));
+            $to=$term?pll_get_term($term['term_id'],$lang):0;
+            if(!$to || !($translated=get_term($to,WBC_TAX)) || is_wp_error($translated)) return false;
+            $v=$translated->slug;
         }
         $url=add_query_arg($key,rawurlencode($v),$url);
     }
@@ -69,28 +69,6 @@ add_action('template_redirect',function(){
     foreach(['find','group','wb_p'] as $key) if(isset($_GET[$key])) $url=add_query_arg($key,rawurlencode(sanitize_text_field(wp_unslash($_GET[$key]))),$url);
     if(wp_safe_redirect($url,302)) exit;
 },-20);
-function wb_terms(){
-    static $cache=[];
-    if(!wb_poly()) return [];
-    $l=wb_lang();
-    if(!isset($cache[$l])){
-        $terms=get_terms(['taxonomy'=>WBC_TAX,'hide_empty'=>false,'lang'=>$l]);
-        if(is_wp_error($terms)) return [];
-        usort($terms,function($a,$b){return (int)get_term_meta($a->term_id,'wbc_sort',true)<=>(int)get_term_meta($b->term_id,'wbc_sort',true);});
-        $cache[$l]=array_column($terms,null,'slug');
-    }
-    return $cache[$l];
-}
-function wb_families($home=false){
-    $out=[];
-    $base=wb_groups();
-    foreach(wb_terms() as $slug=>$term){
-        if($home && get_term_meta($term->term_id,'wbc_visible',true)==='0') continue;
-        $key=get_term_meta($term->term_id,'_wbc_key',true);
-        $out[$slug]=[$base[$key][0]??$term->name,$term->name,$term->name,$term->description,$term->description,$key,get_term_meta($term->term_id,'wbc_picture',true)];
-    }
-    return wb_poly()?$out:$base;
-}
 function wb_related_ids($selection){
     $ids=[];
     foreach((array)$selection as $id){

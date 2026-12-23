@@ -45,8 +45,5 @@ function wb_copy($key,$pair){
     return wb_t($vi,wb_get($key.'_ko')?:(wb_get($key.'_vi')?$vi:$pair[1]));
 }
 function wb_group($key){
-    $g=wb_families()[$key]??wb_groups()[$key]??null;
-    if(!$g) return '';
-    if($g[0]===$g[1]) return $g[1];
-    return wb_copy($key,[$g[1],$g[2]]).' · '.$g[0];
+    return wb_family($key)['display_title']??'';
 }
