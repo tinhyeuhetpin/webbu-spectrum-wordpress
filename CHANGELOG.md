@@ -18,3 +18,6 @@
 
 ## 2.0.0 · WB-002 · 23/12/2026
 Tách functions.php và index.php thành inc, header, footer và front-page. Bổ sung hình, WOFF2, quản trị Web Bư, nhập mẫu không ghi đè, tìm kiếm và bộ lọc, tin tức, video và liên hệ. Xem docs/TEST-REPORT.md và HANDOVER.md.
+
+## WB-003 · 2.1.0 · 23/12/2026
+- WB-003 · Đã chụp baseline, kiểm tra Git, ZIP và kích hoạt plugin trên local.
