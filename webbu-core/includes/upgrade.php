@@ -11,6 +11,7 @@ function wbc_upgrade_plan(){
         $plan[]=[$type,$id,$key,$old,$new];
         if($ref && !metadata_exists($type,$id,'_'.$key)) $plan[]=[$type,$id,'_'.$key,null,$ref];
     };
+    if(get_option('blogname')==='Web Bư') $add('option',0,'blogname',WBC_BRAND);
     foreach(['name','short_name'] as $name){
         $key='wbc_global_wbc_'.$name;
         if(get_option($key)==='Web Bư') $add('option',0,$key,WBC_BRAND);

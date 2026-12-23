@@ -30,9 +30,11 @@ if($route==='contact'){
 }
 if($product) echo '<div class="split detail"><div class="gallery">';
 if($news||$product){
-    wb_pic(wb_cover($id),$title,get_post_thumbnail_id($id),true);
+    $images=$product?wb_read('gallery',$id):[];
+    $cover=get_post_thumbnail_id($id)?:($images[0]??0);
+    wb_pic(wb_cover($id),$title,$cover,true);
     if($product){
-        $images=wb_read('gallery',$id);
+        if(is_array($images)) $images=array_values(array_filter($images,'wp_attachment_is_image'));
         if(!is_array($images) && !metadata_exists('post',$id,'wbc_gallery')) $images=array_filter(array_map('absint',explode(',',wb_meta($id,'gallery'))));
         if(!$images && !has_post_thumbnail() && preg_match('/^p[1-6]$/',wb_meta($id,'sample'))){
             $group=wb_meta($id,'group');

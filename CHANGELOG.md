@@ -41,3 +41,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-004 · 06–10 · catalog.php từng gom toàn bộ ID, CSS chọn bài đầu. Đã tách selection.php, sửa front-page.php, CSS và mặc định mẫu. SQLite tìm ICP được 2 máy, chọn 4 tin và 6 máy. Cần thử nâng cấp và giao diện.
 
 - 23/12/2026 · WB-004 · 12 · Tránh ghi đè khi đổi phiên bản. Thêm upgrade.php, tools.php và package.ps1. WordPress nhận ZIP đúng thư mục, 46 thay đổi rồi 0, hoàn tác 46, chạy lại đạt. Có cảnh báo kết nối WordPress.org. Tiếp theo thử cài mới.
+
+- 23/12/2026 · WB-004 · 10–11 · Lỗi mặc định nhãn trống, dự phòng ngôn ngữ và truy vấn nhóm cha trong inc, mẫu chi tiết và editor.php đã sửa. Thêm kiểm thử tests/maxlab*, ảnh thực tế và xử lý blogname cũ. Đạt kiểm tra CLI, hai ngôn ngữ × 9 cỡ, lưu kéo thả và lọc nhóm. Chưa có MySQL. Tiếp theo đóng gói.

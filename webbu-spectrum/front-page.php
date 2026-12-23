@@ -15,7 +15,7 @@ foreach($wb_order as $k=>$position):
     if($custom) $k=$position['acf_fc_layout'];
     if(!isset($sections[$k])) continue;
     $block=$custom?$position:[];
-    if(($custom?empty($block['enabled']):wb_get('hide_'.$k))||($k==='video' && wb_get('hide_demo') && !wb_get('movie') && !wb_get('youtube'))) continue;
+    if(($custom?empty($block['enabled']):wb_get('hide_'.$k))||($k==='video' && wb_get('hide_demo') && empty($block['movie']) && empty($block['youtube']) && !wb_get('movie') && !wb_get('youtube'))) continue;
     if($k==='groups' && !($cards=wb_home_groups($block))) continue;
     if(in_array($k,['products','news'],true)){
         $mode=$k==='news'?'secondary_mode':'selection_mode';

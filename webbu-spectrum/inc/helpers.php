@@ -14,7 +14,7 @@ add_action('wp',function(){
         if(!post_password_required()) echo '<meta name="description" content="'.esc_attr($desc?:wb_title(get_queried_object_id()).' · '.get_bloginfo('name')).'">';
 
         $url=get_permalink(get_queried_object_id());
-        foreach(['group','wb_p'] as $k) if(!empty($_GET[$k])) $url=add_query_arg($k,sanitize_key($_GET[$k]),$url);
+        foreach(['group','wb_p'] as $k) if(!empty($_GET[$k]) && is_string($_GET[$k])) $url=add_query_arg($k,sanitize_key($_GET[$k]),$url);
         if(!wb_poly()) foreach(['vi','ko'] as $l) echo '<link rel="alternate" hreflang="'.$l.'" href="'.esc_url(add_query_arg('wb_lang',$l,$url)).'">';
         echo '<link rel="canonical" href="'.esc_url(wb_poly()?$url:add_query_arg('wb_lang',wb_lang(),$url)).'">';
     });

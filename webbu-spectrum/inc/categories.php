@@ -6,18 +6,26 @@ function wb_tax(){
 function wb_families(){
     static $cache=[];
     $lang=wb_lang();
-    $key=$lang.':'.wp_cache_get_last_changed('terms');
+    $key=$lang.':'.wp_cache_get_last_changed('terms').':'.did_action('updated_term_meta').':'.did_action('added_term_meta').':'.did_action('deleted_term_meta');
     if(isset($cache[$key])) return $cache[$key];
     $base=wb_groups();
     $out=[];
     if(wb_tax()){
-        $args=['taxonomy'=>'wb_product_category','hide_empty'=>false,'pad_counts'=>true];
+        $args=['taxonomy'=>'wb_product_category','hide_empty'=>false];
         if(wb_poly()) $args['lang']=$lang;
         $terms=get_terms($args);
         if(is_wp_error($terms)) return [];
         $map=get_option('wbc_categories',[]);
         $languages=[];
         foreach($map as $pair) foreach($pair as $l=>$id) $languages[$id]=$l;
+        if(!function_exists('pll_get_term_language') && get_option('wbc_schema')){
+            // Read existing Polylang relationships only while the taxonomy API is unavailable.
+            global $wpdb;
+            $rows=$wpdb->get_results($wpdb->prepare("SELECT r.object_id, l.slug FROM {$wpdb->term_relationships} r
+                INNER JOIN {$wpdb->term_taxonomy} t ON t.term_taxonomy_id=r.term_taxonomy_id
+                INNER JOIN {$wpdb->terms} l ON l.term_id=t.term_id WHERE t.taxonomy=%s",'term_language'));
+            foreach($rows as $row) $languages[$row->object_id]=preg_replace('/^pll_/','',$row->slug);
+        }
         if($terms) update_termmeta_cache(wp_list_pluck($terms,'term_id'));
         foreach($terms as $term){
             $id=$term->term_id;
@@ -34,6 +42,17 @@ function wb_families(){
                 'image_id'=>absint($meta('picture')),'banner_id'=>absint($meta('banner')),'sort'=>(int)$meta('sort'),
                 'visible'=>$meta('visible')!=='0','show_label'=>$meta('show_label')!=='0','url'=>$url,
                 'language'=>$lang,'legacy'=>$legacy,'count'=>$term->count];
+        }
+        // Include parents of non-empty children without loading all product relationships.
+        $parents=wp_list_pluck($terms,'parent','term_id');
+        $slugs=wp_list_pluck($terms,'slug','term_id');
+        foreach($out as $family){
+            if(!$family['count']) continue;
+            $parent=$parents[$family['term_id']]??0;
+            while($parent && isset($slugs[$parent],$out[$slugs[$parent]]) && !$out[$slugs[$parent]]['count']){
+                $out[$slugs[$parent]]['count']=1;
+                $parent=$parents[$parent]??0;
+            }
         }
         uasort($out,function($a,$b){
             return ($a['sort']<=>$b['sort'])?:strnatcasecmp($a['name'],$b['name'])?:($a['term_id']<=>$b['term_id']);
@@ -78,7 +97,7 @@ function wb_home_groups($block){
             if(trim($row[$field]??'')!=='') $g[$field]=$row[$field];
         }
         if(!empty($row['image'])) $g['image_id']=$row['image'];
-        if(($row['label_mode']??'default')!=='default') $g['show_label']=$row['label_mode']==='show';
+        if(in_array($row['label_mode']??'',['show','hide'],true)) $g['show_label']=$row['label_mode']==='show';
         $out[$id]=$g;
     }
     return $out;

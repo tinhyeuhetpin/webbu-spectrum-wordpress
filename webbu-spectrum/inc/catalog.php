@@ -35,7 +35,7 @@ function wb_catalog($news=false,$home=false,$exclude=0,$selected=[],$block=[]){
         $term=sanitize_text_field(wp_unslash($_GET['find']??''));
         if(!empty($family['term_id'])) $args['tax_query'][]=['taxonomy'=>'wb_product_category','terms'=>[$family['term_id']]];
         elseif($family) $args['meta_query'][]=['key'=>'_wb_group','value'=>$group];
-        elseif($group!=='' || !empty($_GET['group'])) $args['post__in']=[0];
+        elseif($group!=='' || (isset($_GET['group']) && $_GET['group']!=='')) $args['post__in']=[0];
         $action=wb_poly()?wb_link('products'):esc_url(home_url('/'));
         echo '<form class="filter" action="'.$action.'">';
         if(!wb_poly()) echo '<input type="hidden" name="page_id" value="'.intval(wb_route_id('products')).'"><input type="hidden" name="wb_lang" value="'.wb_lang().'">';

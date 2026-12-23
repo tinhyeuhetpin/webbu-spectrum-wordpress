@@ -42,7 +42,7 @@ function wb_get($key,$default=''){
 }
 function wb_copy($key,$pair){
     $vi=wb_get($key.'_vi')?:$pair[0];
-    return wb_t($vi,wb_get($key.'_ko')?:(wb_get($key.'_vi')?$vi:$pair[1]));
+    return wb_t($vi,wb_get($key.'_ko')?:$pair[1]);
 }
 function wb_group($key){
     return wb_family($key)['display_title']??'';

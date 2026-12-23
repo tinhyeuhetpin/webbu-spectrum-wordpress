@@ -15,7 +15,7 @@ function wbc_choices($layout){
             'category'=>['Danh mục','taxonomy',['taxonomy'=>WBC_TAX,'field_type'=>'select','return_format'=>'id',
                 'add_term'=>0,'load_terms'=>0,'save_terms'=>0,'required'=>1,'instructions'=>'Chọn một nhóm cùng ngôn ngữ. Kéo dòng để đổi vị trí.']],
             'enabled'=>$on,'short_label'=>'Nhãn riêng','display_title'=>'Tiêu đề riêng','short_description'=>['Mô tả riêng','textarea',['rows'=>2]],
-            'image'=>['Ảnh riêng','image'],'label_mode'=>['Nhãn','select',['choices'=>['default'=>'Theo mặc định','show'=>'Hiện','hide'=>'Ẩn']]]
+            'image'=>['Ảnh riêng','image'],'label_mode'=>['Nhãn','select',['default_value'=>'default','choices'=>['default'=>'Theo mặc định','show'=>'Hiện','hide'=>'Ẩn']]]
         ]]
     ];
     if($layout==='products') return [
@@ -75,7 +75,7 @@ add_action('admin_notices',function(){
         if(empty($b['enabled'])) continue;
         if($b['acf_fc_layout']==='groups' && ($b['selection_mode']??'')==='manual'){
             $count=0;
-            foreach($b['cards']?:[] as $card){
+            foreach(($b['cards']??[])?:[] as $card){
                 if(empty($card['category']) || !term_exists($card['category'],WBC_TAX)) echo '<div class="notice notice-warning"><p>Danh mục đã xóa. Hãy chọn lại hoặc bỏ dòng.</p></div>';
                 elseif($card['enabled']) ++$count;
             }

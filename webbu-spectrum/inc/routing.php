@@ -56,7 +56,7 @@ add_action('template_redirect',function(){
     if(!$explicit && !isset($_GET['wb_device']) && !isset($_GET['wb_news'])) return;
     $id=is_singular()?get_queried_object_id():0;
     foreach(['wb_device','wb_news'] as $type){
-        if(!isset($_GET[$type])) continue;
+        if(!isset($_GET[$type]) || !is_string($_GET[$type])) continue;
         $post=get_page_by_path(sanitize_title(wp_unslash((string)$_GET[$type])),OBJECT,$type);
         if(!$post) return;
         $id=$post->ID;
@@ -66,6 +66,6 @@ add_action('template_redirect',function(){
     if(!$id) return;
     $url=wb_target($explicit?$lang:(pll_get_post_language($id)?:'vi'),$id);
     if(!$url) return;
-    foreach(['find','group','wb_p'] as $key) if(isset($_GET[$key])) $url=add_query_arg($key,rawurlencode(sanitize_text_field(wp_unslash($_GET[$key]))),$url);
+    foreach(['find','group','wb_p'] as $key) if(isset($_GET[$key]) && is_string($_GET[$key])) $url=add_query_arg($key,rawurlencode(sanitize_text_field(wp_unslash($_GET[$key]))),$url);
     if(wp_safe_redirect($url,302)) exit;
 },-20);

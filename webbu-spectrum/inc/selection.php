@@ -6,10 +6,19 @@ function wb_public_args($type){
     elseif(get_option('wbc_schema')){
         // Polylang can be temporarily offline. Keep using its stored language relationships.
         if(taxonomy_exists('language')) $args['tax_query'][]=['taxonomy'=>'language','field'=>'slug','terms'=>[wb_lang()]];
-        else $args['meta_query'][]=['key'=>'_wbc_from','compare'=>wb_lang()==='vi'?'NOT EXISTS':'EXISTS'];
+        else $args['wb_offline_language']=wb_lang();
     }
     return $args;
 }
+add_filter('posts_where',function($where,$query){
+    $lang=$query->get('wb_offline_language');
+    if(!in_array($lang,['vi','ko'],true) || !in_array($query->get('post_type'),['wb_news','wb_device'],true) || function_exists('pll_get_post_language')) return $where;
+    global $wpdb;
+    return $where.$wpdb->prepare(" AND EXISTS (SELECT 1 FROM {$wpdb->term_relationships} r
+        JOIN {$wpdb->term_taxonomy} t ON t.term_taxonomy_id=r.term_taxonomy_id
+        JOIN {$wpdb->terms} l ON l.term_id=t.term_id
+        WHERE r.object_id={$wpdb->posts}.ID AND t.taxonomy='language' AND l.slug=%s)",$lang);
+},10,2);
 function wb_valid_picks($ids,$type){
     $valid=[];
     foreach((array)$ids as $id){

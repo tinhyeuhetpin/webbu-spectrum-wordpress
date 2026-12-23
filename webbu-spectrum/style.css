@@ -165,5 +165,5 @@ body:has(.float a){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 nav a[aria-current]{color:var(--blue)}
 
 .lead-1{grid-template-columns:1fr}.lead-1 .news-featured{max-width:750px;margin:auto}.lead-2{--rows:1}.lead-3{--rows:2}
-@media(min-width:901px){.lead>.news-secondary{grid-column:2}}
-@media(max-width:900px){.lead>.news-featured{grid-row:auto}}
+@media(min-width:851px){.lead>.news-secondary{grid-column:2}}
+@media(max-width:850px){.lead>.news-featured{grid-row:auto}}
