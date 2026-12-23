@@ -15,7 +15,7 @@ $back=$news?'news':'products';
 <div class="wrap band">
 <?php if($category){
     $term=get_queried_object();
-    if($pic=get_term_meta($term->term_id,'wb_banner',true)) wb_pic('hero',$title,$pic,true);
+    if($pic=get_term_meta($term->term_id,'wbc_banner',true)) wb_pic('hero',$title,$pic,true);
     echo wp_kses_post(term_description());
     wb_catalog();
 }elseif(is_singular()){
@@ -32,7 +32,7 @@ if($news||$product){
     wb_pic(wb_cover($id),$title,get_post_thumbnail_id($id),true);
     if($product){
         $images=wb_read('gallery',$id);
-        if(!is_array($images) && !metadata_exists('post',$id,'wb_gallery')) $images=array_filter(array_map('absint',explode(',',wb_meta($id,'gallery'))));
+        if(!is_array($images) && !metadata_exists('post',$id,'wbc_gallery')) $images=array_filter(array_map('absint',explode(',',wb_meta($id,'gallery'))));
         if(!$images && !has_post_thumbnail() && preg_match('/^p[1-6]$/',wb_meta($id,'sample'))){
             $group=wb_meta($id,'group');
             foreach([wb_cover($id),$group] as $pic){echo '<button class="thumb">';wb_pic($pic,$title);echo '</button>';}
@@ -42,7 +42,7 @@ if($news||$product){
             array_unshift($images,get_post_thumbnail_id($id));
             foreach($images as $img){echo '<button class="thumb">';wb_pic(wb_cover($id),$title,$img);echo '</button>';}
         }
-        echo '</div><div><h2>'.esc_html(wb_meta($id,'model')?:$title).'</h2>';
+        echo '</div><div><h2>'.esc_html(wb_read('model',$id)?:wb_meta($id,'model')?:$title).'</h2>';
     }else echo '<p>'.esc_html(get_the_date('d/m/Y')).'</p>';
 }
 echo '<article>'.apply_filters('the_content',post_password_required()?get_the_password_form():wb_body($id)).'</article>';

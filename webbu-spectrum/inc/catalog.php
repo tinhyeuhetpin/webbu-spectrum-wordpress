@@ -37,7 +37,7 @@ function wb_catalog($news=false,$home=false,$exclude=0,$selected=[]){
         elseif(isset(wb_groups()[$group])) $args['meta_query'][]=['key'=>'_wb_group','value'=>$group];
         if($term!==''){
             $ids=get_posts(['post_type'=>$type,'s'=>$term,'search_columns'=>['post_title'],'fields'=>'ids','numberposts'=>-1]);
-            $matches=get_posts(['post_type'=>$type,'fields'=>'ids','numberposts'=>-1,'meta_query'=>['relation'=>'OR',['key'=>'wb_model','value'=>$term,'compare'=>'LIKE'],['key'=>'_wb_title','value'=>$term,'compare'=>'LIKE'],['key'=>'_wb_model','value'=>$term,'compare'=>'LIKE']]]);
+            $matches=get_posts(['post_type'=>$type,'fields'=>'ids','numberposts'=>-1,'meta_query'=>['relation'=>'OR',['key'=>'wbc_model','value'=>$term,'compare'=>'LIKE'],['key'=>'_wb_title','value'=>$term,'compare'=>'LIKE'],['key'=>'_wb_model','value'=>$term,'compare'=>'LIKE']]]);
             $args['post__in']=array_merge($ids,$matches)?:[0];
         }
         $action=wb_poly()?wb_link('products'):esc_url(home_url('/'));
@@ -52,7 +52,11 @@ function wb_catalog($news=false,$home=false,$exclude=0,$selected=[]){
         $args['post__in']=wb_related_ids($selected)?:[0];
         $args['orderby']='post__in';
     }elseif(!$news && $home && !$exclude && wb_poly()){
-        $picks=get_posts(['post_type'=>'wb_device','fields'=>'ids','lang'=>wb_lang(),'suppress_filters'=>false,'meta_key'=>'wb_featured','meta_value'=>1,'numberposts'=>6,'orderby'=>'menu_order']);
+        $picks=get_posts(['post_type'=>'wb_device','fields'=>'ids','lang'=>wb_lang(),'suppress_filters'=>false,
+            'meta_query'=>[['key'=>'wbc_featured','value'=>1],['relation'=>'OR',
+                'priority'=>['key'=>'wbc_priority','compare'=>'EXISTS','type'=>'NUMERIC'],
+                ['key'=>'wbc_priority','compare'=>'NOT EXISTS']]],
+            'numberposts'=>6,'orderby'=>['priority'=>'ASC','menu_order'=>'ASC','ID'=>'ASC']]);
         if($picks){$args['post__in']=$picks;$args['orderby']='post__in';}
     }
     $q=new WP_Query($args);

@@ -9,7 +9,7 @@ const p=await browser.newPage({viewport:{width:1440,height:900}})
 p.setDefaultTimeout(20000)
 p.on('pageerror',e=>console.log('JS',e.message.slice(0,120)))
 p.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),new URL(r.url()).pathname)})
-p.on('requestfailed',r=>console.log('failed',new URL(r.url()).pathname))
+p.on('requestfailed',r=>console.log('failed',r.failure()?.errorText,new URL(r.url()).pathname))
 p.on('console',m=>{if(m.type()==='error')console.log('console',m.text().slice(0,80))})
 const go=async path=>{await p.goto(new URL(path,base).href,{waitUntil:'load'})}
 const shot=async(name,fullPage=true)=>{
@@ -40,14 +40,14 @@ for(let [url,name] of [['vi/san-pham/','05-product-list'],['vi/tin-tuc/','07-new
  await shot(name.startsWith('05')?'06-product-detail':'08-news-detail')
  }
  await p.click('.bar button');await p.click('a[lang=ko]')
- console.log(p.url(),await p.innerText('h1'))
+ await p.waitForLoadState('networkidle');console.log(p.url(),await p.innerText('h1'))
 }
 }
 if(!process.env.WB_QA_KEY)return
 await go('wp-login.php')
 await p.fill('#user_login','tester');await p.fill('#user_pass',fs.readFileSync(process.env.WB_QA_KEY,'utf8'));await p.click('#wp-submit')
 for(let [url,name] of [['admin.php?page=wb','11-admin-overview'],['admin.php?page=wb-general','12-admin-general-settings'],['edit-tags.php?taxonomy=wb_product_category&post_type=wb_device','18-admin-categories'],['admin.php?page=mlang','19-admin-polylang'],['admin.php?page=wb-upgrade','20-admin-migration']]){
- await go('wp-admin/'+url);console.log(name,(await p.innerText('body')).slice(-100))
+ await go('wp-admin/'+url);console.log(name,await p.title())
  await shot(name,false)
 }
 for(let [id,groups] of [[process.env.WB_HOME||7,{'slides':'13-admin-banner','blocks':'14-admin-homepage'}],[process.env.WB_DEVICE||11,{'model':'15-admin-product','gallery':'16-admin-gallery','specs':'17-admin-specifications'}]]){
@@ -60,7 +60,7 @@ for(let [id,groups] of [[process.env.WB_HOME||7,{'slides':'13-admin-banner','blo
  if(r && r.y>320){await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width/2,210,{steps:30});await p.mouse.up()}
  }
  for(let [key,name] of Object.entries(groups)){
- const el=p.locator('[data-name=wb_'+key+']').first()
+ const el=p.locator('[data-name=wbc_'+key+']').first()
  if(!await el.count()){console.log('missing',key);continue}
  await el.evaluate(e=>e.scrollIntoView({block:'center'}))
  await p.waitForTimeout(350)

@@ -10,7 +10,7 @@ function wb_details($id){
         if(!$rows){
             $old=$key==='specs'?'spec':$key;
             $text=wb_meta($legacy,$old.wb_t('','_ko'));
-            if($text && !metadata_exists('post',$id,'wb_'.$key)) echo '<h3>'.$label.'</h3><p>'.nl2br(esc_html($text)).'</p>';
+            if($text && !metadata_exists('post',$id,'wbc_'.$key)) echo '<h3>'.$label.'</h3><p>'.nl2br(esc_html($text)).'</p>';
             continue;
         }
         echo '<h3>'.$label.'</h3>';
@@ -33,7 +33,7 @@ function wb_details($id){
     if($docs) foreach($docs as $doc){
         $url=$doc['pdf']?wp_get_attachment_url($doc['pdf']):$doc['url'];
         if($url) echo '<p><a href="'.esc_url($url).'">'.esc_html(($doc['title']?:$doc['kind']).' '.$doc['language']).'</a> '.esc_html($doc['body']).'</p>';
-    }elseif(!metadata_exists('post',$id,'wb_documents') && wb_meta($legacy,'pdf')) echo '<p><a href="'.esc_url(wb_meta($legacy,'pdf')).'">Catalogue PDF</a></p>';
+    }elseif(!metadata_exists('post',$id,'wbc_documents') && wb_meta($legacy,'pdf')) echo '<p><a href="'.esc_url(wb_meta($legacy,'pdf')).'">Catalogue PDF</a></p>';
     $clip=wb_read('clip',$id);
     $url=$clip?wp_get_attachment_url($clip):wb_meta($id,'clip');
     if($url||wb_read('video_url',$id)) wb_video(['url'=>$url,'youtube'=>wb_read('video_url',$id),'image'=>wb_read('cover',$id)]);

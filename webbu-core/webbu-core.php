@@ -24,7 +24,7 @@ function wbc_live(){
 function wbc_types(){
     foreach(['wb_device'=>'Sản phẩm','wb_news'=>'Tin tức'] as $type=>$label){
         if(!post_type_exists($type)) register_post_type($type,[
-            'label'=>$label,'public'=>true,'show_in_rest'=>true,'show_in_menu'=>'wb',
+            'label'=>$label,'public'=>true,'show_in_rest'=>true,'show_in_menu'=>current_user_can('manage_options')?'wb':true,
             'rewrite'=>['slug'=>$type==='wb_device'?'thiet-bi':'bai-viet','with_front'=>false],
             'supports'=>['title','editor','thumbnail','revisions','excerpt']
         ]);
@@ -44,7 +44,7 @@ add_action('wp_loaded',function(){
     if(get_option('wbc_flush')){flush_rewrite_rules(false);delete_option('wbc_flush');}
 });
 function wbc_field($name,$id=false){
-    return wbc_acf()?get_field('wb_'.$name,$id):null;
+    return wbc_acf()?get_field('wbc_'.$name,$id):null;
 }
 function wbc_shared(){
     return ['brand','company','brand_dark','company_dark','height','mobile_height','gap','name','short_name','phone','zalo','email','map','no_phone','no_zalo','no_email','no_up','facebook','linkedin','movie','poster','youtube','hide_demo'];

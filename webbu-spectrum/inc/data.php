@@ -24,7 +24,7 @@ function wb_sections(){
     ];
 }
 function wb_get($key,$default=''){
-    $option='wbc_global_wb_'.$key;
+    $option='wbc_global_wbc_'.$key;
     if(get_option('wbc_schema') && function_exists('wbc_acf') && wbc_acf()){
         $value=get_option($option,null);
         if($value!==null) return $value;

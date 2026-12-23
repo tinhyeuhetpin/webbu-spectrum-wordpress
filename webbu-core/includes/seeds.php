@@ -87,6 +87,7 @@ function wbc_plan($apply=false){
                 'meta_input'=>['_wb_title'=>$ko,'_wb_body'=>$translation,'_wb_sample'=>$k,'_wb_group'=>$row[4]??'','_wb_version'=>'2.0.0']]);
         }
         if(!$id){$errors[]=$vi;continue;}
+        if(wbc_pll() && !pll_get_post_language($id)) pll_set_post_language($id,'vi');
         if($type==='page') $pages[$k]=$id;
         else update_option('wb_seed_'.$k,$id,false);
     }
@@ -98,6 +99,6 @@ function wbc_plan($apply=false){
                 update_option('page_on_front',$pages['home']);
                 update_option('show_on_front','page');
             }
-        }else echo '<p>Chưa hoàn tất. Kiểm tra '.esc_html(implode(', ',$errors)).'</p>';
+        }else throw new RuntimeException('Chưa hoàn tất. Kiểm tra '.implode(', ',$errors));
     }
 }

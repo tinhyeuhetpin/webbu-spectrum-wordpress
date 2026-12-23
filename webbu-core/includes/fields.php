@@ -8,7 +8,7 @@ function wbc_fields($path,$definitions){
         [$label,$type,$config,$mode]=array_pad((array)$definition,4,null);
         $type=$type?:'text';
         $key=$path.'_'.$name;
-        $field=['key'=>'field_wbc_'.$key,'name'=>$path==='root'?'wb_'.$name:$name,'label'=>$label,
+        $field=['key'=>'field_wbc_'.$key,'name'=>$path==='root'?'wbc_'.$name:$name,'label'=>$label,
             'type'=>$type,'translations'=>$mode?:'copy_once'];
         if($type==='repeater'){
             $field['sub_fields']=wbc_fields($key,$config);
@@ -62,7 +62,9 @@ function wbc_schema_fields(){
     $device='post_type:wb_device';
     $add('Product Details',$device,['basic'=>['Thông tin cơ bản','tab'],'model'=>['Model','text',[],'sync'],
         'maker'=>['Thương hiệu','text',[],'sync'],'origin'=>'Xuất xứ','summary'=>['Mô tả ngắn','textarea'],
-        'featured'=>['Nổi bật','true_false'],'priority'=>['Thứ tự ưu tiên','number']]);
+        'featured'=>['Nổi bật','true_false'],'priority'=>['Thứ tự ưu tiên','number',[
+            'conditional_logic'=>[[['field'=>'field_wbc_root_featured','operator'=>'==','value'=>1]]],
+            'instructions'=>'Số nhỏ hiển thị trước khi không chọn thủ công trên trang chủ.']]]);
     $add('Product Gallery',$device,['gallery'=>['Thư viện ảnh','gallery',[],'sync'],'clip'=>$media,'video_url'=>['YouTube','url'],
         'cover'=>['Poster','image'],'feature_tab'=>['Đặc điểm','tab'],'features'=>['Đặc điểm','repeater',$items],
         'use_tab'=>['Ứng dụng','tab'],'uses'=>['Ứng dụng','repeater',$items]]);
@@ -83,7 +85,16 @@ function wbc_schema_fields(){
 }
 add_action('acf/init',function(){
     if(!wbc_acf()) return;
-    foreach(wbc_schema_fields() as $group) acf_add_local_field_group($group);
+    foreach(wbc_schema_fields() as $group){
+        if($group['location'][0][0]['param']==='page_type'){
+            $home=get_option('wb_pages')['home']??0;
+            if($home && wbc_pll()) foreach(['vi','ko'] as $lang){
+                $id=pll_get_post($home,$lang);
+                if($id) $group['location'][]=[['param'=>'page','operator'=>'==','value'=>(string)$id]];
+            }
+        }
+        acf_add_local_field_group($group);
+    }
     foreach(['general'=>'Cài đặt chung','brand'=>'Logo và nhận diện','video'=>'Video','contact'=>'Liên hệ','footer'=>'Chân trang'] as $slug=>$label){
         acf_add_options_page(['parent_slug'=>'wb','page_title'=>$label,'menu_slug'=>'wb-'.$slug,
             'post_id'=>'wbc_global','capability'=>'manage_options','redirect'=>false,'autoload'=>false,'update_button'=>'Lưu thay đổi']);

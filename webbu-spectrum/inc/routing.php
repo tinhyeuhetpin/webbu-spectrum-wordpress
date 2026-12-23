@@ -76,7 +76,7 @@ function wb_terms(){
     if(!isset($cache[$l])){
         $terms=get_terms(['taxonomy'=>WBC_TAX,'hide_empty'=>false,'lang'=>$l]);
         if(is_wp_error($terms)) return [];
-        usort($terms,function($a,$b){return (int)get_term_meta($a->term_id,'wb_sort',true)<=>(int)get_term_meta($b->term_id,'wb_sort',true);});
+        usort($terms,function($a,$b){return (int)get_term_meta($a->term_id,'wbc_sort',true)<=>(int)get_term_meta($b->term_id,'wbc_sort',true);});
         $cache[$l]=array_column($terms,null,'slug');
     }
     return $cache[$l];
@@ -85,9 +85,9 @@ function wb_families($home=false){
     $out=[];
     $base=wb_groups();
     foreach(wb_terms() as $slug=>$term){
-        if($home && get_term_meta($term->term_id,'wb_visible',true)==='0') continue;
+        if($home && get_term_meta($term->term_id,'wbc_visible',true)==='0') continue;
         $key=get_term_meta($term->term_id,'_wbc_key',true);
-        $out[$slug]=[$base[$key][0]??$term->name,$term->name,$term->name,$term->description,$term->description,$key,get_term_meta($term->term_id,'wb_picture',true)];
+        $out[$slug]=[$base[$key][0]??$term->name,$term->name,$term->name,$term->description,$term->description,$key,get_term_meta($term->term_id,'wbc_picture',true)];
     }
     return wb_poly()?$out:$base;
 }
@@ -98,5 +98,5 @@ function wb_related_ids($selection){
         if($id && wb_poly()) $id=pll_get_post($id,wb_lang());
         if($id && get_post_status($id)==='publish') $ids[]=$id;
     }
-    return array_unique($ids);
+    return array_values(array_unique($ids));
 }

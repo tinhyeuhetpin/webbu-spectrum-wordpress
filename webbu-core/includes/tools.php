@@ -2,6 +2,7 @@
 defined('ABSPATH') || exit;
 
 function wbc_backup(){
+    global $wpdb;
     if(!defined('FQDB')||!class_exists('SQLite3')||!is_file(FQDB)) throw new RuntimeException('Cần sao lưu DB bằng công cụ máy chủ ngoài SQLite.');
     $dir=realpath(sys_get_temp_dir());
     if(!$dir || stripos(wp_normalize_path($dir).'/',wp_normalize_path(ABSPATH))===0) throw new RuntimeException('Kiểm tra thư mục sao lưu riêng.');
@@ -9,7 +10,11 @@ function wbc_backup(){
     if(!$file) throw new RuntimeException('Không thể tạo tệp sao lưu.');
     $source=new SQLite3(FQDB,SQLITE3_OPEN_READONLY);
     $target=new SQLite3($file);
-    if(!$source->backup($target)||$target->querySingle('PRAGMA integrity_check')!=='ok') throw new RuntimeException('Không xác minh được bản sao.');
+    $table=str_replace('"','""',$wpdb->options);
+    // Never restore the lock held by this backup or a reference to an older backup.
+    if(!$source->backup($target)
+        || !$target->exec("DELETE FROM \"$table\" WHERE option_name IN ('wbc_running','wbc_backup')")
+        || $target->querySingle('PRAGMA integrity_check')!=='ok') throw new RuntimeException('Không xác minh được bản sao.');
     $target->close();$source->close();
     update_option('wbc_backup',['file'=>$file,'hash'=>hash_file('sha256',$file)],false);
 }

@@ -6,12 +6,13 @@ function wbc_sources(){
     $ids=array_merge($ids,get_posts(['post_type'=>['wb_device','wb_news'],'post_status'=>['publish','draft','pending','private'],
         'fields'=>'ids','numberposts'=>-1,'orderby'=>'ID','order'=>'ASC','lang'=>'','suppress_filters'=>true]));
     return array_values(array_filter(array_unique($ids),function($id){
+        if(!in_array(get_post_type($id),['page','wb_device','wb_news'],true) || in_array(get_post_status($id),['trash','auto-draft'],true)) return false;
         return get_post($id) && (!wbc_pll()||in_array(pll_get_post_language($id),[false,'','vi'],true));
     }));
 }
 function wbc_fill($id,$key,$value){
     if($value===null||$value===''||$value===[]) return;
-    $name='wb_'.$key;
+    $name='wbc_'.$key;
     if($id==='wbc_global'){
         if(get_option('wbc_global_'.$name,null)!==null) return;
     }elseif(metadata_exists(is_object($id)?'term':'post',is_object($id)?$id->term_id:$id,$name)) return;
@@ -128,7 +129,7 @@ function wbc_migrate_one($src,$terms,&$notes){
             $ko=$prior[0]->ID;
             if($prior[0]->post_status==='trash'||(pll_get_post($ko,'vi') && pll_get_post($ko,'vi')!=$src)) throw new RuntimeException('Kiểm tra liên kết #'.$src);
         }elseif($title||$body){
-            $ready=$title && ($body||in_array($route,['home','products','news'],true));
+            $ready=$title && ($body || (in_array($route,['home','products','news'],true) && !trim($post->post_content)));
             $meta=['_wbc_from'=>$src];
             foreach(['_thumbnail_id','_wb_sample','_wb_group','_wb_version','_wb_clip'] as $key) $meta[$key]=get_post_meta($src,$key,true);
             $ko=wp_insert_post(wp_slash(['post_type'=>$post->post_type,'post_status'=>$ready && $post->post_status==='publish' && !$post->post_password?'publish':'draft',
