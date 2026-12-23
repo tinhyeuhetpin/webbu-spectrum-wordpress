@@ -25,3 +25,4 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - WB-003 · Đã kiểm tra 9 chiều rộng VI/KO, URL cũ, model đồng bộ, bố cục độc lập và rollback mềm trên local.
 - WB-003 · Tiền tố wbc_ bảo toàn 103 mục meta v2. Kiểm tra ZIP sạch, nhập hai lần, tắt bật ba plugin, phục hồi SQLite và rollback 18 bản chưa sửa.
 - WB-003 · Đo truy vấn PHP giảm từ 150 xuống 57. Đã kiểm tra lặp nhập từ ZIP sạch và liên kết hai chiều của bài và nhóm.
+- WB-003 · Bổ sung ma trận ACF, hướng dẫn phục hồi, bàn giao và báo cáo Lighthouse trung vị ba lượt. Xác minh tệp kiểm thử PHP và JS.

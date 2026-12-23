@@ -4,3 +4,6 @@
 - Nâng cấp theo hướng bổ sung. V1 không có dấu vân tay để phân biệt bài gốc với bài đã sửa nên giữ cả năm bài mẫu cũ. Dùng ID, khóa mẫu và tiêu đề cùng loại để nhận diện. Không tự xuất bản lại bài nháp hoặc bài trong thùng rác.
 - Tách nhóm thiết bị thành sáu khóa cố định. Không tạo taxonomy mới trên dữ liệu v1. Mỗi ảnh có thể được thay bằng Media Library, ảnh mẫu đi cùng theme.
 - Giữ khu vực nội dung trang chủ trong theme mods để có thể thay đổi thứ tự. Nội dung trình sửa trang Home v1 được lưu lại nhưng không tự chèn vào bố cục mới.
+
+## WB-003 · 23/12/2026
+Dùng Core đăng ký dữ liệu độc lập theme. Chọn ACF PHP với tên wbc_* riêng để bảo toàn meta v2. Tách từng Page bằng Polylang, dùng chung logo, đồng bộ model, thương hiệu, gallery. Không đồng bộ bảng theo chỉ số. Cấu hình dịch chung dùng hai ô VI/KO. Tạm chuyển hướng 302 và giữ prefix thiet-bi, bai-viet để tránh xung đột slug Page. Chỉ ghi trên bản sao, backup SQLite, rollback mềm bảo vệ bài đã sửa.

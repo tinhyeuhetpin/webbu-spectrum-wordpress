@@ -1,11 +1,14 @@
-# WB-002 · Hiệu năng · 23/12/2026
-Lighthouse CLI trong Chrome headless, trang chủ VI khi đăng xuất, WordPress local PHP 8.4 và SQLite. Một lần đo mỗi cấu hình cho ZIP cuối. Cho phép lập chỉ mục trên bản thử chỉ nghe ở loopback, máy chủ thử chuyển /robots.txt đến WordPress. Không thay đổi production.
+# WB-003 · Hiệu năng · 23/12/2026
 
-|Cấu hình|Performance|Accessibility|SEO|LCP|CLS|
-|---|---:|---:|---:|---:|---:|
-|Desktop preset|100|100|100|0,615 s|0,00074|
-|Mobile mặc định|93|100|100|2,637 s|0|
+Chrome headless và Lighthouse CLI, trang chủ tiếng Việt khi đăng xuất, PHP 8.4.13, WP 7.2 và SQLite trên cùng máy. Mỗi giá trị là trung vị ba lần theo preset desktop và mobile. Các bản cài tách biệt, không có cache toàn trang. Không suy rộng sang môi trường thật.
 
-Bản thử trước đó thiếu meta description và bị chặn index nên SEO 54. Đã bổ sung mô tả và đo lại. Mobile còn vượt mục tiêu LCP 2,5 s. Đo lại trên hosting thật, đặc biệt cho bản Hàn. Không suy rộng từ localhost sang tốc độ của khách hàng.
+|Phiên bản|Thiết bị|Performance|Accessibility|SEO|LCP ms|CLS|Request|Byte tải|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|2.0|Desktop|100|100|100|616|0,00060|37|718885|
+|2.1|Desktop|99|100|100|614|0,00074|37|675214|
+|2.0|Mobile|93|100|100|2637|0|31|560183|
+|2.1|Mobile|93|100|100|2637|0|31|516512|
 
-Dung lượng chưa nén truyền tải của style.css là 9.018 byte, ui.js 1.555 byte và admin.js 599 byte. CSS phông chữ riêng VI 3.665 byte, KO 87.834 byte. Tổng CSS KO thô vượt 80 KB. Chưa xác nhận ngưỡng sau minify. WOFF2 tổng 3.649.784 byte chia theo unicode-range, không tải toàn bộ khi mở một trang. Ảnh đầu ưu tiên cao, ảnh dưới tải chậm. MP4 và YouTube chỉ gắn sau tương tác.
+Đo riêng bằng curl tới localhost cho TTFB trung vị 476 ms ở v2 và 696 ms ở v2.1. Khi chạy qua PHP CLI với trang chủ có 6 nhóm, số truy vấn WordPress trung vị từ 19 lên 57, bộ nhớ đỉnh từ 44 lên 56 MiB. Kết quả CLI dùng để so sánh tương đối. Thời gian LCP là mô phỏng của Lighthouse, không cùng lượt với curl.
+
+Trước tối ưu v2.1, trace cho thấy 150 truy vấn. Chỉ lấy các tùy chọn chung và nạp theo lô giúp giảm 93 truy vấn. Chi phí máy chủ vẫn tăng khi bật hai plugin Pro và dịch taxonomy. LCP mobile còn vượt 2,5 giây. Cần kiểm tra cache tách VI và KO cùng tốc độ máy chủ thực.
