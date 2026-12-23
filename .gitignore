@@ -49,3 +49,5 @@ polylang-pro*/
 *.bak
 *.dump
 *.sqlite*
+
+/webbu-assets/
