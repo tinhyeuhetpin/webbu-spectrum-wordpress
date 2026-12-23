@@ -1,0 +1,44 @@
+# Môi trường kiểm thử, bản đóng gói và bản sao lưu
+/.qa/
+/dist/
+*.zip
+*.bundle
+*.wpress
+*.tar.gz
+
+# WordPress và dữ liệu cục bộ
+wp-config.php
+wp-config-*.php
+!wp-config-sample.php
+uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backups/
+wp-content/ai1wm-backups/
+wp-content/database/
+wp-content/languages/
+/wp-admin/
+/wp-includes/
+*.log
+
+# Bí mật, cấu hình riêng và cơ sở dữ liệu
+.env*
+auth.json
+.npmrc
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
+*.sql.*
+*.sqlite*
+*.db
+*.db-*
+
+# Công cụ phát triển
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

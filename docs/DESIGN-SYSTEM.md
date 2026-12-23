@@ -1,0 +1,2 @@
+# Hệ thống thiết kế
+Khung rộng tối đa 1280 px, lề điện thoại 18 px. Navy #0A3158 cho tiêu đề và chân trang, xanh #005BAA cho thao tác, #F3F7FA phân khu. Viền 1 px, góc 5–8 px. Be Vietnam Pro 400, 600, 700 và Noto Sans KR biến thiên, WOFF2 cục bộ từ Fontsource, giấy phép OFL trong assets. Cỡ thân bài 16 px, H1 trang chủ 32–54 px. Dưới 1101 px lưới còn hai cột, dưới 851 px thu menu và tách ảnh banner, dưới 651 px danh mục một cột. Không tự chuyển ảnh hoặc phát video.

@@ -1,0 +1,29 @@
+const controls=document.querySelectorAll('.bar button[aria-expanded],header button[aria-expanded]')
+function expand(button,open){
+ button.setAttribute('aria-expanded',String(open))
+ if(button.classList.contains('toggle'))button.nextElementSibling.classList.toggle('open',open)
+ else button.nextElementSibling.hidden=!open
+}
+document.addEventListener('click',e=>{
+ for(const button of controls){
+ if(button.contains(e.target))expand(button,button.getAttribute('aria-expanded')!=='true')
+ else if(!button.nextElementSibling.contains(e.target))expand(button,false)
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')for(const button of [...controls].reverse())if(button.getAttribute('aria-expanded')==='true'){
+ expand(button,false);button.focus();break
+ }
+})
+const up=document.querySelector('.float .up')
+function scrollState(){if(up)up.hidden=scrollY<480}
+scrollState();addEventListener('scroll',scrollState,{passive:true})
+document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>document.querySelectorAll('.slide').forEach((s,i)=>s.hidden=i!==Number(b.dataset.slide)))
+document.querySelectorAll('.thumb').forEach(b=>b.onclick=()=>b.parentNode.firstElementChild.replaceWith(b.firstElementChild.cloneNode()))
+document.querySelectorAll('.player').forEach(b=>b.onclick=()=>{
+ const y=b.dataset.youtube,el=document.createElement(y?'iframe':'video')
+ el.title=b.getAttribute('aria-label')
+ el.controls=true;el.allowFullscreen=true
+ el.src=y?'https://www.youtube-nocookie.com/embed/'+y:b.dataset.mp4
+ b.replaceWith(el);el.focus()
+})
