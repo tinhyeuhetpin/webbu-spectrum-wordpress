@@ -8,7 +8,7 @@
  */
 defined('ABSPATH') || exit;
 define('WBC_BRAND','MaxLab');
-define('WBC_PLUGIN_VERSION','2.2.0');
+define('WBC_PLUGIN_VERSION','2.3.0');
 define('WBC_VERSION','2.1.0'); // Existing data schema.
 define('WBC_TAX','wb_product_category');
 function wbc_acf(){

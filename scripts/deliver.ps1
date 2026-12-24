@@ -1,22 +1,18 @@
 $ErrorActionPreference='Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
-$out='dist/v2.2.0'
-git archive -o "$out/maxlab-spectrum-v2.2.0-source.zip" HEAD webbu-spectrum webbu-core docs tests scripts README.md AGENTS.md NOTES.md DECISIONS.md HANDOVER.md CHANGELOG.md PROJECT-STATUS.md .gitignore
+$out='dist/v2.3.0'
+git archive -o "$out/maxlab-spectrum-v2.3.0-source.zip" HEAD webbu-spectrum webbu-core docs tests scripts README.md AGENTS.md NOTES.md DECISIONS.md HANDOVER.md CHANGELOG.md PROJECT-STATUS.md .gitignore
 if($LASTEXITCODE){throw 'git archive'}
 $docs=@{
-    'UPGRADE-2.1-TO-2.2'='upgrade-guide'
-    'ADMIN-GUIDE'='admin-guide'
-    'WB-004-AUDIT-REPORT'='audit-report'
-    'TEST-REPORT'='test-report'
-    'WB-004-TEST-MATRIX'='WB-004-TEST-MATRIX'
-    'CATEGORY-GUIDE'='CATEGORY-GUIDE'
-    'FEATURED-NEWS-GUIDE'='FEATURED-NEWS-GUIDE'
-    'PERFORMANCE'='performance'
+    'UPGRADE-2.2-TO-2.3'='upgrade-guide'
+    'MAXLAB-USER-GUIDE'='admin-guide'
+    'WB-005-PERFORMANCE'='performance-report'
+    'WB-005-TEST-MATRIX'='test-report'
     'ROLLBACK-GUIDE'='rollback-guide'
 }
 foreach($name in $docs.Keys){
     $text=Get-Content -LiteralPath "docs/$name.md" -Raw -Encoding utf8
-    $text.Replace('](images/','](screenshots/') | Set-Content -LiteralPath "$out/$($docs[$name]).md" -Encoding utf8 -NoNewline
+    $text.Replace('](wb005/','](screenshots/') | Set-Content -LiteralPath "$out/$($docs[$name]).md" -Encoding utf8 -NoNewline
 }
 Push-Location $out
 try{
