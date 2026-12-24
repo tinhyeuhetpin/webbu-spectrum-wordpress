@@ -66,3 +66,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-005 · 04–05 · Dùng wp_update_post cho cập nhật một phần. Đã xác minh ICP-750 giữ trạng thái, nội dung, ngày, slug và trích dẫn. Xuất rồi đọc lại cả hai ngôn ngữ bằng XLSX và CSV.
 
 - 24/12/2026 · WB-005 · 14–15 · Giảm dịch bố cục bằng font hệ thống trên di động và banner nhỏ. Giữ nguyên tên pháp nhân bản KO, ẩn nút nổi khi thấy form. Lint, nâng cấp ZIP, thử form bị thiếu tên và hai lần gửi cô lập đạt.
+
+- 24/12/2026 · WB-005 · 10 · Hướng dẫn 24 thao tác, 8 ảnh nội bộ đã che tài khoản. Kiểm tra bản in PDF 8 trang và bố cục từng trang. Tài liệu nằm ngoài frontend.
