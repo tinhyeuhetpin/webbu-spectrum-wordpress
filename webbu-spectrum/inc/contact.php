@@ -45,7 +45,7 @@ function wb_consult($where,$heading='',$block=[]){
     $get=function($field,$vi,$ko){return wb_get($field.'_'.wb_lang())?:wb_t($vi,$ko);};
     echo '<div class="ml-consult'.($form?'':' without-form').'"><div>';
     if($page){
-        echo '<h2>'.esc_html($get('company_title','Công ty Cổ phần Thiết bị Maxlab','Maxlab 장비 주식회사')).'</h2><strong>'.wb_t('(Đại diện tại Việt Nam)','(베트남 대표)').'</strong>';
+        echo '<h2>'.esc_html($get('company_title','Công ty Cổ phần Thiết bị Maxlab','Công ty Cổ phần Thiết bị Maxlab')).'</h2><strong>'.wb_t('(Đại diện tại Việt Nam)','(베트남 대표)').'</strong>';
         $text=$get('company_intro','Khám phá sự vượt trội thông qua các sản phẩm của chúng tôi. Hãy liên hệ với chúng tôi ngay hôm nay để tìm hiểu về các giải pháp hiện có và chọn ra sản phẩm phù hợp nhất với doanh nghiệp của bạn.','Maxlab의 제품과 기술을 만나보세요. 지금 문의하시면 귀사에 적합한 솔루션과 제품을 안내해 드립니다.');
     }else{
         $title=wb_get('home_heading_'.wb_lang());

@@ -64,3 +64,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 23/12/2026 · WB-005 · 07–09 · Thống kê tùy chọn 507 byte gzip và rà nội dung theo lô. Trình duyệt không gửi lúc mở trang, giả lập bấm điện thoại nhận HTTP 200. Đã mở các màn hình quản trị và lint PHP.
 
 - 23/12/2026 · WB-005 · 04–05 · Dùng wp_update_post cho cập nhật một phần. Đã xác minh ICP-750 giữ trạng thái, nội dung, ngày, slug và trích dẫn. Xuất rồi đọc lại cả hai ngôn ngữ bằng XLSX và CSV.
+
+- 24/12/2026 · WB-005 · 14–15 · Giảm dịch bố cục bằng font hệ thống trên di động và banner nhỏ. Giữ nguyên tên pháp nhân bản KO, ẩn nút nổi khi thấy form. Lint, nâng cấp ZIP, thử form bị thiếu tên và hai lần gửi cô lập đạt.

@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 add_action('wp_enqueue_scripts',function(){
-    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.3.0');
+    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.3.0','(min-width:851px)');
     wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.3.0',true);
 });
 add_action('wp',function(){
