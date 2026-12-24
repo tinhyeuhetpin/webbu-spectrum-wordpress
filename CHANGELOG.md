@@ -68,3 +68,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 24/12/2026 · WB-005 · 14–15 · Giảm dịch bố cục bằng font hệ thống trên di động và banner nhỏ. Giữ nguyên tên pháp nhân bản KO, ẩn nút nổi khi thấy form. Lint, nâng cấp ZIP, thử form bị thiếu tên và hai lần gửi cô lập đạt.
 
 - 24/12/2026 · WB-005 · 10 · Hướng dẫn 24 thao tác, 8 ảnh nội bộ đã che tài khoản. Kiểm tra bản in PDF 8 trang và bố cục từng trang. Tài liệu nằm ngoài frontend.
+
+- 24/12/2026 · WB-005 · 06–16 · Ghi cách cấu hình và vận hành, nâng cấp và hoàn tác. Đã thử đổi màu, thay và phục hồi QR, kiểm tra CF7 vắng mặt và bộ đếm khi tắt.

@@ -1,3 +1,9 @@
+# WB-005 · 24/12/2026
+
+Duy trì slug, field key và quan hệ Polylang. Nâng cấp theo yêu cầu của quản trị viên. CF7 quản lý gửi thư. QR tĩnh có thể thay bằng Media. Font hệ thống cho màn hình nhỏ để tránh dịch bố cục. Dùng thư viện chuẩn PHP cho bảng tính giới hạn 500 dòng để tránh dependency ngoài. JSON chỉ phục hồi trên cùng site. Thống kê tổng hợp tắt mặc định.
+
+---
+
 # WB-002 · 23/12/2026
 - Giữ CPT của theme để tránh đổi URL và không yêu cầu plugin mới. Nếu đổi theme, cần đăng ký lại CPT để truy cập.
 - Dùng tham số wb_lang để chuyển tại chỗ. Cache cần phân biệt wb_lang, wb_p, find và group.

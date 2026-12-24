@@ -1,3 +1,11 @@
+# Hoàn tác 2.3.0 về 2.2
+
+1. Ngừng sửa nội dung và lưu bản sao hiện tại. Trước khi hạ phiên bản, vào MaxLab → Công cụ nâng cấp, xác nhận và chọn Hoàn tác 2.3. Xem báo cáo mục bỏ qua nếu đã chỉnh tay. Đối chiếu nhãn và thông tin liên hệ. Thao tác này chỉ xử lý những giá trị được công cụ ghi.
+2. Nếu vừa khôi phục JSON nhầm, dùng Công cụ → Sao lưu cấu hình → Xem trước hoàn tác. Thực hiện theo thứ tự ngược các lần ghi. Sản phẩm đã nhập, form đã tạo và số liệu không thuộc hai thao tác hoàn tác này.
+3. Để quay lại đầy đủ, dùng bản sao tệp và cơ sở dữ liệu cùng thời điểm trước nâng cấp. Kiểm tra phần phát sinh sau sao lưu trước khi thay database. Cài lại đúng cặp Core và theme 2.2.0, xóa cache, kiểm tra cả hai ngôn ngữ và đường dẫn. Không chạy nhập mẫu.
+
+---
+
 # Hoàn tác 2.2.0 về 2.1
 
 Dừng biên tập và sao lưu hiện trạng. Tại MaxLab → Công cụ nâng cấp, kiểm tra báo cáo, xác nhận sao lưu và chọn Hoàn tác 2.2 trước khi thay mã cũ. Công cụ dùng wbc_220_snapshot và so sánh bố cục, giá trị. Nếu có chỉnh sửa, dừng để đối chiếu trên bản sao, không xóa khóa hoặc sửa SQL trực tiếp. Hoàn tác chỉ xử lý các trường do công cụ thay đổi. Không phục hồi toàn bộ website hoặc lịch sử biên tập.
