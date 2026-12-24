@@ -72,3 +72,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 24/12/2026 · WB-005 · 06–16 · Ghi cách cấu hình và vận hành, nâng cấp và hoàn tác. Đã thử đổi màu, thay và phục hồi QR, kiểm tra CF7 vắng mặt và bộ đếm khi tắt.
 
 - 24/12/2026 · WB-005 · 16 · Đóng gói và kiểm tra bản sạch cùng bản nâng cấp. Phát hiện và sửa hằng phiên bản Core 2.2.0 còn sót. Kiểm tra 18 nhóm, JSON, XLSX, CSV, có và thiếu CF7 đạt.
+
+- 24/12/2026 · WB-005 · 01–16 · 192 lượt so sánh Chrome, 81 tổ hợp responsive. Lighthouse trang chủ 93 mobile và 99 desktop. LCP mobile 2.649 ms còn vượt mục tiêu. Xác minh phân loại click PDF và catalogue trên local.
