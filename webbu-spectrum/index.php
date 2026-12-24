@@ -21,13 +21,7 @@ if($product && ($primary=wb_product_groups($id)[0]??null)) echo ' / <a href="'.e
     wb_catalog();
 }elseif(is_singular()){
 the_post();
-if($route==='contact'){
-    echo '<div class="split inquiry">';
-    wb_pic('about',wb_t('Phòng thí nghiệm','실험실'));
-    echo '<div>';wb_logo();
-    echo '<h2>'.wb_t('Tư vấn lựa chọn thiết bị','장비 선정 상담').'</h2>';
-    wb_contact();
-}
+if($route==='contact') wb_consult('contact');
 if($product) echo '<div class="split detail"><div class="gallery">';
 if($news||$product){
     $images=$product?wb_read('gallery',$id):[];
@@ -46,14 +40,10 @@ if($news||$product){
             foreach($images as $img){echo '<button class="thumb">';wb_pic(wb_cover($id),$title,$img);echo '</button>';}
         }
         echo '</div><div><h2>'.esc_html(wb_read('model',$id)?:wb_meta($id,'model')?:$title).'</h2>';
-    }else echo '<p>'.esc_html(get_the_date('d/m/Y')).'</p>';
+    }elseif(wb_get('show_single_news_date',false)) echo '<p>'.esc_html(get_the_date('d/m/Y')).'</p>';
 }
 echo '<article>'.apply_filters('the_content',post_password_required()?get_the_password_form():wb_body($id)).'</article>';
-if($route==='contact'){
-    echo '<h3>'.wb_t('Thông tin cần chuẩn bị','상담 준비 사항').'</h3><ul>';
-    foreach([wb_t('Dạng mẫu và vật liệu nền','시료 형태와 매질'),wb_t('Nguyên tố và khoảng hàm lượng dự kiến','분석 원소와 예상 농도 범위'),wb_t('Số mẫu cần kiểm tra mỗi ngày','일일 검사 시료 수')] as $item) echo '<li>'.$item.'</li>';
-    echo '</ul></div></div>';
-}
+
 if($product){
     wb_details($id);
     wb_cta();echo '</div></div>';

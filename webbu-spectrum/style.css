@@ -1,6 +1,6 @@
 /*
 Theme Name: MaxLab Spectrum
-Version: 2.2.0
+Version: 2.3.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 */
@@ -20,10 +20,21 @@ svg{vertical-align:middle;flex:none}
 .row{justify-content:space-between;gap:24px}
 .bar,footer,.float a{background:var(--navy);color:white}
 .bar{position:relative;z-index:6;font-size:14px}
-.bar .row{min-height:42px}
+.bar{background:var(--bar-background,#0a3158);color:var(--bar-text_color,#fff)}
+.bar .row{min-height:var(--bar-height,42px);flex-wrap:wrap}
+.bar .phone,.bar .phone:visited{color:var(--bar-phone_color,#fff)}
+.bar .email,.bar .email:visited{color:var(--bar-email_color,#fff)}
+.bar .row>a:is(:hover,:focus),.bar button:is(:hover,:focus){color:var(--bar-hover_color,#bdefff)}
+.bar .row>span{flex:1;min-width:0}
+.bar .drop button{white-space:nowrap}
+.bar-off{display:none}
+@media(min-width:851px){.mobile-language{display:none}}
+@media(max-width:850px){.bar-mobile-off{display:none}.bar .row>span{flex-basis:45%}.bar .row>a{order:2;font-size:11px;gap:4px}}
+.single-wb_news main article{margin:20px auto 0;max-width:850px}
+
 .bar span{margin-right:auto}
 .bar button{border:1px solid #ffffff60;border-radius:999px;padding:3px 12px}
-.bar button:hover,.bar a:hover,footer a:hover{color:#9ceaff}
+footer a:hover{color:#9ceaff}
 header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #1232}
 .admin-bar header{top:32px}
 header .row{min-height:80px}
@@ -60,7 +71,7 @@ p{color:#465d70;margin:0 0 16px}
 .family{display:grid;align-items:center;grid-template-columns:55% 45%;padding-right:10px;background:linear-gradient(100deg,#f3f8fc,white)}
 .family img{mix-blend-mode:multiply;width:100%}
 .family:hover,.card:hover{border-color:#599acf;box-shadow:0 7px 20px #0a315811}
-.family b,small,.card b,.row>a:not(.logos),.family svg,.pages a{color:var(--blue);font-weight:600}
+.family b,small,.card b,main .row>a:not(.logos),.family svg,.pages a{color:var(--blue);font-weight:600}
 .family p,.card p{font-size:15px}
 .family h3{font-size:19px}
 .products,.solutions,.video,.contact{background:var(--gray)}
@@ -90,6 +101,7 @@ footer .logos{margin-bottom:20px}
 .float a{border-radius:50%;width:46px;height:46px;justify-content:center;box-shadow:0 2px 10px #1233}
 .float a:hover,.float .zalo{background:var(--blue);color:white}
 .banner{padding:45px 0;background:linear-gradient(90deg,#0a3158,#0a3158a6),url(assets/hero.webp) center/cover;color:white}
+@media(max-width:850px){body,html:lang(ko) body{font-family:system-ui,sans-serif}.banner{background-image:linear-gradient(90deg,#0a3158,#0a3158a6),url(assets/hero-sm.webp)}}
 .banner h1{margin:12px 0 0;font-size:38px}
 .filter{margin-bottom:24px;flex-wrap:wrap}
 .filter input,select{border:1px solid #9bacbc;min-width:0;max-width:100%;padding:10px}
@@ -109,7 +121,7 @@ header .row{flex-wrap:wrap;gap:0;min-height:61px}
 nav .drop{flex-wrap:wrap;justify-content:space-between;padding:7px 0}
 nav .drop>div{position:static;box-shadow:none;width:100%;background:var(--gray)}
 nav button{padding:0 10px}
-.bar .row>a{display:none}
+.bar .row>a{max-width:100%}
 .split,.lead{grid-template-columns:100%;gap:24px}
 .solutions .split>img{order:0}
 .slide{display:flex;flex-direction:column-reverse;padding:30px 0 0}
@@ -167,3 +179,22 @@ nav a[aria-current]{color:var(--blue)}
 .lead-1{grid-template-columns:1fr}.lead-1 .news-featured{max-width:750px;margin:auto}.lead-2{--rows:1}.lead-3{--rows:2}
 @media(min-width:851px){.lead>.news-secondary{grid-column:2}}
 @media(max-width:850px){.lead>.news-featured{grid-row:auto}}
+
+.ml-consult{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,68px);align-items:start;text-align:left}
+.ml-consult.without-form{display:block;max-width:760px;margin:auto}
+.ml-consult h2{font-size:clamp(24px,2.4vw,35px);margin:0 0 12px}
+.ml-info{display:grid;gap:9px;margin:22px 0}
+.ml-info a,.ml-qr{display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:600}
+.ml-info svg{flex:none}.ml-info p{margin:0}
+.ml-qr{font-size:14px;font-weight:400;color:var(--navy);max-width:450px}
+.ml-qr img{flex:none;image-rendering:pixelated}.ml-qr strong{display:block;font-size:17px}
+.ml-panel{background:white;border:1px solid #d6e3ed;padding:24px;border-radius:12px;box-shadow:0 8px 30px #0a31580b;min-width:0}
+.ml-panel .wpcf7 p{margin:0}.ml-panel label{display:block;font-size:14px;font-weight:600;margin-bottom:14px;color:var(--navy)}
+.ml-panel input:not([type=checkbox],[type=radio]),.ml-panel textarea{font:inherit;font-weight:400;width:100%;min-height:46px;border-radius:6px;border:1px solid #9aaec2;padding:9px 12px;margin-top:5px;color:var(--navy);background:#fff}
+.ml-panel textarea{height:92px;resize:vertical;display:block}
+.ml-panel input[type=submit].wpcf7-submit{background:var(--blue);color:white;font-weight:600;border:none;margin:0;cursor:pointer}
+.ml-panel input[type=submit]:disabled,.ml-panel .submitting input[type=submit]{opacity:.65;pointer-events:none}
+.ml-panel .wpcf7-spinner{position:absolute;margin:12px 0 0 -42px}
+.maxlab-form-row,.maxlab-form-row>p:only-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.maxlab-form-row>p:only-child{grid-column:1/-1}.maxlab-form br{display:none}
+@media(max-width:850px){.ml-consult,.maxlab-form-row,.maxlab-form-row>p:only-child{grid-template-columns:minmax(0,1fr)}.maxlab-form-row,.maxlab-form-row>p:only-child{gap:0}.ml-panel{padding:20px}.ml-qr{flex-wrap:wrap}.ml-qr span{flex:1 1 125px}body.ml-form-visible .float,body:has(.ml-panel:focus-within) .float{visibility:hidden}.ml-panel input:not([type=checkbox],[type=radio]),.ml-panel textarea{font-size:16px}}

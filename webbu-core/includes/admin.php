@@ -11,7 +11,7 @@ add_action('admin_menu',function(){
 },8);
 add_action('admin_menu',function(){
     global $submenu;
-    $order=['wb','wb-general','wb-brand','wb-banner','wb-home','edit.php?post_type=wb_device','edit-tags.php?taxonomy='.WBC_TAX.'&post_type=wb_device','edit.php?post_type=wb_news','wb-video','wb-contact','wb-footer','admin.php?page=mlang','wb-demo','wb-upgrade','wb-help'];
+    $order=['wb','wb-appearance','wb-general','wb-brand','wb-banner','wb-home','edit.php?post_type=wb_device','edit-tags.php?taxonomy='.WBC_TAX.'&post_type=wb_device','edit.php?post_type=wb_news','wb-video','wb-contact','wb-footer','admin.php?page=mlang','wb-demo','ml-tools','ml-stats','ml-check','wb-upgrade','wb-help'];
     if(isset($submenu['wb'])) usort($submenu['wb'],function($a,$b)use($order){return array_search($a[2],$order,true)<=>array_search($b[2],$order,true);});
 },999);
 function wbc_overview(){

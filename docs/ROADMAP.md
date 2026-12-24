@@ -1,3 +1,11 @@
+# Sau WB-005 · 24/12/2026
+
+- Đo lại LCP mobile trên staging gần hosting, kiểm tra cache HTML khách và nén truyền tải. Thu thập tương tác thực trước khi đánh giá INP.
+- Xác nhận bản dịch KO và From với đơn vị quản trị email. Thử chuyển thư có kiểm soát sau phê duyệt.
+- Thử tệp Excel với dữ liệu sản phẩm đã ẩn thông tin riêng, rà các tệp Media nằm ngoài ổ đĩa máy chủ và lịch WP-Cron.
+
+---
+
 # Việc cần duyệt sau WB-004
 
 - Bản sao staging dùng phiên bản MySQL hoặc MariaDB, cache, PHP và plugin chính thức tương ứng hosting. Đối chiếu tùy chỉnh trước khi triển khai.

@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
-$out='dist/v2.2.0'
+$out='dist/v2.3.0'
 New-Item -ItemType Directory -Force "$out/screenshots" | Out-Null
 foreach($slug in 'webbu-spectrum','webbu-core'){
     Get-ChildItem -LiteralPath $slug -Filter *.php -Recurse | ForEach-Object {
@@ -8,7 +8,7 @@ foreach($slug in 'webbu-spectrum','webbu-core'){
         if($LASTEXITCODE){throw $_.Name}
     }
     $name=$slug.Replace('webbu','maxlab')
-    $target="$out/$name-v2.2.0-install.zip"
+    $target="$out/$name-v2.3.0-install.zip"
     Compress-Archive -LiteralPath $slug -DestinationPath $target -Force
     $zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path $target))
     try{

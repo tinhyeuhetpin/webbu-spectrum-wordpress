@@ -81,6 +81,8 @@ require_once __DIR__.'/upgrade.php';
 function wbc_tools($demo){
     if(!current_user_can('manage_options')) return;
     if(!$demo && get_option('wbc_schema')){
+        require_once __DIR__.'/v23.php';
+        ml_upgrade_page();
         wbc_upgrade_screen();
         if(wp_get_environment_type()==='production' || !defined('FQDB')) return;
         echo '<h2>Công cụ cũ · v2 → 2.1 trên bản thử</h2>';

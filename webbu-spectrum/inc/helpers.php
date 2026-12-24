@@ -1,8 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 add_action('wp_enqueue_scripts',function(){
-    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.2.0');
-    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.2.0',true);
+    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.3.0','(min-width:851px)');
+    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.3.0',true);
 });
 add_action('wp',function(){
     if(defined('WPSEO_VERSION')||defined('RANK_MATH_VERSION')||defined('AIOSEO_VERSION')||defined('SEOPRESS_VERSION')) return;
@@ -49,12 +49,14 @@ function wb_pic($key,$alt,$id=0,$first=false){
 function wb_contact($mode=''){
     $phone=trim(wb_get('phone'));$z=preg_replace('/\D/','',wb_get('zalo'));$e=wb_get('email');
     foreach(['phone'=>[$phone,'tel:'.preg_replace('/[^+0-9]/','',$phone),wb_t('Gọi điện','전화')],'email'=>[is_email($e)?$e:'','mailto:'.$e,wb_t('Gửi email','이메일')],'zalo'=>[$z,'https://zalo.me/'.$z,'Zalo'],'up'=>['top','#top',wb_t('Về đầu trang','맨 위로')]] as $k=>[$value,$url,$label]){
+        if($mode==='consult' && !wb_get('form_show_'.$k,1)) continue;
+        if($mode==='bar' && !wb_get('topbar_show_'.$k,1)) continue;
         if(!$value||($mode==='float'?wb_get('no_'.$k):$k==='up')||($mode==='bar'&&$k==='zalo')) continue;
         echo '<a class="'.$k.'" aria-label="'.$label.'" title="'.$label.'" href="'.esc_url($url).'">';wb_icon($k);
         if($mode!=='float') echo esc_html(($k==='zalo'?'Zalo ':'').$value);
         echo '</a>';
     }
-    if(!$mode){
+    if(!$mode || $mode==='consult'){
         foreach([wb_get(wb_lang()),wb_copy('hours',['',''])] as $v) if($v) echo '<p>'.esc_html($v).'</p>';
         if(wb_get('map')) echo '<a href="'.esc_url(wb_get('map')).'">'.wb_t('Mở bản đồ','지도 보기').'</a>';
     }
@@ -71,4 +73,12 @@ function wb_video($block=[]){
     if(!$embed&&!$url) return;
     echo '<button class="player" aria-label="'.wb_t('Mở video','영상 열기').'" data-'.($embed?'youtube="'.$m[1]:'mp4="'.esc_url($url)).'">';
     wb_pic('poster','Video',($block['image']??0)?:wb_get('poster'));wb_icon('play');echo '</button>';
+}
+
+function wb_bar_style(){
+    $css='--bar-height:'.min(80,max(36,(int)wb_get('topbar_height',42))).'px;';
+    foreach(['background','text_color','phone_color','email_color','hover_color'] as $key){
+        if($color=sanitize_hex_color(wb_get('topbar_'.$key))) $css.='--bar-'.$key.':'.$color.';';
+    }
+    return esc_attr($css);
 }

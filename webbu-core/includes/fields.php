@@ -3,6 +3,8 @@ defined('ABSPATH') || exit;
 
 // Keys are based on the data path, never the label or row position.
 require_once __DIR__.'/editor.php';
+require_once __DIR__.'/appearance.php';
+require_once __DIR__.'/forms.php';
 function wbc_fields($path,$definitions){
     $fields=[];
     foreach($definitions as $name=>$definition){
@@ -93,6 +95,10 @@ function wbc_schema_fields(){
     $add('Social Links','options_page:wb-contact',['facebook'=>['Facebook','url'],'linkedin'=>['LinkedIn','url']]);
     $add('Footer','options_page:wb-footer',['intro_vi'=>['Giới thiệu VI','textarea'],'intro_ko'=>['Giới thiệu KO','textarea']]);
     $add('Video','options_page:wb-video',['movie'=>$media,'poster'=>$image,'youtube'=>['YouTube','url'],'hide_demo'=>['Ẩn video mẫu','true_false']]);
+    $add('Topbar','options_page:wb-appearance',ml_appearance());
+    $add('Ngày đăng tin','options_page:wb-appearance',ml_dates());
+    $add('Biểu mẫu tư vấn','options_page:wb-contact',ml_contact_fields());
+    $add('Mã QR','options_page:wb-contact',ml_qr_fields());
     return $groups;
 }
 add_action('acf/init',function(){
@@ -107,7 +113,7 @@ add_action('acf/init',function(){
         }
         acf_add_local_field_group($group);
     }
-    foreach(['general'=>'Cài đặt chung','brand'=>'Logo và nhận diện','video'=>'Video','contact'=>'Liên hệ','footer'=>'Chân trang'] as $slug=>$label){
+    foreach(['appearance'=>'Cài đặt giao diện','general'=>'Cài đặt chung','brand'=>'Logo và nhận diện','video'=>'Video','contact'=>'Liên hệ','footer'=>'Chân trang'] as $slug=>$label){
         acf_add_options_page(['parent_slug'=>'wb','page_title'=>$label,'menu_slug'=>'wb-'.$slug,
             'post_id'=>'wbc_global','capability'=>'manage_options','redirect'=>false,'autoload'=>false,'update_button'=>'Lưu thay đổi']);
     }

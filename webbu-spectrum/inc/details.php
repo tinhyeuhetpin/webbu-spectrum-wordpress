@@ -34,8 +34,8 @@ function wb_details($id){
     $docs=wb_read('documents',$id);
     if($docs) foreach($docs as $doc){
         $url=$doc['pdf']?wp_get_attachment_url($doc['pdf']):$doc['url'];
-        if($url) echo '<p><a href="'.esc_url($url).'">'.esc_html(($doc['title']?:$doc['kind']).' '.$doc['language']).'</a> '.esc_html($doc['body']).'</p>';
-    }elseif(!metadata_exists('post',$id,'wbc_documents') && wb_meta($legacy,'pdf')) echo '<p><a href="'.esc_url(wb_meta($legacy,'pdf')).'">Catalogue PDF</a></p>';
+        if($url) echo '<p><a data-ml-doc="'.($doc['kind']==='catalogue'?'catalogue':'pdf').'" href="'.esc_url($url).'">'.esc_html(($doc['title']?:$doc['kind']).' '.$doc['language']).'</a> '.esc_html($doc['body']).'</p>';
+    }elseif(!metadata_exists('post',$id,'wbc_documents') && wb_meta($legacy,'pdf')) echo '<p><a data-ml-doc="catalogue" href="'.esc_url(wb_meta($legacy,'pdf')).'">Catalogue PDF</a></p>';
     $clip=wb_read('clip',$id);
     $url=$clip?wp_get_attachment_url($clip):wb_meta($id,'clip');
     if($url||wb_read('video_url',$id)) wb_video(['url'=>$url,'youtube'=>wb_read('video_url',$id),'image'=>wb_read('cover',$id)]);

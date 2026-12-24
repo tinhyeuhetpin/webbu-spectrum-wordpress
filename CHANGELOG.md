@@ -46,3 +46,31 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 
 - 23/12/2026 · WB-004 · 12 · Tài liệu 2.1 thiếu tùy chọn mới. Cập nhật README, HANDOVER, DECISIONS, PROJECT-STATUS, docs và scripts/deliver.ps1. Đã thử xuất ZIP, 20 ảnh và checksum. Cần kiểm tra staging MySQL trước khi triển khai.
 - 23/12/2026 · WB-004 · Đổi nhãn mặc định trên thẻ bài viết từ “Kiến thức” thành “Tin tức” trong webbu-spectrum/inc/catalog.php. Giữ chuyên mục riêng, ngày đăng và nhãn KO. Lint PHP, cài ZIP sạch, nhập hai lượt và kiểm tra 4 thẻ trang chủ cùng 6 thẻ danh sách mỗi ngôn ngữ đều đạt.
+
+- 23/12/2026 · WB-005 · 16 · AGENTS.md và baseline ghi màu sai, tải CF7 thừa trên 2.2.0. Kiểm tra Git và QR đạt, cách ly tài nguyên gốc. Đo local, tiếp theo sửa giao diện.
+
+- 23/12/2026 · WB-005 · 11–12 · Sửa màu .row trong style.css, thêm appearance.php, ngày theo vị trí và nhãn KO. Lint đạt, không thêm JS khách. Cần đo lại Chrome và di chuyển nhãn đã lưu.
+
+- 23/12/2026 · WB-005 · 13–14 · forms.php, contact.php, template và CSS tích hợp danh sách CF7, nhà cung cấp email và QR nội bộ. Form cũ được giữ. Thử 2 lần tạo, AJAX lỗi và thành công ± email, mã 160 px giải đúng. PNG 1758 byte. Chưa gửi SMTP thật, cần đo Network.
+
+- 23/12/2026 · WB-005 · 12,16 · v23.php và tools.php chỉ đọc lúc mở nâng cấp. Thử nhãn và liên hệ 3 thay đổi rồi 0, hoàn tác 3, giữ Sự kiện. Chưa đo trên MySQL.
+
+- 23/12/2026 · WB-005 · 01–03 · workflow.php, editor.js và quick.js dùng quyền và nonce. Đã thấy 11 liên kết, preview ACF chứa thay đổi chưa lưu, trang công khai không đổi, bản sao là nháp. Không tải JS này cho khách. Cần kiểm tra cache hosting.
+
+- 23/12/2026 · WB-005 · 04–05 · products.php, sheets.php và transfers.php thêm ghép cột, nháp và kiểm tra trùng. Thử đọc lại XLSX, CSV, openpyxl, model 00123, VI/KO và chặn hai dòng trùng. Chỉ nạp trong admin, giới hạn 500 dòng. Cần thử dữ liệu thật trên staging.
+
+- 23/12/2026 · WB-005 · 06 · config.php, transfers.php giới hạn theo schema ACF và site, xem trước, snapshot và hoàn tác. Thử phục hồi màu và tiêu đề rồi hoàn tác đạt. Chỉ admin theo yêu cầu. Không tự ghép ID khác site.
+
+- 23/12/2026 · WB-005 · 07–09 · Thống kê tùy chọn 507 byte gzip và rà nội dung theo lô. Trình duyệt không gửi lúc mở trang, giả lập bấm điện thoại nhận HTTP 200. Đã mở các màn hình quản trị và lint PHP.
+
+- 23/12/2026 · WB-005 · 04–05 · Dùng wp_update_post cho cập nhật một phần. Đã xác minh ICP-750 giữ trạng thái, nội dung, ngày, slug và trích dẫn. Xuất rồi đọc lại cả hai ngôn ngữ bằng XLSX và CSV.
+
+- 24/12/2026 · WB-005 · 14–15 · Giảm dịch bố cục bằng font hệ thống trên di động và banner nhỏ. Giữ nguyên tên pháp nhân bản KO, ẩn nút nổi khi thấy form. Lint, nâng cấp ZIP, thử form bị thiếu tên và hai lần gửi cô lập đạt.
+
+- 24/12/2026 · WB-005 · 10 · Hướng dẫn 24 thao tác, 8 ảnh nội bộ đã che tài khoản. Kiểm tra bản in PDF 8 trang và bố cục từng trang. Tài liệu nằm ngoài frontend.
+
+- 24/12/2026 · WB-005 · 06–16 · Ghi cách cấu hình và vận hành, nâng cấp và hoàn tác. Đã thử đổi màu, thay và phục hồi QR, kiểm tra CF7 vắng mặt và bộ đếm khi tắt.
+
+- 24/12/2026 · WB-005 · 16 · Đóng gói và kiểm tra bản sạch cùng bản nâng cấp. Phát hiện và sửa hằng phiên bản Core 2.2.0 còn sót. Kiểm tra 18 nhóm, JSON, XLSX, CSV, có và thiếu CF7 đạt.
+
+- 24/12/2026 · WB-005 · 01–16 · 192 lượt so sánh Chrome, 81 tổ hợp responsive. Lighthouse trang chủ 93 mobile và 99 desktop. LCP mobile 2.649 ms còn vượt mục tiêu. Xác minh phân loại click PDF và catalogue trên local.

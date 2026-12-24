@@ -19,7 +19,7 @@ foreach($wb_order as $k=>$position):
     if($k==='groups' && !($cards=wb_home_groups($block))) continue;
     if(in_array($k,['products','news'],true)){
         $mode=$k==='news'?'secondary_mode':'selection_mode';
-        if(!metadata_exists('post',get_queried_object_id(),'wbc_blocks_'.$index.'_'.$mode)){
+        if(!isset($GLOBALS['ml_preview_values']) && !metadata_exists('post',get_queried_object_id(),'wbc_blocks_'.$index.'_'.$mode)){
             unset($block[$mode],$block['fill'],$block['secondary_news']);
         }
         $picks=wb_home_picks($block,$k==='news');
@@ -61,7 +61,7 @@ elseif($k==='groups'):?>
 <?php if($body) echo '<p>'.esc_html($body).'</p>';?>
 <div class="grid columns-<?=intval($block['desktop_columns']??3)?>">
 <?php foreach($cards as $card) wb_group_card($card,$block);?></div>
-<?php elseif($k==='contact'): echo $heading;wb_contact();if(!empty($block['button'])) echo '<a class="btn" href="'.esc_url($block['link']?:wb_link('contact')).'">'.esc_html($block['button']).'</a>';else wb_cta();
+<?php elseif($k==='contact'): wb_consult('home',$heading,$block);
 else: ?>
 <div class="row"><?=$heading?><a href="<?=wb_link($k)?>"><?=esc_html(($block['view_all_label']??'')?:wb_t('Xem tất cả','전체 보기'))?><?php wb_icon('next');?></a></div>
 <?php if($body) echo '<p>'.esc_html($body).'</p>'; wb_catalog($k==='news',true,0,$picks,$block);endif;?>

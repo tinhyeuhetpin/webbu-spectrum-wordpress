@@ -27,3 +27,10 @@ document.querySelectorAll('.player').forEach(b=>b.onclick=()=>{
  el.src=y?'https://www.youtube-nocookie.com/embed/'+y:b.dataset.mp4
  b.replaceWith(el);el.focus()
 })
+
+const consultation=document.querySelector('.ml-panel')
+if(consultation&&'IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{
+  document.body.classList.toggle('ml-form-visible',entry.isIntersecting)
+ }).observe(consultation)
+}

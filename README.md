@@ -1,3 +1,9 @@
+# MaxLab Spectrum 2.3.0
+
+Bản đề nghị WB-005 trên feature/maxlab-v2.3. Cập nhật cả theme và Core. Đọc [nâng cấp](docs/UPGRADE-2.2-TO-2.3.md), [hướng dẫn nhân viên](docs/MAXLAB-USER-GUIDE.md), [kiểm thử](docs/WB-005-TEST-MATRIX.md) và [hiệu năng](docs/WB-005-PERFORMANCE.md). Không đưa plugin thương mại hoặc dữ liệu website vào kho. Tài liệu bên dưới ghi lại mốc cũ.
+
+---
+
 # MaxLab Spectrum 2.2.0
 
 Theme PHP cổ điển và MaxLab Core cho danh mục thiết bị DFAIC bằng tiếng Việt và tiếng Hàn. Nhánh WB-004 kế thừa Core 2.1.1 và giữ tên thư mục kỹ thuật webbu-spectrum, webbu-core.
