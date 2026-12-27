@@ -1,3 +1,7 @@
+# WB-008 · 27/12/2026
+
+Giữ core/table để sửa ô bằng Gutenberg. Lọc bảng tại nguồn và khi lưu, không yêu cầu shortcode. Tách phần tóm tắt khỏi nội dung biên tập. Không suy ra loại bảng từ HTML. Đọc docs/WB-008-IMPLEMENTATION.md.
+
 # WB-007A · 27/12/2026
 
 Hai SVG nội bộ. Dùng menu_order với một thứ tự mỗi ngôn ngữ, giữ ô bị lọc và vị trí không có bản dịch. Không chạy chuyển đổi khi kích hoạt. Xem docs/WB-007A-IMPLEMENTATION.md.

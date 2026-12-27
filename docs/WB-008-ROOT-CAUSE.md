@@ -1,0 +1,4 @@
+# Nguyên nhân
+single-wb_device.php lấy summary hoặc post_excerpt, nếu thiếu thì lấy cả wb_body. Nhánh này có thể biến văn bản bảng thành giới thiệu. Khi cắt sau 44 từ hoặc 360 ký tự, template truyền nội dung gốc qua $extra vào wb_device_sections. inc/details.php in thêm ml-original trước the_content. So sánh chuỗi thô không nhận ra cùng văn bản khác markup. Thẻ danh sách có logic riêng.
+
+Nếu biên tập viên nhập cùng đoạn ở hai nơi thì đó là hai dữ liệu độc lập. Chỉ cảnh báo. Repeater specs và _wb_spec cũ tạo mục riêng. Một table trong post_content cũng có thể chỉ là bảng phụ kiện. Không suy đoán nguồn. HTML nhập qua Excel đi qua wp_kses_post, khác với trường văn bản. Khi clipboard hay tệp đã mất thông tin gộp ô thì TSV không thể khôi phục. Không có bằng chứng để kết luận dữ liệu thật đã bị mất.

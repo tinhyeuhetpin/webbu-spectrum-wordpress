@@ -96,3 +96,17 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-007A · Đối chiếu hướng dẫn cờ, đồng bộ, nâng cấp và khôi phục với màn hình và hai ZIP đã thử.
 
 - 27/12/2026 · WB-007A · Đóng gói hai ZIP cài đặt, mã nguồn, tài liệu và 15 ảnh. Đã kiểm tra SVG, tên thư mục và SHA-256 của 24 tệp.
+
+- 27/12/2026 · WB-008 · Kiểm tra Gutenberg trên WordPress 7.2 với bảng mẫu. Xác định nguyên nhân mất chú thích và lặp mô tả.
+
+- 27/12/2026 · WB-008 · Xác nhận câu CO/CQ VI và KO, mặc định ẩn dòng model. Đạt 19 nhóm ACF, kiểm tra danh mục, model và thẻ sản phẩm.
+
+- 27/12/2026 · WB-008 · Thử lưu CO/CQ riêng, giá trị 0, nháp nhân bản, tách mô tả VI và KO và kiểm tra JSON thiếu trường mới.
+
+- 27/12/2026 · WB-008 · Thử Gutenberg lưu nháp, xuất bản và cập nhật lại. Đối chiếu 11 hàng 24 ô, XLSX, JSON, TSV nhiều dòng, hủy, xem trước, chèn và cảnh báo dung lượng.
+
+- 27/12/2026 · WB-008 · Kiểm tra 17 tuyến ở 15 chiều rộng. Đối chiếu ô, nội dung, ảnh gallery và vùng cuộn. Không ghi nhận tràn ngang trang.
+
+- 27/12/2026 · WB-008 · Ghi kết quả kiểm thử 25 ca, TinyMCE trực quan, 7 trang hiệu năng, 20 ảnh và PDF 6 trang đã mở kiểm tra.
+
+- 27/12/2026 · WB-008 · Nâng cấp từ 2.5 bằng hai ZIP cuối, giữ nguyên mã kiểm tra nội dung, thứ tự, ngày và cấu hình. Kiểm tra SHA-256 cho 31 tệp.

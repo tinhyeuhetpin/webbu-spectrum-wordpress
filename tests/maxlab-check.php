@@ -25,4 +25,4 @@ $product=(int)get_option('wb_seed_p1');
 ml_verify(wb_home_picks(['selection_mode'=>'manual','selected'=>[$product,0,$product,$news[0]],'fill'=>0],false)===[$product],'Đúng loại sản phẩm');
 ml_verify(wb_find_devices(wb_public_args('wb_device'),'ICP-750')->found_posts===1,'Tìm model');
 ml_verify(!wb_find_devices(wb_public_args('wb_device'),'no-such-product-qa')->found_posts,'Không kết quả');
-ml_verify(count(wbc_schema_fields())===18,'18 nhóm ACF');
+ml_verify(count(wbc_schema_fields())===19,'19 nhóm ACF');

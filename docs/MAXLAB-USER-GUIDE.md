@@ -1,3 +1,7 @@
+# MaxLab 2.6
+
+[Xem cách thêm sản phẩm, sửa mô tả và CO/CQ](PRODUCT-EDITOR-GUIDE.md). [Dán bảng website hoặc Excel và giữ ô gộp](SMART-TABLE-PASTE.md). Quy trình bên dưới áp dụng cho các tính năng cũ.
+
 # MaxLab 2.5
 
 Vào MaxLab → Cài đặt giao diện → Topbar để [chọn kiểu cờ](LANGUAGE-SWITCHER-GUIDE.md). Vào MaxLab → Sắp xếp sản phẩm để [kéo thả, đồng bộ và khôi phục](PRODUCT-ORDER-GUIDE.md).

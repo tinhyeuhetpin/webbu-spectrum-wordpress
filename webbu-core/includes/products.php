@@ -61,7 +61,7 @@ function ml_product_data($row,$update){
     $post=['post_type'=>'wb_device','post_title'=>$title];
     if($id) $post['ID']=$id;
     else $post['post_status']='draft';
-    if(!empty($row['content'])) $post['post_content']=wp_kses_post($row['content']);
+    if(isset($row['content']) && trim($row['content'])!=='') $post['post_content']=wp_kses_post($row['content']);
     return compact('lang','model','title','id','post','terms','fields','images');
 }
 function ml_save_product($item){

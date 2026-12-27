@@ -39,6 +39,8 @@ document.querySelectorAll('.ml-copy table,main article table').forEach(table=>{
  const box=document.createElement('div')
  box.className='ml-scroll'
  box.tabIndex=0
+ box.setAttribute('role','region')
+ box.setAttribute('aria-label',document.documentElement.lang.startsWith('ko')?'표':'Bảng dữ liệu')
  table.before(box)
  box.append(table)
 })

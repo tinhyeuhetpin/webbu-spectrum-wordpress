@@ -1,3 +1,7 @@
+# MaxLab Spectrum và Core 2.6.0
+
+[Nhập sản phẩm](docs/PRODUCT-EDITOR-GUIDE.md) · [Dán bảng](docs/SMART-TABLE-PASTE.md) · [Nâng cấp](docs/UPGRADE-2.5-TO-2.6.md) · [Kiểm thử](docs/WB-008-TEST-MATRIX.md). Các bản trước được giữ để tra cứu.
+
 # MaxLab Spectrum và Core 2.5.0
 
 Đọc [nâng cấp](docs/UPGRADE-2.4-TO-2.5.md), [quốc kỳ](docs/LANGUAGE-SWITCHER-GUIDE.md), [sắp xếp](docs/PRODUCT-ORDER-GUIDE.md) và [nghiệm thu](docs/WB-007A-TEST-MATRIX.md). Các mốc bên dưới là lịch sử.

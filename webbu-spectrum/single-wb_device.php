@@ -17,13 +17,9 @@ $body=wb_body($id);
 $model=wb_device_text(wb_device_value($id,'model','model'));
 $source=wb_device_text(wb_read('summary',$id));
 if($source==='') $source=trim(get_post_field('post_excerpt',$id,'raw'));
-$plain=wp_strip_all_tags(strip_shortcodes($source!==''?$source:$body));
-$short=wp_trim_words($plain,44,'…');
-if($source==='' && $short===$plain && strpos($plain,'. ')!==false) $short=explode('. ',$plain,2)[0].'.';
-if(mb_strlen($short)>360) $short=mb_substr($short,0,355).'…';
-$extended=mb_substr($short,-1)==='…' && $short!==$plain;
+$plain=wb_get('show_product_summary',1)?trim(wp_strip_all_tags(strip_shortcodes($source))):'';
 $docs=wb_device_docs($id);
-$sections=wb_device_sections($id,$body,$extended && trim($body)!==$source?$source:'',$docs);
+$sections=wb_device_sections($id,$body,$docs);
 ?>
 <div class="ml-overview">
 <?php wb_device_gallery($id,$title);?>
@@ -32,11 +28,22 @@ $sections=wb_device_sections($id,$body,$extended && trim($body)!==$source?$sourc
 <a class="ml-tag" href="<?=esc_url($group['url'])?>"><?=esc_html($group['display_title'])?></a>
 <?php endforeach;?>
 <h1><?=esc_html($title)?></h1>
-<?php foreach(['Model'=>strcasecmp(trim($title),$model)?$model:'',wb_t('Thương hiệu','브랜드')=>wb_read('maker',$id),wb_t('Xuất xứ','원산지')=>wb_read('origin',$id)] as $label=>$v){
+<?php
+$mode=wb_device_text(wb_read('certificate_mode',$id));
+$default=wb_t('Có chứng nhận xuất xứ (CO) và chất lượng (CQ) chính hãng.','원산지증명서(CO) 및 품질증명서(CQ)가 제공됩니다.');
+$certificate=$mode==='custom'?wb_device_text(wb_read('certificate_text',$id)):
+    ($mode==='hide'||!wb_get('show_product_certificate',1)?'':wb_get('product_certificate_'.wb_lang(),$default));
+if($certificate!==''):?>
+<div class="ml-certificate"><?php if(wb_get('show_certificate_icon',1)):?><span aria-hidden="true">✓</span><?php endif;?><?=esc_html($certificate)?></div>
+<?php endif;?>
+<?php if(wb_get('show_product_facts',0)) foreach(['Model'=>strcasecmp(trim($title),$model)?$model:'',wb_t('Thương hiệu','브랜드')=>wb_read('maker',$id),wb_t('Xuất xứ','원산지')=>wb_read('origin',$id)] as $label=>$v){
     if(wb_device_text($v)!=='') echo '<div class="ml-fact">'.esc_html($label).' <strong>'.esc_html($v).'</strong></div>';
 }?>
-<?php if($short!==''):?>
-<p><?=esc_html($short)?> <?php if($extended && isset($sections['description'])):?><a href="#product-description"><?=wb_t('Xem đầy đủ','더 보기')?></a><?php endif;?></p>
+<?php if($plain!==''):?>
+<div class="ml-abstract">
+<p id="ml-abstract-text"><?=esc_html($plain)?></p>
+<button type="button" hidden aria-controls="ml-abstract-text" aria-expanded="false" data-less="<?=wb_t('Thu gọn','접기')?>"><?=wb_t('Xem thêm','더 보기')?></button>
+</div>
 <?php endif;?>
 <div class="ml-buttons"><?php wb_cta();
 foreach($docs as $doc) if($doc['kind']==='catalogue'){

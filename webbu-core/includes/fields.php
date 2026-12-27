@@ -17,7 +17,7 @@ function wbc_fields($path,$definitions){
             $field['sub_fields']=wbc_fields($key,$config);
             $field['layout']='block';
             $field['button_label']='Thêm dòng';
-            $field['collapsed']=$field['sub_fields'][0]['key'];
+            $field['collapsed']=$field['sub_fields'][$name==='specs'?2:0]['key'];
         }else $field+=($config?:[]);
         if(in_array($type,['image','file','gallery'],true)) $field+=['return_format'=>'id','preview_size'=>'medium','instructions'=>'Chọn từ thư viện. Ảnh máy nên dùng nền sáng, 800 × 600 px.'];
         if($type==='true_false') $field+=['ui'=>1];
@@ -30,11 +30,22 @@ function wbc_fields($path,$definitions){
     }
     return $fields;
 }
+function ml_product_settings(){
+    $on=['default_value'=>1];
+    return [
+        'show_product_facts'=>['Hiện model, thương hiệu và xuất xứ','true_false'],
+        'show_product_certificate'=>['Hiện thông tin CO/CQ','true_false',$on],
+        'product_certificate_vi'=>['Nội dung tiếng Việt','text',['default_value'=>'Có chứng nhận xuất xứ (CO) và chất lượng (CQ) chính hãng.']],
+        'product_certificate_ko'=>['Nội dung tiếng Hàn','text',['default_value'=>'원산지증명서(CO) 및 품질증명서(CQ)가 제공됩니다.']],
+        'show_certificate_icon'=>['Hiện dấu tích','true_false',$on],
+        'show_product_summary'=>['Hiện mô tả ngắn','true_false',$on],
+    ];
+}
 function wbc_schema_fields(){
     $groups=[];
     $add=function($title,$screen,$defs)use(&$groups){
         [$param,$value]=explode(':',$screen);
-        $groups[]=['key'=>'group_wbc_'.sanitize_title($title),'title'=>'MaxLab — '.$title,
+        $groups[]=['key'=>'group_wbc_'.sanitize_title($title),'title'=>'MaxLab — '.(['Product Details'=>'Thông tin cơ bản','Product Gallery'=>'Hình ảnh','Product Documents'=>'Tài liệu và video','Technical Specifications'=>'Tùy chọn sản phẩm'][$title]??$title),
             'fields'=>wbc_fields('root',$defs),'location'=>[[['param'=>$param,'operator'=>'==','value'=>$value]]],
             'menu_order'=>count($groups)];
     };
@@ -66,18 +77,29 @@ function wbc_schema_fields(){
     }
     $add('Homepage',$home,['blocks'=>['Bố cục trang chủ','flexible_content',['layouts'=>$layouts,'button_label'=>'Thêm khối','max'=>10]]]);
     $device='post_type:wb_device';
-    $add('Product Details',$device,['basic'=>['Thông tin cơ bản','tab'],'model'=>['Model','text',[],'sync'],
-        'maker'=>['Thương hiệu','text',[],'sync'],'origin'=>'Xuất xứ','summary'=>['Mô tả ngắn','textarea'],
+    $add('Product Details',$device,[
+        'basic'=>['Thông tin cơ bản','tab'],
+        'summary'=>['Mô tả ngắn','textarea',['rows'=>3,'instructions'=>'Chỉ nhập phần tóm tắt dưới tên sản phẩm.']],
         'featured'=>['Nổi bật','true_false'],'priority'=>['Thứ tự ưu tiên','number',[
-            'conditional_logic'=>[[['field'=>'field_wbc_root_featured','operator'=>'==','value'=>1]]],
-            'instructions'=>'Số nhỏ hiển thị trước khi không chọn thủ công trên trang chủ.']]]);
-    $add('Product Gallery',$device,['gallery'=>['Thư viện ảnh','gallery',[],'sync'],'clip'=>$media,'video_url'=>['YouTube','url'],
-        'cover'=>['Poster','image'],'feature_tab'=>['Đặc điểm','tab'],'features'=>['Đặc điểm','repeater',$items],
-        'use_tab'=>['Ứng dụng','tab'],'uses'=>['Ứng dụng','repeater',$items]]);
-    $add('Technical Specifications',$device,['specs'=>['Thông số kỹ thuật','repeater',['code'=>'Mã dòng','section'=>'Nhóm','label'=>'Tên thông số','value'=>'Giá trị','unit'=>'Đơn vị','note'=>'Ghi chú']]]);
+            'conditional_logic'=>[[['field'=>'field_wbc_root_featured','operator'=>'==','value'=>1]]]]],
+        'spec_source'=>['Nguồn thông số kỹ thuật','select',['choices'=>[
+            'auto'=>'Giữ bảng ACF nếu đã có','content'=>'Trong nội dung chi tiết','acf'=>'Bảng thông số ACF cũ','off'=>'Không hiện bảng ACF riêng'],
+            'default_value'=>'auto','instructions'=>'Bảng dán trong bài luôn giữ đúng vị trí. Chọn Trong nội dung chi tiết để ẩn bảng ACF.']]
+    ]);
+    $add('Product Gallery',$device,['gallery'=>['Thư viện ảnh','gallery',['min_height'=>180],'sync']]);
     $add('Product Documents',$device,['documents'=>['Tài liệu','repeater',['title'=>'Tên tài liệu',
         'kind'=>['Loại','select',['choices'=>['catalogue'=>'Catalogue','datasheet'=>'Datasheet','manual'=>'Manual','certificate'=>'Certificate','other'=>'Khác']]],
         'pdf'=>['Tệp PDF','file',['mime_types'=>'pdf']],'url'=>['URL ngoài','url'],'language'=>'Ngôn ngữ','body'=>'Mô tả']],
+        'clip'=>$media,'video_url'=>['YouTube','url'],'cover'=>['Poster','image']]);
+    $add('Technical Specifications',$device,[
+        'advanced'=>['Cài đặt nâng cao','accordion',['open'=>0]],
+        'certificate_mode'=>['Thông tin CO/CQ','select',['choices'=>['global'=>'Theo cấu hình chung','hide'=>'Ẩn thông tin chứng nhận','custom'=>'Sử dụng nội dung riêng'],'default_value'=>'global']],
+        'certificate_text'=>['Nội dung riêng','text',['conditional_logic'=>[[['field'=>'field_wbc_root_certificate_mode','operator'=>'==','value'=>'custom']]]]],
+        'model'=>['Model','text',[],'sync'],'maker'=>['Thương hiệu','text',[],'sync'],'origin'=>'Xuất xứ',
+        'feature_tab'=>['Đặc điểm','tab'],'features'=>['Đặc điểm','repeater',$items],
+        'use_tab'=>['Ứng dụng','tab'],'uses'=>['Ứng dụng','repeater',$items],
+        'spec_tab'=>['Thông số cũ','tab'],
+        'specs'=>['Thông số kỹ thuật','repeater',['code'=>['Mã dòng','text',['wrapper'=>['class'=>'acf-hidden']]],'section'=>'Nhóm','label'=>'Tên thông số','value'=>'Giá trị','unit'=>'Đơn vị','note'=>'Ghi chú']],
         'related_tab'=>['Sản phẩm liên quan','tab'],'related'=>$rel]);
     $add('Product Categories','taxonomy:'.WBC_TAX,[
         'short_label'=>['Nhãn viết tắt','text',['instructions'=>'Dòng chữ nhỏ phía trên tên danh mục. Ví dụ OES, XRF hoặc Handheld XRF.']],
@@ -99,6 +121,7 @@ function wbc_schema_fields(){
     $add('Ngày đăng tin','options_page:wb-appearance',ml_dates());
     $add('Biểu mẫu tư vấn','options_page:wb-contact',ml_contact_fields());
     $add('Mã QR','options_page:wb-contact',ml_qr_fields());
+    $add('Thông tin chung trang chi tiết','options_page:wb-product',ml_product_settings());
     return $groups;
 }
 add_action('acf/init',function(){
@@ -113,8 +136,34 @@ add_action('acf/init',function(){
         }
         acf_add_local_field_group($group);
     }
-    foreach(['appearance'=>'Cài đặt giao diện','general'=>'Cài đặt chung','brand'=>'Logo và nhận diện','video'=>'Video','contact'=>'Liên hệ','footer'=>'Chân trang'] as $slug=>$label){
+    foreach(['product'=>'Cài đặt sản phẩm','appearance'=>'Cài đặt giao diện','general'=>'Cài đặt chung','brand'=>'Logo và nhận diện','video'=>'Video','contact'=>'Liên hệ','footer'=>'Chân trang'] as $slug=>$label){
         acf_add_options_page(['parent_slug'=>'wb','page_title'=>$label,'menu_slug'=>'wb-'.$slug,
             'post_id'=>'wbc_global','capability'=>'manage_options','redirect'=>false,'autoload'=>false,'update_button'=>'Lưu thay đổi']);
     }
+});
+
+add_filter('acf/load_value/key=field_wbc_root_spec_source',function($value,$id){
+    return !$value && is_numeric($id) && get_post_status($id)==='auto-draft'?'content':$value;
+},10,2);
+add_action('edit_form_after_title','ml_product_warnings');
+add_action('edit_form_top','ml_product_warnings');
+function ml_product_warnings($post){
+    static $shown=false;
+    if($shown || $post->post_type!=='wb_device' || !current_user_can('edit_post',$post->ID)) return;
+    $shown=true;
+    foreach(ml_product_notices($post) as $msg) echo '<div class="notice notice-warning inline"><p>'.esc_html($msg).'</p></div>';
+}
+function ml_product_notices($post){
+    $notes=[];
+    $id=$post->ID;
+    $short=trim((string)get_post_meta($id,'wbc_summary',true));
+    if($short==='') $short=trim($post->post_excerpt);
+    if($short!=='' && str_contains(trim(wp_strip_all_tags($post->post_content)),$short)) $notes[]='Mô tả ngắn cũng xuất hiện trong nội dung. Hãy kiểm tra đoạn trùng.';
+    if(stripos($post->post_content,'<table')!==false && (get_post_meta($id,'wbc_specs',true)||get_post_meta($id,'_wb_spec',true)) && !in_array(get_post_meta($id,'wbc_spec_source',true),['content','off'],true))
+        $notes[]='Có bảng trong bài và thông số cũ. Kiểm tra Nguồn thông số kỹ thuật để tránh hiển thị trùng.';
+    return $notes;
+}
+add_action('acf/render_field/key=field_wbc_root_spec_source',function(){
+    $post=get_post();
+    if($post && $post->post_type==='wb_device') ml_product_warnings($post);
 });

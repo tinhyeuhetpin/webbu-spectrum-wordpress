@@ -21,7 +21,7 @@ function ml_duplicate($id){
     $terms=wp_get_object_terms($id,WBC_TAX,['fields'=>'ids']);
     if(!is_wp_error($terms)) wp_set_object_terms($new,array_map('intval',$terms),WBC_TAX);
     foreach(get_post_meta($id) as $key=>$values){
-        if(!preg_match('/^(?:_thumbnail_id$|_?wbc_(?:maker|origin|gallery|clip|video_url|cover|features|uses|specs|documents|summary|related)(?:_|$)|_wb_(?:group|features|uses|gallery|clip|pdf|spec)$)/',$key)) continue;
+        if(!preg_match('/^(?:_thumbnail_id$|_?wbc_(?:maker|origin|gallery|clip|video_url|cover|features|uses|specs|documents|summary|related|spec_source|certificate_mode|certificate_text)(?:_|$)|_wb_(?:group|features|uses|gallery|clip|pdf|spec)$)/',$key)) continue;
         foreach(get_post_meta($id,$key,false) as $value) add_post_meta($new,$key,wp_slash($value));
     }
     update_post_meta($new,'wbc_featured','0');

@@ -1,0 +1,15 @@
+.ml-paste-dialog{width:min(850px,88vw);max-height:85vh;border:0;border-radius:6px;padding:22px 26px;color:#173759}
+.ml-paste-dialog::backdrop{background:#102e50a6}
+.ml-paste-dialog h2{margin:0;font-size:20px}
+.ml-paste-dialog textarea{display:block;width:100%;height:52px}
+.ml-preview{max-height:48vh;overflow:auto}
+.ml-preview table{border-collapse:collapse;width:100%;font-size:14px}
+.ml-preview :is(th,td){border:1px solid #b9cadb;padding:8px;text-align:left}
+.ml-preview caption,.ml-preview th{font-weight:600;background:#edf4fc;padding:10px}
+.ml-preview thead th{background:#133958;color:white}
+.ml-preview table+table{margin-top:18px}
+.ml-paste-dialog button{margin-right:6px}
+@media(max-width:782px){.editor-header__toolbar .ml-paste-button{font-size:12px;line-height:1.2;white-space:normal;padding:3px;max-width:86px}}
+
+.editor-header__toolbar .ml-fields-button{margin-left:6px}
+@media(max-width:1000px){.editor-header__toolbar .ml-fields-button{display:none}}
