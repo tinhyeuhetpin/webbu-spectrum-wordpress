@@ -28,3 +28,24 @@ document.querySelectorAll('.ml-abstract').forEach(box=>{
  measure()
  if(window.ResizeObserver)new ResizeObserver(measure).observe(box)
 })
+
+if(window.ResizeObserver){
+ const observe=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+   const box=target.closest('.ml-scroll')
+   if(!box)continue
+   const wide=box.scrollWidth>box.clientWidth+1
+   box.tabIndex=wide?0:-1
+   let note=box.previousElementSibling
+   if(!note?.classList.contains('ml-swipe')){
+    if(!wide)continue
+    note=document.createElement('span')
+    note.className='ml-swipe'
+    note.textContent=document.documentElement.lang.startsWith('ko')?'좌우로 밀어 표 전체를 확인하세요.':'Vuốt ngang để xem đầy đủ bảng.'
+    box.before(note)
+   }
+   note.hidden=!wide
+  }
+ })
+ document.querySelectorAll('.ml-product .ml-copy table').forEach(t=>{observe.observe(t);observe.observe(t.parentElement)})
+}
