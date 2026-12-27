@@ -1,6 +1,6 @@
 /*
 Theme Name: MaxLab Spectrum
-Version: 2.4.0
+Version: 2.5.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 */
@@ -28,7 +28,7 @@ svg{vertical-align:middle;flex:none}
 .bar .row>span{flex:1;min-width:0}
 .bar .drop button{white-space:nowrap}
 .bar-off{display:none}
-@media(min-width:851px){.mobile-language{display:none}}
+
 @media(max-width:850px){.bar-mobile-off{display:none}.bar .row>span{flex-basis:45%}.bar .row>a{order:2;font-size:11px;gap:4px}}
 .single-wb_news main article{margin:20px auto 0;max-width:850px}
 
@@ -202,3 +202,24 @@ nav a[aria-current]{color:var(--blue)}
 .ml-scroll :is(th,td){text-align:left;border:1px solid var(--line);padding:12px 16px;min-width:9em;vertical-align:top;overflow-wrap:anywhere}
 .ml-scroll th{color:white;background:var(--navy)}
 .ml-scroll tbody tr:nth-child(even){background:var(--gray)}
+
+.ml-languages{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;font-size:14px;font-weight:600;max-width:100%}
+header>.ml-languages{padding-inline:max(4.5%,(100% - 1280px)/2);border-bottom:1px solid var(--line)}
+.ml-languages .ml-label{margin:0 7px 0 0}
+.ml-languages>a,.ml-languages>[aria-disabled]{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 5px;margin:0;border-radius:4px}
+.ml-languages img{border-radius:2px;box-shadow:0 0 0 1px #102f5755}
+.ml-languages [aria-current] img{outline:2px solid currentColor;outline-offset:2px}
+.ml-languages>a:hover{background:#84bfe638;color:inherit}
+.ml-languages .drop [aria-current]{background:var(--gray);font-weight:bold}
+.ml-languages>[aria-disabled]{position:relative;cursor:not-allowed}
+.ml-languages>[aria-disabled] img{filter:grayscale(1);opacity:.65}
+.ml-languages>[aria-disabled]:after{content:'';position:absolute;width:32px;height:2px;transform:rotate(-34deg);background:#b42b20;box-shadow:0 0 0 1px white}
+@media(max-width:850px){
+.ml-languages>a,.ml-languages>[aria-disabled]{min-width:44px;min-height:44px}
+.bar .row>span{flex-basis:110px}
+}
+@media(max-width:540px){
+.bar .row>span{display:none}
+.bar .ml-languages{width:100%;justify-content:center}
+.bar .row{justify-content:center;column-gap:10px;padding-bottom:4px}
+}

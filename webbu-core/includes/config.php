@@ -75,6 +75,13 @@ function ml_config_plan($data){
     $diff=[];
     foreach(ml_config_schema() as $scope=>$fields){
         $values=$data['fields'][$scope]??null;
+        // Older 2.3 snapshots predate the five switcher controls.
+        if($scope==='global' && is_array($values)){
+            foreach(['enabled','mode','label','show_label','size'] as $suffix){
+                $name='wbc_language_'.$suffix;
+                if(!array_key_exists($name,$values)) $values[$name]=$current['fields'][$scope][$name];
+            }
+        }
         if(!is_array($values) || array_diff_key($values,$fields) || array_diff_key($fields,$values)) throw new RuntimeException('Danh sách trường không khớp.');
         foreach($values as $key=>$value){
             $clean=ml_config_validate($value,$fields[$key],$scope);

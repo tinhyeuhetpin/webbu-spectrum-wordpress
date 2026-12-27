@@ -1,8 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 add_action('wp_enqueue_scripts',function(){
-    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.4.0','(min-width:851px)');
-    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.4.0',true);
+    wp_enqueue_style('wb-font',get_theme_file_uri('assets/'.wb_lang().'.css'),[],'2.5.0','(min-width:851px)');
+    wp_enqueue_script('wb-ui',get_theme_file_uri('assets/ui.js'),[],'2.5.0',true);
 });
 add_action('wp',function(){
     if(defined('WPSEO_VERSION')||defined('RANK_MATH_VERSION')||defined('AIOSEO_VERSION')||defined('SEOPRESS_VERSION')) return;
@@ -15,7 +15,6 @@ add_action('wp',function(){
 
         $url=get_permalink(get_queried_object_id());
         foreach(['group','wb_p'] as $k) if(!empty($_GET[$k]) && is_string($_GET[$k])) $url=add_query_arg($k,sanitize_key($_GET[$k]),$url);
-        if(!wb_poly()) foreach(['vi','ko'] as $l) echo '<link rel="alternate" hreflang="'.$l.'" href="'.esc_url(add_query_arg('wb_lang',$l,$url)).'">';
         echo '<link rel="canonical" href="'.esc_url(wb_poly()?$url:add_query_arg('wb_lang',wb_lang(),$url)).'">';
     });
 });

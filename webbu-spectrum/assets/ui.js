@@ -1,4 +1,4 @@
-const controls=document.querySelectorAll('.bar button[aria-expanded],header button[aria-expanded]')
+const controls=document.querySelectorAll('.ml-languages button[aria-expanded],header button[aria-expanded]')
 function expand(button,open){
  button.setAttribute('aria-expanded',String(open))
  if(button.classList.contains('toggle'))button.nextElementSibling.classList.toggle('open',open)

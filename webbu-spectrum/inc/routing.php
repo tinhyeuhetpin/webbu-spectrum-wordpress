@@ -26,7 +26,8 @@ function wb_target($lang,$id=0,$term=0){
     return get_permalink($other);
 }
 function wb_switch($lang){
-    if(!wb_poly()) return add_query_arg('wb_lang',$lang);
+    if(!wb_poly()) return false;
+    if(is_front_page()) return wb_target($lang,get_queried_object_id())?pll_home_url($lang):false;
     $url=wb_target($lang,is_singular()?get_queried_object_id():0,is_tax(WBC_TAX)?get_queried_object_id():0);
     if(!$url) return false;
     foreach(['find','wb_p','group'] as $key){
@@ -43,11 +44,33 @@ function wb_switch($lang){
     return $url;
 }
 function wb_switcher(){
+    if(!wb_get('language_enabled',1) || !wb_poly()) return;
+    $mode=wb_get('language_mode','flags');
+    $dropdown=$mode==='dropdown';
+    $size=['small'=>24,'large'=>36][wb_get('language_size')]??30;
+    $label=wb_get('language_label')?:'Ngôn ngữ / 언어:';
+    echo '<div class="ml-languages" role="navigation" aria-label="'.esc_attr($label).'">';
+    if(wb_get('language_show_label',1)) echo '<span class="ml-label">'.esc_html($label).'</span>';
+    if($dropdown){
+        echo '<div class="drop"><button aria-expanded="false">'.wb_t('Tiếng Việt','한국어');
+        wb_icon('down');
+        echo '</button><div hidden>';
+    }
     foreach(['vi'=>'Tiếng Việt','ko'=>'한국어'] as $l=>$name){
         $url=wb_switch($l);
-        if(!$url) echo '<span lang="'.$l.'" aria-disabled="true">'.$name.' · '.wb_t('Chưa có bản dịch','번역 없음').'</span>';
-        else echo '<a lang="'.$l.'" aria-current="'.(wb_lang()===$l?'true':'false').'" href="'.esc_url($url).'">'.$name.'</a>';
+        $hint=$name.($url?'':' · '.wb_t('Chưa có bản dịch','번역 없음'));
+        $attrs=' lang="'.$l.'" title="'.esc_attr($hint).'" aria-label="'.esc_attr($hint).'"';
+        if($url) echo '<a'.$attrs.' hreflang="'.$l.'"'.(wb_lang()===$l?' aria-current="page"':'').' href="'.esc_url($url).'">';
+        else echo '<span role="link" aria-disabled="true"'.$attrs.'>';
+        if(!$dropdown){
+            $flag=$l==='vi'?'vn':'kr';
+            echo '<img src="'.esc_url(get_theme_file_uri('assets/images/flags/'.$flag.'.svg')).'" width="'.$size.'" height="'.($size*2/3).'" alt="">';
+        }
+        if($mode==='names'||$dropdown) echo esc_html($name);
+        echo $url?'</a>':'</span>';
     }
+    if($dropdown) echo '</div></div>';
+    echo '</div>';
 }
 add_action('template_redirect',function(){
     if(!wb_poly()||is_admin()||!in_array($_SERVER['REQUEST_METHOD']??'',['GET','HEAD'],true)) return;

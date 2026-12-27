@@ -86,3 +86,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-006 · Rà 19 URL công khai, 756 phép đo bố cục local, xem ảnh trước và sau. Lighthouse 99 desktop, 94 mobile. LCP mobile 2503 ms cần đo lại trên staging.
 
 - 27/12/2026 · WB-007A · Xác nhận mốc Git và truy vấn danh sách, kiểm tra trang công khai và nháp nhân bản trong mã. Lint PHP đạt.
+
+- 27/12/2026 · WB-007A · 01 · Hai SVG nội bộ, 5 tùy chọn Topbar và tương thích JSON cũ. Chrome 9 tuyến × 13 chiều rộng, liên kết dịch 200 kể cả nhóm lọc. PHP và JS hợp lệ.
