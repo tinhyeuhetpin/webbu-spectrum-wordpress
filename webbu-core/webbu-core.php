@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name: MaxLab Core
- * Version: 2.3.0
+ * Version: 2.5.0
  * Requires PHP: 7.4
  * Requires at least: 6.2
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
 define('WBC_BRAND','MaxLab');
-define('WBC_PLUGIN_VERSION','2.3.0');
+define('WBC_PLUGIN_VERSION','2.5.0');
 define('WBC_VERSION','2.1.0'); // Existing data schema.
 define('WBC_TAX','wb_product_category');
 function wbc_acf(){
@@ -65,3 +65,4 @@ if(is_admin()) require_once __DIR__.'/includes/transfers.php';
 
 require_once __DIR__.'/includes/stats.php';
 if(is_admin()) require_once __DIR__.'/includes/check.php';
+require_once __DIR__.'/includes/order.php';

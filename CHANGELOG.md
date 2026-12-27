@@ -84,3 +84,15 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-006 · Cài ZIP sạch với Core 2.3, nhập hai lượt, 19 cặp nội dung và 6 cặp nhóm. Nâng từ 2.3 giữ nguyên mã kiểm tra dữ liệu.
 
 - 27/12/2026 · WB-006 · Rà 19 URL công khai, 756 phép đo bố cục local, xem ảnh trước và sau. Lighthouse 99 desktop, 94 mobile. LCP mobile 2503 ms cần đo lại trên staging.
+
+- 27/12/2026 · WB-007A · Xác nhận mốc Git và truy vấn danh sách, kiểm tra trang công khai và nháp nhân bản trong mã. Lint PHP đạt.
+
+- 27/12/2026 · WB-007A · 01 · Hai SVG nội bộ, 5 tùy chọn Topbar và tương thích JSON cũ. Chrome 9 tuyến × 13 chiều rộng, liên kết dịch 200 kể cả nhóm lọc. PHP và JS hợp lệ.
+
+- 27/12/2026 · WB-007A · Sắp xếp bằng kéo thả, nút và số vị trí. Đã đối chiếu hai trang, lọc XRF, khôi phục, nháp, đồng bộ và lưu 500 sản phẩm trên SQLite.
+
+- 27/12/2026 · WB-007A · Cài sạch, nhập hai lượt và nâng cấp ZIP đạt. Kiểm tra 13 chiều rộng, 9 tuyến, 4 trang Lighthouse và bộ kiểm tra thứ tự CLI.
+
+- 27/12/2026 · WB-007A · Đối chiếu hướng dẫn cờ, đồng bộ, nâng cấp và khôi phục với màn hình và hai ZIP đã thử.
+
+- 27/12/2026 · WB-007A · Đóng gói hai ZIP cài đặt, mã nguồn, tài liệu và 15 ảnh. Đã kiểm tra SVG, tên thư mục và SHA-256 của 24 tệp.

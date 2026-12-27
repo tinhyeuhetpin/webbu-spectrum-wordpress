@@ -10,6 +10,13 @@ function ml_appearance(){
         'topbar_show_phone'=>ml_toggle('Hiện hotline'),'topbar_show_email'=>ml_toggle('Hiện email'),
         'topbar_text'=>'Dòng giới thiệu VI','topbar_text_ko'=>'Dòng giới thiệu KO',
         'topbar_height'=>['Chiều cao tối thiểu (px)','number',['min'=>36,'max'=>80,'default_value'=>42]]];
+    $fields+=[
+        'language_enabled'=>ml_toggle('Hiển thị lựa chọn ngôn ngữ'),
+        'language_mode'=>['Kiểu hiển thị','select',['choices'=>['flags'=>'Quốc kỳ','names'=>'Quốc kỳ và tên ngôn ngữ','dropdown'=>'Dropdown cũ'],'default_value'=>'flags']],
+        'language_show_label'=>ml_toggle('Hiển thị nhãn Ngôn ngữ / 언어:'),
+        'language_label'=>['Nội dung nhãn tùy chỉnh','text',['maxlength'=>50,'placeholder'=>'Ngôn ngữ / 언어:']],
+        'language_size'=>['Kích thước cờ','select',['choices'=>['small'=>'Nhỏ','medium'=>'Vừa','large'=>'Lớn'],'default_value'=>'medium']]
+    ];
     foreach(ml_palette() as $key=>[$label,$value]){
         $fields['topbar_'.$key]=[$label,'color_picker',['default_value'=>$value]];
     }
