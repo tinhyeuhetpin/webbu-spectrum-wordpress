@@ -74,3 +74,13 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 24/12/2026 · WB-005 · 16 · Đóng gói và kiểm tra bản sạch cùng bản nâng cấp. Phát hiện và sửa hằng phiên bản Core 2.2.0 còn sót. Kiểm tra 18 nhóm, JSON, XLSX, CSV, có và thiếu CF7 đạt.
 
 - 24/12/2026 · WB-005 · 01–16 · 192 lượt so sánh Chrome, 81 tổ hợp responsive. Lighthouse trang chủ 93 mobile và 99 desktop. LCP mobile 2.649 ms còn vượt mục tiêu. Xác minh phân loại click PDF và catalogue trên local.
+
+- 27/12/2026 · WB-006 · Đối chiếu tám trang, đo DF-1800 ở 100%, chuẩn bị 23 trường hợp local. PHP lint đạt.
+
+- 27/12/2026 · WB-006 · Tách single-wb_device.php, xử lý ACF và legacy, điều hướng, tài liệu và bảng. 23 ca local qua 14 độ rộng, Enter đổi ảnh, PDF 200, video dừng chờ bấm phát, sản phẩm khóa không lộ catalogue.
+
+- 27/12/2026 · WB-006 · Đưa CTA lên trước đoạn trích trên di động, chuẩn hóa cấp tiêu đề và giảm một request CSS. ZIP cuối đạt 23 ca Playwright, kiểm tra giá trị 0, H1 và không khôi phục dữ liệu đã xóa.
+
+- 27/12/2026 · WB-006 · Cài ZIP sạch với Core 2.3, nhập hai lượt, 19 cặp nội dung và 6 cặp nhóm. Nâng từ 2.3 giữ nguyên mã kiểm tra dữ liệu.
+
+- 27/12/2026 · WB-006 · Rà 19 URL công khai, 756 phép đo bố cục local, xem ảnh trước và sau. Lighthouse 99 desktop, 94 mobile. LCP mobile 2503 ms cần đo lại trên staging.

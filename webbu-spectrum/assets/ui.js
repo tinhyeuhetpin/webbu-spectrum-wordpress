@@ -19,7 +19,6 @@ const up=document.querySelector('.float .up')
 function scrollState(){if(up)up.hidden=scrollY<480}
 scrollState();addEventListener('scroll',scrollState,{passive:true})
 document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>document.querySelectorAll('.slide').forEach((s,i)=>{s.hidden=i!==Number(b.dataset.slide);const t=s.querySelector('template');if(!s.hidden&&t)t.replaceWith(t.content)}))
-document.querySelectorAll('.thumb').forEach(b=>b.onclick=()=>b.parentNode.firstElementChild.replaceWith(b.firstElementChild.cloneNode()))
 document.querySelectorAll('.player').forEach(b=>b.onclick=()=>{
  const y=b.dataset.youtube,el=document.createElement(y?'iframe':'video')
  el.title=b.getAttribute('aria-label')
@@ -34,3 +33,12 @@ if(consultation&&'IntersectionObserver' in window){
   document.body.classList.toggle('ml-form-visible',entry.isIntersecting)
  }).observe(consultation)
 }
+
+document.querySelectorAll('.ml-copy table,main article table').forEach(table=>{
+ if(table.closest('.ml-scroll'))return
+ const box=document.createElement('div')
+ box.className='ml-scroll'
+ box.tabIndex=0
+ table.before(box)
+ box.append(table)
+})

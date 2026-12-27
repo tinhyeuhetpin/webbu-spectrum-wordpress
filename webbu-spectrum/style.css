@@ -1,6 +1,6 @@
 /*
 Theme Name: MaxLab Spectrum
-Version: 2.3.0
+Version: 2.4.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 */
@@ -79,7 +79,7 @@ p{color:#465d70;margin:0 0 16px}
 .articles img{object-fit:cover}
 .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .split,.lead{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
-.split>img,.gallery>img{width:100%;border-radius:7px}
+.split>img{width:100%;border-radius:7px}
 .split .btn,.contact .btn{margin-top:16px}
 .solutions .split>img{order:2}
 .split h3{font-size:18px}
@@ -109,7 +109,6 @@ footer .logos{margin-bottom:20px}
 .pages>*{padding:10px}
 article,.band>img{max-width:min(100%,780px);margin:0 auto 28px;font-size:18px}
 .band>img{width:100%}
-.thumb img{width:80px}
 @media(max-width:1100px){
 .grid:not(.lead),.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pitch{width:55%}.slide:after{background:linear-gradient(90deg,#e7f6ff 30%,#e7f6ffdc 49%,transparent 69%)}
@@ -151,8 +150,6 @@ body:has(.float a){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .inquiry .logos{margin-bottom:26px}.inquiry a:not(.logos){display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.gallery>img{aspect-ratio:1.4;object-fit:contain}
-.thumb{margin-right:8px;border:1px solid var(--line)}
 .hero{text-align:center}.slide{text-align:left}.pager{padding:8px 16px;background:white;border:1px solid var(--line)}
 @media(min-width:1101px){.listing>a:first-child{grid-column:span 2;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:20px}}
 @media(max-width:650px){.float:has(.up:only-child){width:auto;background:transparent;right:6px}}
@@ -161,11 +158,6 @@ body:has(.float a){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 .slide:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,var(--shade));z-index:-1}
 .slide.right .pitch{margin-left:auto}
 .slide .pitch :is(h1,h2,p){color:var(--ink)}
-.spec{overflow:auto;margin-bottom:20px}
-.spec table{border-collapse:collapse;min-width:390px;width:100%}
-.spec td,.spec th{padding:8px;border:1px solid var(--line);text-align:left}
-.detail,.detail>div{min-width:0}
-.spec th{background:var(--gray)}
 .drop [aria-disabled]{display:block;color:#526575;padding:8px}
 .logos{gap:var(--logo-space,18px)}
 .logos img{height:var(--logo-h,46px)}
@@ -198,3 +190,15 @@ nav a[aria-current]{color:var(--blue)}
 .maxlab-form-row,.maxlab-form-row>p:only-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .maxlab-form-row>p:only-child{grid-column:1/-1}.maxlab-form br{display:none}
 @media(max-width:850px){.ml-consult,.maxlab-form-row,.maxlab-form-row>p:only-child{grid-template-columns:minmax(0,1fr)}.maxlab-form-row,.maxlab-form-row>p:only-child{gap:0}.ml-panel{padding:20px}.ml-qr{flex-wrap:wrap}.ml-qr span{flex:1 1 125px}body.ml-form-visible .float,body:has(.ml-panel:focus-within) .float{visibility:hidden}.ml-panel input:not([type=checkbox],[type=radio]),.ml-panel textarea{font-size:16px}}
+
+/* Bound pasted editor widths without changing stored content. */
+:is(.ml-copy,main article){overflow-wrap:anywhere;min-width:0;display:flow-root}
+:is(.ml-copy,main article) :is(p,div,figure,ol,ul,img,pre,iframe,h2,h3){max-width:100%!important;min-width:0!important}
+:is(.ml-copy,main article) :is(p,div,figure,ol,ul)[style]{margin-inline:0!important;white-space:normal!important}
+:is(.ml-copy,main article) :is(figure,pre){margin-inline:0;overflow:auto}
+:is(.ml-copy,main article) img{height:auto!important}
+.ml-scroll{overflow-x:auto;max-width:100%;margin:14px 0}
+.ml-scroll table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.55}
+.ml-scroll :is(th,td){text-align:left;border:1px solid var(--line);padding:12px 16px;min-width:9em;vertical-align:top;overflow-wrap:anywhere}
+.ml-scroll th{color:white;background:var(--navy)}
+.ml-scroll tbody tr:nth-child(even){background:var(--gray)}

@@ -1,3 +1,9 @@
+# WB-006 · 27/12/2026
+
+Theme 2.4.0 đã thử trên WordPress local, chưa triển khai dfaic.vn. Giữ Core 2.3.0. Xem docs/WB-006-AUDIT-REPORT.md và docs/WB-006-PERFORMANCE.md. Bước tiếp theo là duyệt trên staging với bản sao nội dung thật.
+
+---
+
 # WB-005 · 24/12/2026
 
 MaxLab Spectrum và Core 2.3.0 đã thử local trên bản sạch và nâng cấp. Đang chờ duyệt nhánh tính năng và thử staging. Chưa thay đổi dfaic.vn. Theo dõi LCP di động, cache và chuyển thư theo docs/WB-005-PERFORMANCE.md và docs/CONTACT-FORM-7.md. Các phần dưới là lịch sử.

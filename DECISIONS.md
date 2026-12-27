@@ -1,3 +1,9 @@
+# WB-006 · 27/12/2026
+
+Dùng single-wb_device.php, giữ template tin riêng. Không đổi dữ liệu hoặc thuật toán chọn tin và sản phẩm. Ưu tiên ảnh đại diện, sau đó Gallery và cuối cùng legacy khi ACF chưa có. Template ảnh phụ chỉ được kích hoạt khi chọn. Bảng cuộn riêng, không khóa tràn toàn trang. Không tự tách đoạn văn kỹ thuật.
+
+---
+
 # WB-005 · 24/12/2026
 
 Duy trì slug, field key và quan hệ Polylang. Nâng cấp theo yêu cầu của quản trị viên. CF7 quản lý gửi thư. QR tĩnh có thể thay bằng Media. Font hệ thống cho màn hình nhỏ để tránh dịch bố cục. Dùng thư viện chuẩn PHP cho bảng tính giới hạn 500 dòng để tránh dependency ngoài. JSON chỉ phục hồi trên cùng site. Thống kê tổng hợp tắt mặc định.

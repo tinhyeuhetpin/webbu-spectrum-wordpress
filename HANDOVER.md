@@ -1,3 +1,9 @@
+# WB-006 · 27/12/2026
+
+Nhánh feature/maxlab-v2.4 từ feature/maxlab-v2.3. Giao dist/v2.4.0/maxlab-spectrum-v2.4.0-install.zip. Không cập nhật Core. Đọc upgrade-guide.md, audit-report.md, test-report.md và performance-report.md. Ảnh trước và sau trên dữ liệu thử nằm trong screenshots. Không dùng ảnh thử làm nội dung sản phẩm.
+
+---
+
 # Bàn giao 2.3.0 · 24/12/2026
 
 Mở dist/v2.3.0 trên máy phát triển. Đối chiếu checksums.sha256, đọc upgrade-guide.md, test-report.md và performance-report.md. Chỉ cài hai ZIP có hậu tố install. Source ZIP dành cho lập trình viên. Không cài lại CF7 hiện có, chọn form theo tên. Bàn giao PDF và hai mẫu nhập cho người biên tập. Không đưa thư mục dist lên web.
