@@ -66,3 +66,4 @@ if(is_admin()) require_once __DIR__.'/includes/transfers.php';
 require_once __DIR__.'/includes/stats.php';
 if(is_admin()) require_once __DIR__.'/includes/check.php';
 require_once __DIR__.'/includes/order.php';
+require_once __DIR__.'/includes/paste.php';

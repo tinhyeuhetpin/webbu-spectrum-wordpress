@@ -102,3 +102,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-008 · Xác nhận câu CO/CQ VI và KO, mặc định ẩn dòng model. Đạt 19 nhóm ACF, kiểm tra danh mục, model và thẻ sản phẩm.
 
 - 27/12/2026 · WB-008 · Thử lưu CO/CQ riêng, giá trị 0, nháp nhân bản, tách mô tả VI và KO và kiểm tra JSON thiếu trường mới.
+
+- 27/12/2026 · WB-008 · Thử Gutenberg lưu nháp, xuất bản và cập nhật lại. Đối chiếu 11 hàng 24 ô, XLSX, JSON, TSV nhiều dòng, hủy, xem trước, chèn và cảnh báo dung lượng.
