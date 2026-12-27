@@ -91,14 +91,13 @@ function wb_device_docs($id){
     }
     return $docs;
 }
-function wb_device_sections($id,$body,$extra,$docs){
+function wb_device_sections($id,$body,$docs){
     $sections=[];
     $add=function($key,$label)use(&$sections){
         $html=trim(ob_get_clean());
         if($html!=='') $sections[$key]=[$label,$html];
     };
     ob_start();
-    if($extra!=='') echo '<div class="ml-original">'.nl2br(esc_html($extra)).'</div>';
     if(trim($body)!==''){
         // Preserve editor markup and attributes. The product title owns level one.
         $html=apply_filters('the_content',$body);
@@ -113,6 +112,7 @@ function wb_device_sections($id,$body,$extra,$docs){
     }
     $add('description',wb_t('Giới thiệu','제품 소개'));
     foreach(['features'=>wb_t('Đặc điểm','특징'),'uses'=>wb_t('Ứng dụng','응용'),'specs'=>wb_t('Thông số kỹ thuật','기술 사양')] as $field=>$label){
+        if($field==='specs' && in_array(wb_read('spec_source',$id),['content','off'],true)) continue;
         ob_start();
         $items=wb_device_value($id,$field,($field==='specs'?'spec':$field).wb_t('','_ko'));
         if(is_string($items) && trim($items)!=='') echo '<p>'.nl2br(esc_html($items)).'</p>';

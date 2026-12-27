@@ -77,6 +77,10 @@ function ml_config_plan($data){
         $values=$data['fields'][$scope]??null;
         // Older 2.3 snapshots predate the five switcher controls.
         if($scope==='global' && is_array($values)){
+            foreach(array_keys(ml_product_settings()) as $key){
+                $name='wbc_'.$key;
+                if(!array_key_exists($name,$values)) $values[$name]=$current['fields'][$scope][$name];
+            }
             foreach(['enabled','mode','label','show_label','size'] as $suffix){
                 $name='wbc_language_'.$suffix;
                 if(!array_key_exists($name,$values)) $values[$name]=$current['fields'][$scope][$name];

@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name: MaxLab Core
- * Version: 2.5.0
+ * Version: 2.6.0
  * Requires PHP: 7.4
  * Requires at least: 6.2
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
 define('WBC_BRAND','MaxLab');
-define('WBC_PLUGIN_VERSION','2.5.0');
+define('WBC_PLUGIN_VERSION','2.6.0');
 define('WBC_VERSION','2.1.0'); // Existing data schema.
 define('WBC_TAX','wb_product_category');
 function wbc_acf(){
@@ -50,7 +50,7 @@ function wbc_field($name,$id=false){
     return wbc_acf()?get_field('wbc_'.$name,$id):null;
 }
 function wbc_shared(){
-    return ['brand','company','brand_dark','company_dark','height','mobile_height','gap','name','short_name','phone','zalo','email','map','no_phone','no_zalo','no_email','no_up','facebook','linkedin','movie','poster','youtube','hide_demo'];
+    return array_merge(array_keys(ml_product_settings()),['brand','company','brand_dark','company_dark','height','mobile_height','gap','name','short_name','phone','zalo','email','map','no_phone','no_zalo','no_email','no_up','facebook','linkedin','movie','poster','youtube','hide_demo']);
 }
 add_action('admin_notices',function(){
     if(!current_user_can('manage_options')) return;

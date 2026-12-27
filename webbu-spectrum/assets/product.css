@@ -29,7 +29,12 @@
 .ml-copy p{margin:0 0 15px}
 .ml-copy :is(ol,ul){padding-inline-start:1.6em}
 .ml-copy li{margin-bottom:6px}
-.ml-original{margin-bottom:18px}
+.ml-certificate{display:flex;gap:9px;width:100%;color:var(--navy);font-size:16px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+.ml-certificate span{color:var(--blue)}
+.ml-abstract{width:100%;margin-top:20px}
+.ml-abstract p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.ml-abstract .ml-fold{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.ml-abstract button{background:none;color:var(--blue);font:inherit;font-weight:600;border:0;padding:6px 0;cursor:pointer}
 .ml-point{display:flex;align-items:flex-start;gap:24px;margin:12px 0}
 .ml-point>img{width:min(28%,230px);object-fit:contain}
 .ml-point>div{min-width:0}
@@ -41,7 +46,7 @@
 .ml-point{display:block}.ml-point>img{width:180px;margin-bottom:16px}
 .ml-summary{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
 .ml-summary h1,.ml-summary .ml-buttons{width:100%}
-.ml-summary p{order:1;width:100%}
+.ml-summary p{width:100%}
 .ml-summary p,.ml-copy{font-size:16px}
 .ml-summary .ml-buttons{gap:8px;margin:12px 0}
 .ml-summary .btn{font-size:14px;justify-content:center;flex:auto}

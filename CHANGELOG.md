@@ -98,3 +98,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-007A · Đóng gói hai ZIP cài đặt, mã nguồn, tài liệu và 15 ảnh. Đã kiểm tra SVG, tên thư mục và SHA-256 của 24 tệp.
 
 - 27/12/2026 · WB-008 · Kiểm tra Gutenberg trên WordPress 7.2 với bảng mẫu. Xác định nguyên nhân mất chú thích và lặp mô tả.
+
+- 27/12/2026 · WB-008 · Xác nhận câu CO/CQ VI và KO, mặc định ẩn dòng model. Đạt 19 nhóm ACF, kiểm tra danh mục, model và thẻ sản phẩm.

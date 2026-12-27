@@ -30,6 +30,17 @@ function wbc_fields($path,$definitions){
     }
     return $fields;
 }
+function ml_product_settings(){
+    $on=['default_value'=>1];
+    return [
+        'show_product_facts'=>['Hiện model, thương hiệu và xuất xứ','true_false'],
+        'show_product_certificate'=>['Hiện thông tin CO/CQ','true_false',$on],
+        'product_certificate_vi'=>['Nội dung tiếng Việt','text',['default_value'=>'Có chứng nhận xuất xứ (CO) và chất lượng (CQ) chính hãng.']],
+        'product_certificate_ko'=>['Nội dung tiếng Hàn','text',['default_value'=>'원산지증명서(CO) 및 품질증명서(CQ)가 제공됩니다.']],
+        'show_certificate_icon'=>['Hiện dấu tích','true_false',$on],
+        'show_product_summary'=>['Hiện mô tả ngắn','true_false',$on],
+    ];
+}
 function wbc_schema_fields(){
     $groups=[];
     $add=function($title,$screen,$defs)use(&$groups){
@@ -99,6 +110,7 @@ function wbc_schema_fields(){
     $add('Ngày đăng tin','options_page:wb-appearance',ml_dates());
     $add('Biểu mẫu tư vấn','options_page:wb-contact',ml_contact_fields());
     $add('Mã QR','options_page:wb-contact',ml_qr_fields());
+    $add('Thông tin chung trang chi tiết','options_page:wb-product',ml_product_settings());
     return $groups;
 }
 add_action('acf/init',function(){
@@ -113,7 +125,7 @@ add_action('acf/init',function(){
         }
         acf_add_local_field_group($group);
     }
-    foreach(['appearance'=>'Cài đặt giao diện','general'=>'Cài đặt chung','brand'=>'Logo và nhận diện','video'=>'Video','contact'=>'Liên hệ','footer'=>'Chân trang'] as $slug=>$label){
+    foreach(['product'=>'Cài đặt sản phẩm','appearance'=>'Cài đặt giao diện','general'=>'Cài đặt chung','brand'=>'Logo và nhận diện','video'=>'Video','contact'=>'Liên hệ','footer'=>'Chân trang'] as $slug=>$label){
         acf_add_options_page(['parent_slug'=>'wb','page_title'=>$label,'menu_slug'=>'wb-'.$slug,
             'post_id'=>'wbc_global','capability'=>'manage_options','redirect'=>false,'autoload'=>false,'update_button'=>'Lưu thay đổi']);
     }
