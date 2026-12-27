@@ -1,13 +1,14 @@
 $ErrorActionPreference='Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
-$out='dist/v2.3.0'
-git archive -o "$out/maxlab-spectrum-v2.3.0-source.zip" HEAD webbu-spectrum webbu-core docs tests scripts README.md AGENTS.md NOTES.md DECISIONS.md HANDOVER.md CHANGELOG.md PROJECT-STATUS.md .gitignore
+$out='dist/v2.4.0'
+git archive -o "$out/maxlab-spectrum-v2.4.0-source.zip" HEAD webbu-spectrum webbu-core docs tests scripts README.md AGENTS.md NOTES.md DECISIONS.md HANDOVER.md CHANGELOG.md PROJECT-STATUS.md .gitignore
 if($LASTEXITCODE){throw 'git archive'}
 $docs=@{
-    'UPGRADE-2.2-TO-2.3'='upgrade-guide'
-    'MAXLAB-USER-GUIDE'='admin-guide'
-    'WB-005-PERFORMANCE'='performance-report'
-    'WB-005-TEST-MATRIX'='test-report'
+    'UPGRADE-2.3-TO-2.4'='upgrade-guide'
+    'PRODUCT-CONTENT-GUIDE'='product-content-guide'
+    'WB-006-AUDIT-REPORT'='audit-report'
+    'WB-006-TEST-MATRIX'='test-report'
+    'WB-006-PERFORMANCE'='performance-report'
     'ROLLBACK-GUIDE'='rollback-guide'
 }
 foreach($name in $docs.Keys){
