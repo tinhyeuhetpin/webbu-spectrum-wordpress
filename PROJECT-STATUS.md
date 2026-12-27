@@ -1,3 +1,7 @@
+# WB-007A · 27/12/2026
+
+feature/maxlab-v2.5, Spectrum và Core 2.5.0. Đã kiểm tra local, chờ duyệt. Xem docs/WB-007A-TEST-MATRIX.md và docs/WB-007A-PERFORMANCE.md.
+
 # WB-006 · 27/12/2026
 
 Theme 2.4.0 đã thử trên WordPress local, chưa triển khai dfaic.vn. Giữ Core 2.3.0. Xem docs/WB-006-AUDIT-REPORT.md và docs/WB-006-PERFORMANCE.md. Bước tiếp theo là duyệt trên staging với bản sao nội dung thật.

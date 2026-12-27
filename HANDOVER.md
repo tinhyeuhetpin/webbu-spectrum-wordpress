@@ -1,3 +1,7 @@
+# WB-007A · 27/12/2026
+
+Giao hai ZIP install trong dist/v2.5.0, cài Core trước theme. Đọc upgrade-guide.md và rollback-guide.md trong gói. Chưa thay production.
+
 # WB-006 · 27/12/2026
 
 Nhánh feature/maxlab-v2.4 từ feature/maxlab-v2.3. Giao dist/v2.4.0/maxlab-spectrum-v2.4.0-install.zip. Không cập nhật Core. Đọc upgrade-guide.md, audit-report.md, test-report.md và performance-report.md. Ảnh trước và sau trên dữ liệu thử nằm trong screenshots. Không dùng ảnh thử làm nội dung sản phẩm.

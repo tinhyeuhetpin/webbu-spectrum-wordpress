@@ -1,3 +1,7 @@
+# WB-007A · 27/12/2026
+
+Hai SVG nội bộ. Dùng menu_order với một thứ tự mỗi ngôn ngữ, giữ ô bị lọc và vị trí không có bản dịch. Không chạy chuyển đổi khi kích hoạt. Xem docs/WB-007A-IMPLEMENTATION.md.
+
 # WB-006 · 27/12/2026
 
 Dùng single-wb_device.php, giữ template tin riêng. Không đổi dữ liệu hoặc thuật toán chọn tin và sản phẩm. Ưu tiên ảnh đại diện, sau đó Gallery và cuối cùng legacy khi ACF chưa có. Template ảnh phụ chỉ được kích hoạt khi chọn. Bảng cuộn riêng, không khóa tràn toàn trang. Không tự tách đoạn văn kỹ thuật.

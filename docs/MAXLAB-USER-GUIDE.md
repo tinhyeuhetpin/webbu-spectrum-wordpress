@@ -1,3 +1,7 @@
+# MaxLab 2.5
+
+Vào MaxLab → Cài đặt giao diện → Topbar để [chọn kiểu cờ](LANGUAGE-SWITCHER-GUIDE.md). Vào MaxLab → Sắp xếp sản phẩm để [kéo thả, đồng bộ và khôi phục](PRODUCT-ORDER-GUIDE.md).
+
 # Hướng dẫn sử dụng MaxLab 2.3
 
 ## Bắt đầu với MaxLab

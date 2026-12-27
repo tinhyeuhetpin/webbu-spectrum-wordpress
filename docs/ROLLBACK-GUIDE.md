@@ -1,3 +1,7 @@
+# Từ 2.5.0 về 2.4.0
+
+Sao lưu hiện trạng. Nếu chỉ sai thứ tự, dùng nút khôi phục trong MaxLab → Sắp xếp sản phẩm trước khi hạ Core. Nếu cần hạ mã, thay theme bằng Spectrum 2.4.0 rồi plugin bằng Core 2.3.0. Hạ mã không đảo menu_order đã lưu. Đối chiếu bản sao nếu cần khôi phục nhiều lần thay đổi. Không ghi đè dữ liệu mới. Kiểm tra lại VI và KO, cache và liên kết.
+
 # Từ 2.4.0 về 2.3.0
 
 Nếu phát sinh lỗi trên staging, lưu hiện trạng, thay theme bằng maxlab-spectrum-v2.3.0-install.zip đã sao lưu, xóa cache và kiểm tra giao diện VI, KO. Giữ nguyên Core và database. Không chạy hoàn tác dữ liệu 2.3 cho lần thay theme này.

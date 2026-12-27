@@ -92,3 +92,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-007A · Sắp xếp bằng kéo thả, nút và số vị trí. Đã đối chiếu hai trang, lọc XRF, khôi phục, nháp, đồng bộ và lưu 500 sản phẩm trên SQLite.
 
 - 27/12/2026 · WB-007A · Cài sạch, nhập hai lượt và nâng cấp ZIP đạt. Kiểm tra 13 chiều rộng, 9 tuyến, 4 trang Lighthouse và bộ kiểm tra thứ tự CLI.
+
+- 27/12/2026 · WB-007A · Đối chiếu hướng dẫn cờ, đồng bộ, nâng cấp và khôi phục với màn hình và hai ZIP đã thử.
