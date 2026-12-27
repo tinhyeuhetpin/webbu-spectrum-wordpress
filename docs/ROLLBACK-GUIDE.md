@@ -1,3 +1,9 @@
+# Từ 2.4.0 về 2.3.0
+
+Nếu phát sinh lỗi trên staging, lưu hiện trạng, thay theme bằng maxlab-spectrum-v2.3.0-install.zip đã sao lưu, xóa cache và kiểm tra giao diện VI, KO. Giữ nguyên Core và database. Không chạy hoàn tác dữ liệu 2.3 cho lần thay theme này.
+
+---
+
 # Hoàn tác 2.3.0 về 2.2
 
 1. Ngừng sửa nội dung và lưu bản sao hiện tại. Trước khi hạ phiên bản, vào MaxLab → Công cụ nâng cấp, xác nhận và chọn Hoàn tác 2.3. Xem báo cáo mục bỏ qua nếu đã chỉnh tay. Đối chiếu nhãn và thông tin liên hệ. Thao tác này chỉ xử lý những giá trị được công cụ ghi.

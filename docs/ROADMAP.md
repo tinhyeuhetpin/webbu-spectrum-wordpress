@@ -1,3 +1,9 @@
+# Sau WB-006
+
+Đề nghị chủ dự án duyệt thử trên staging có dữ liệu thật. Rà lại đoạn tiếng Anh và độ rộng nền ảnh DF-1800 với người phụ trách kỹ thuật. Nếu cần, bổ sung cảnh báo nội dung dài trong quản trị và đo hiệu năng thực địa. Chưa áp dụng tự động sửa dữ liệu.
+
+---
+
 # Sau WB-005 · 24/12/2026
 
 - Đo lại LCP mobile trên staging gần hosting, kiểm tra cache HTML khách và nén truyền tải. Thu thập tương tác thực trước khi đánh giá INP.

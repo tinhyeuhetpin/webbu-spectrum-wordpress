@@ -1,0 +1,9 @@
+# Nhập sản phẩm MaxLab 2.4
+
+1. Vào MaxLab → Sản phẩm, mở đúng ngôn ngữ. Dùng tên nhận diện máy làm tiêu đề. Trang đã có H1 nên nội dung bắt đầu bằng H2. Model là mã chính thức. Nếu model giống hệt tên, giao diện chỉ in tên một lần.
+2. Chọn danh mục, thương hiệu và xuất xứ đã kiểm chứng. Viết mô tả ngắn bằng 2–3 câu, khoảng 40–50 từ. Nếu bỏ trống, theme ưu tiên trích dẫn WordPress rồi mới lấy từ nội dung. Mô tả quá dài có liên kết Xem đầy đủ.
+3. Viết phần chi tiết trong trình soạn thảo WordPress. Khi dán từ Word hoặc website, chọn dán văn bản thuần rồi dùng các khối Đoạn, Tiêu đề H2, Danh sách, Bảng và Hình ảnh của Gutenberg để phục hồi cấu trúc. Xóa chiều rộng và lề cố định. So lại các dấu thập phân, đơn vị và công thức với tài liệu gốc. Không dán lại toàn bộ nội dung vào mô tả ngắn.
+4. Tại Ảnh đại diện, chọn ảnh rõ, đủ thân máy, nền sáng, khoảng 1200 × 900 px hoặc 900 × 1200 px cho máy đứng. Giảm viền trắng thừa trước khi tải lên, giữ bản gốc riêng. Nhập văn bản thay thế. Thêm các góc chụp khác trong Gallery rồi kéo để sắp xếp. Ảnh đầu tiên hợp lệ thay ảnh đại diện nếu thiếu.
+5. Thêm từng đặc điểm và ứng dụng vào một dòng riêng. Có thể thêm ảnh, tên và diễn giải. Với thông số, nhập nhóm, tên, giá trị, đơn vị và ghi chú theo bản kỹ thuật. Để trống khi không áp dụng. Số 0 là dữ liệu hợp lệ. Bảng sẽ ẩn cột hoàn toàn trống.
+6. Trong Tài liệu, chọn loại Catalogue để tạo nút tải trên đầu trang, chọn PDF từ Thư viện hoặc URL HTTPS đầy đủ. Kiểm tra quyền truy cập tệp khi đăng xuất. Mật khẩu bài viết không bảo vệ đường dẫn Media đã chia sẻ. Thêm MP4 hoặc YouTube và ảnh poster. Chọn sản phẩm liên quan đã xuất bản cùng ngôn ngữ.
+7. Lưu nháp và xem trước trên laptop, điện thoại. Đổi ảnh bằng Tab và Enter, thử các liên kết điều hướng, cuộn ngang trong bảng. Dùng dấu cộng KO của bản VI để tạo bản dịch hoặc bút chì để sửa. Kiểm tra lại nhóm, ảnh, thông số và tài liệu từng bản trước khi đăng.

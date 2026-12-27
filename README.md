@@ -1,3 +1,9 @@
+# MaxLab Spectrum 2.4.0
+
+WB-006 cập nhật riêng theme, giữ Core 2.3.0. Đọc [hướng dẫn nâng cấp](docs/UPGRADE-2.3-TO-2.4.md), [nhập sản phẩm](docs/PRODUCT-CONTENT-GUIDE.md) và [kiểm thử](docs/WB-006-TEST-MATRIX.md). Chạy scripts/package.ps1 rồi scripts/deliver.ps1 trên cây đã commit để đóng gói. Các mốc cũ lưu phía dưới.
+
+---
+
 # MaxLab Spectrum 2.3.0
 
 Bản đề nghị WB-005 trên feature/maxlab-v2.3. Cập nhật cả theme và Core. Đọc [nâng cấp](docs/UPGRADE-2.2-TO-2.3.md), [hướng dẫn nhân viên](docs/MAXLAB-USER-GUIDE.md), [kiểm thử](docs/WB-005-TEST-MATRIX.md) và [hiệu năng](docs/WB-005-PERFORMANCE.md). Không đưa plugin thương mại hoặc dữ liệu website vào kho. Tài liệu bên dưới ghi lại mốc cũ.
