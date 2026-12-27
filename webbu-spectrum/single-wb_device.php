@@ -18,10 +18,10 @@ $model=wb_device_text(wb_device_value($id,'model','model'));
 $source=wb_device_text(wb_read('summary',$id));
 if($source==='') $source=trim(get_post_field('post_excerpt',$id,'raw'));
 $plain=wp_strip_all_tags(strip_shortcodes($source!==''?$source:$body));
-$plain=preg_replace('/\[[^\]\r\n]+\]/u','',$plain);
-$short=wp_trim_words($plain,48,'…');
+$short=wp_trim_words($plain,44,'…');
+if($source==='' && $short===$plain && strpos($plain,'. ')!==false) $short=explode('. ',$plain,2)[0].'.';
 if(mb_strlen($short)>360) $short=mb_substr($short,0,355).'…';
-$extended=mb_strlen($plain)>mb_strlen($short) || mb_substr($short,-1)==='…';
+$extended=mb_substr($short,-1)==='…' && $short!==$plain;
 $docs=wb_device_docs($id);
 $sections=wb_device_sections($id,$body,$extended && trim($body)!==$source?$source:'',$docs);
 ?>
@@ -35,7 +35,7 @@ $sections=wb_device_sections($id,$body,$extended && trim($body)!==$source?$sourc
 <?php foreach(['Model'=>strcasecmp(trim($title),$model)?$model:'',wb_t('Thương hiệu','브랜드')=>wb_read('maker',$id),wb_t('Xuất xứ','원산지')=>wb_read('origin',$id)] as $label=>$v){
     if(wb_device_text($v)!=='') echo '<div class="ml-fact">'.esc_html($label).' <strong>'.esc_html($v).'</strong></div>';
 }?>
-<?php if($short!=='' && ($source!==''||$extended)):?>
+<?php if($short!==''):?>
 <p><?=esc_html($short)?> <?php if($extended && isset($sections['description'])):?><a href="#product-description"><?=wb_t('Xem đầy đủ','더 보기')?></a><?php endif;?></p>
 <?php endif;?>
 <div class="ml-buttons"><?php wb_cta();

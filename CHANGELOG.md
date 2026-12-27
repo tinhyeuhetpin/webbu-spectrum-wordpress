@@ -78,3 +78,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-006 · Đối chiếu tám trang, đo DF-1800 ở 100%, chuẩn bị 23 trường hợp local. PHP lint đạt.
 
 - 27/12/2026 · WB-006 · Tách single-wb_device.php, xử lý ACF và legacy, điều hướng, tài liệu và bảng. 23 ca local qua 14 độ rộng, Enter đổi ảnh, PDF 200, video dừng chờ bấm phát, sản phẩm khóa không lộ catalogue.
+
+- 27/12/2026 · WB-006 · Đưa CTA lên trước đoạn trích trên di động, chuẩn hóa cấp tiêu đề và giảm một request CSS. ZIP cuối đạt 23 ca Playwright, kiểm tra giá trị 0, H1 và không khôi phục dữ liệu đã xóa.

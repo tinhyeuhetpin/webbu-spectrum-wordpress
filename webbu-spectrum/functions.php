@@ -8,7 +8,9 @@ add_action('after_setup_theme', function(){
 add_action('wp_enqueue_scripts', function(){
     wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.4.0');
     if(is_singular('wb_device')){
-        wp_enqueue_style('ml-product',get_theme_file_uri('assets/product.css'),['spectrum'],'2.4.0');
+        // Keep this small, above-the-fold stylesheet off the critical request chain.
+        $css=get_theme_file_path('assets/product.css');
+        if(is_readable($css)) wp_add_inline_style('spectrum',file_get_contents($css));
         wp_enqueue_script('ml-product',get_theme_file_uri('assets/product.js'),[],'2.4.0',true);
     }
 });

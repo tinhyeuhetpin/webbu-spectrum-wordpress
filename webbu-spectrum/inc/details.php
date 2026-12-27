@@ -80,12 +80,12 @@ function wb_device_specs($rows){
 }
 function wb_device_docs($id){
     $rows=wb_device_value($id,'documents','pdf');
-    if(is_string($rows)) $rows=[['kind'=>'catalogue','url'=>$rows]];
+    if(is_scalar($rows) && $rows) $rows=[['kind'=>'catalogue',(is_numeric($rows)?'pdf':'url')=>$rows]];
     $docs=[];
     foreach(wb_device_rows($rows,['pdf','url','kind','title','language','body']) as $row){
         $file=absint($row['pdf']);
         $url=$file && get_post_mime_type($file)==='application/pdf'?wp_get_attachment_url($file):$row['url'];
-        if(!$url || !preg_match('~^https?://~i',$url) || !wp_parse_url($url,PHP_URL_HOST) || !esc_url($url)) continue;
+        if(!$url || !preg_match('~^https?://~i',$url) || !wp_parse_url($url,PHP_URL_HOST) || preg_match('/\s/',$url) || !esc_url($url)) continue;
         $row['url']=$url;
         $docs[]=$row;
     }
@@ -99,7 +99,18 @@ function wb_device_sections($id,$body,$extra,$docs){
     };
     ob_start();
     if($extra!=='') echo '<div class="ml-original">'.nl2br(esc_html($extra)).'</div>';
-    if(trim($body)!=='') echo apply_filters('the_content',$body);
+    if(trim($body)!==''){
+        // Preserve editor markup and attributes. The product title owns level one.
+        $html=apply_filters('the_content',$body);
+        if(stripos($html,'<h1')!==false){
+            $tokens=wp_html_split($html);
+            foreach($tokens as $i=>$token){
+                if($i%2 && preg_match('~^</?h1(?=[\s>])~i',$token)) $tokens[$i]=substr_replace($token,'2',($token[1]==='/'?3:2),1);
+            }
+            $html=implode('',$tokens);
+        }
+        echo $html;
+    }
     $add('description',wb_t('Giới thiệu','제품 소개'));
     foreach(['features'=>wb_t('Đặc điểm','특징'),'uses'=>wb_t('Ứng dụng','응용'),'specs'=>wb_t('Thông số kỹ thuật','기술 사양')] as $field=>$label){
         ob_start();
