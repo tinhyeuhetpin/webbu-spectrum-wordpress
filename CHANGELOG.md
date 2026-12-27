@@ -76,3 +76,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 24/12/2026 · WB-005 · 01–16 · 192 lượt so sánh Chrome, 81 tổ hợp responsive. Lighthouse trang chủ 93 mobile và 99 desktop. LCP mobile 2.649 ms còn vượt mục tiêu. Xác minh phân loại click PDF và catalogue trên local.
 
 - 27/12/2026 · WB-006 · Đối chiếu tám trang, đo DF-1800 ở 100%, chuẩn bị 23 trường hợp local. PHP lint đạt.
+
+- 27/12/2026 · WB-006 · Tách single-wb_device.php, xử lý ACF và legacy, điều hướng, tài liệu và bảng. 23 ca local qua 14 độ rộng, Enter đổi ảnh, PDF 200, video dừng chờ bấm phát, sản phẩm khóa không lộ catalogue.

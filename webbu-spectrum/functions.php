@@ -6,7 +6,11 @@ add_action('after_setup_theme', function(){
     add_theme_support('responsive-embeds');
 });
 add_action('wp_enqueue_scripts', function(){
-    wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.3.0');
+    wp_enqueue_style('spectrum',get_stylesheet_uri(),[],'2.4.0');
+    if(is_singular('wb_device')){
+        wp_enqueue_style('ml-product',get_theme_file_uri('assets/product.css'),['spectrum'],'2.4.0');
+        wp_enqueue_script('ml-product',get_theme_file_uri('assets/product.js'),[],'2.4.0',true);
+    }
 });
 function wb_lang(){
     if(wb_poly()) return pll_current_language()==='ko'?'ko':'vi';
