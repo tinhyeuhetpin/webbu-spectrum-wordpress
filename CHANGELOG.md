@@ -88,3 +88,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-007A · Xác nhận mốc Git và truy vấn danh sách, kiểm tra trang công khai và nháp nhân bản trong mã. Lint PHP đạt.
 
 - 27/12/2026 · WB-007A · 01 · Hai SVG nội bộ, 5 tùy chọn Topbar và tương thích JSON cũ. Chrome 9 tuyến × 13 chiều rộng, liên kết dịch 200 kể cả nhóm lọc. PHP và JS hợp lệ.
+
+- 27/12/2026 · WB-007A · Sắp xếp bằng kéo thả, nút và số vị trí. Đã đối chiếu hai trang, lọc XRF, khôi phục, nháp, đồng bộ và lưu 500 sản phẩm trên SQLite.
