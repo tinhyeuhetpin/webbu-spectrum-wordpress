@@ -100,3 +100,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-008 · Kiểm tra Gutenberg trên WordPress 7.2 với bảng mẫu. Xác định nguyên nhân mất chú thích và lặp mô tả.
 
 - 27/12/2026 · WB-008 · Xác nhận câu CO/CQ VI và KO, mặc định ẩn dòng model. Đạt 19 nhóm ACF, kiểm tra danh mục, model và thẻ sản phẩm.
+
+- 27/12/2026 · WB-008 · Thử lưu CO/CQ riêng, giá trị 0, nháp nhân bản, tách mô tả VI và KO và kiểm tra JSON thiếu trường mới.
