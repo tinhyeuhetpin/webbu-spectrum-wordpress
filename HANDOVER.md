@@ -1,3 +1,7 @@
+# WB-008 · 27/12/2026
+
+Bộ cài, PDF và 20 ảnh nằm trong dist/v2.6.0. Thay Core trước theme. Kiểm tra CO/CQ trước khi hiển thị trên dfaic.vn. Đọc docs/WB-008-AUDIT-REPORT.md để biết giới hạn. Chưa triển khai production.
+
 # WB-007A · 27/12/2026
 
 Giao hai ZIP install trong dist/v2.5.0, cài Core trước theme. Đọc upgrade-guide.md và rollback-guide.md trong gói. Chưa thay production.

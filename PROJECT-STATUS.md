@@ -1,3 +1,7 @@
+# WB-008 · 27/12/2026
+
+Nhánh feature/maxlab-v2.6 từ 1997581. Đã thử ZIP 2.6.0 trên WordPress 7.2 local. Xem docs/WB-008-TEST-MATRIX.md và docs/WB-008-PERFORMANCE.md. Chờ duyệt.
+
 # WB-007A · 27/12/2026
 
 feature/maxlab-v2.5, Spectrum và Core 2.5.0. Đã kiểm tra local, chờ duyệt. Xem docs/WB-007A-TEST-MATRIX.md và docs/WB-007A-PERFORMANCE.md.

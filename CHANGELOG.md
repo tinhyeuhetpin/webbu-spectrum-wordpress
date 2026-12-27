@@ -106,3 +106,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-008 · Thử Gutenberg lưu nháp, xuất bản và cập nhật lại. Đối chiếu 11 hàng 24 ô, XLSX, JSON, TSV nhiều dòng, hủy, xem trước, chèn và cảnh báo dung lượng.
 
 - 27/12/2026 · WB-008 · Kiểm tra 17 tuyến ở 15 chiều rộng. Đối chiếu ô, nội dung, ảnh gallery và vùng cuộn. Không ghi nhận tràn ngang trang.
+
+- 27/12/2026 · WB-008 · Ghi kết quả kiểm thử 25 ca, TinyMCE trực quan, 7 trang hiệu năng, 20 ảnh và PDF 6 trang đã mở kiểm tra.
