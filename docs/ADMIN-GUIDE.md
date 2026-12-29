@@ -1,3 +1,7 @@
+# MaxLab 2.6.1 · Bảng thông số
+
+Trong **MaxLab → Cài đặt sản phẩm**, ngay dưới **Hiện mô tả ngắn**, chọn **Hiện bảng thông số kỹ thuật** rồi **Lưu thay đổi**. Chọn **Ẩn** để bỏ mục tự động ACF và dữ liệu cũ trên cả VI và KO. Chọn **Hiển thị** để trở về quy tắc của từng sản phẩm. Bảng HTML dán vào nội dung là nguồn độc lập và luôn giữ nguyên.
+
 # Quản trị MaxLab 2.2.0
 
 ## Mở đúng trang

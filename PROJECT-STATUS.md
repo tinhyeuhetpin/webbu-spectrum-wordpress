@@ -1,3 +1,7 @@
+# WB-008-FIX01 · 29/12/2026
+
+Core và Spectrum 2.6.1 đã thử bằng ZIP trên WordPress local. Nhánh fix/maxlab-v2.6.1-specifications chờ duyệt. Chưa triển khai production.
+
 # WB-008 · 27/12/2026
 
 Nhánh feature/maxlab-v2.6 từ 1997581. Đã thử ZIP 2.6.0 trên WordPress 7.2 local. Xem docs/WB-008-TEST-MATRIX.md và docs/WB-008-PERFORMANCE.md. Chờ duyệt.

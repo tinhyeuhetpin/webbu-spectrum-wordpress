@@ -1,3 +1,7 @@
+# MaxLab Spectrum và Core 2.6.1
+
+[Công tắc bảng tự động](docs/WB-008-FIX01.md) · [Nâng cấp từ 2.6.0](docs/UPGRADE-2.6.0-TO-2.6.1.md) · [Kết quả kiểm thử](docs/WB-008-FIX01-TEST-MATRIX.md). Các mốc trước nằm bên dưới.
+
 # MaxLab Spectrum và Core 2.6.0
 
 [Nhập sản phẩm](docs/PRODUCT-EDITOR-GUIDE.md) · [Dán bảng](docs/SMART-TABLE-PASTE.md) · [Nâng cấp](docs/UPGRADE-2.5-TO-2.6.md) · [Kiểm thử](docs/WB-008-TEST-MATRIX.md). Các bản trước được giữ để tra cứu.
