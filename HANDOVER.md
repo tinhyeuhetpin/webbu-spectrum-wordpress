@@ -1,3 +1,7 @@
+# WB-008-FIX01 · 29/12/2026
+
+Từ feature/maxlab-v2.6 (007f1189846303faa91275f0aee0354eb32f4ec3) sang fix/maxlab-v2.6.1-specifications. Giao dist/v2.6.1, cài Core trước theme. Đọc docs/WB-008-FIX01.md và docs/WB-008-FIX01-TEST-MATRIX.md. Trước khi phát hành, kiểm tra cache HTML trên staging. Không chạy nhập mẫu. Khi thử lại hãy dùng cả sản phẩm có bảng dán và repeater, kiểm tra VI/KO và dữ liệu cũ.
+
 # WB-008 · 27/12/2026
 
 Bộ cài, PDF và 20 ảnh nằm trong dist/v2.6.0. Thay Core trước theme. Kiểm tra CO/CQ trước khi hiển thị trên dfaic.vn. Đọc docs/WB-008-AUDIT-REPORT.md để biết giới hạn. Chưa triển khai production.

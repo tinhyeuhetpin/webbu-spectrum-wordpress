@@ -1,3 +1,7 @@
+# WB-008-FIX01 · 29/12/2026
+
+Ưu tiên cờ chung trước spec_source, mặc định bật. Bỏ qua trường specs trước khi lấy dữ liệu để danh sách mục và thanh điều hướng dùng chung một nguồn. Riêng công tắc này vẫn đọc được khi chưa chuyển đổi dữ liệu. Giữ nguyên post_content.
+
 # WB-008 · 27/12/2026
 
 Giữ core/table để sửa ô bằng Gutenberg. Lọc bảng tại nguồn và khi lưu, không yêu cầu shortcode. Tách phần tóm tắt khỏi nội dung biên tập. Không suy ra loại bảng từ HTML. Đọc docs/WB-008-IMPLEMENTATION.md.

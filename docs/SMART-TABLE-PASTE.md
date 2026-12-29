@@ -1,5 +1,9 @@
 # Dán bảng từ website và bảng tính
 
+## Cập nhật 2.6.1
+
+Trong **MaxLab → Cài đặt sản phẩm**, ngay dưới **Hiện mô tả ngắn**, chọn **Hiện bảng thông số kỹ thuật** rồi **Lưu thay đổi**. Chọn **Ẩn** để bỏ mục tự động ACF và dữ liệu cũ trên cả VI và KO. Chọn **Hiển thị** để trở về quy tắc của từng sản phẩm. Bảng HTML dán vào nội dung là nguồn độc lập và luôn giữ nguyên.
+
 - Website hoặc Word, chọn toàn bộ bảng gốc gồm các ô gộp rồi Ctrl + C. Tránh chọn cả phần văn bản xung quanh. Công cụ lấy bảng trong vùng sao chép.
 - Excel hoặc Google Sheets, chọn vùng ô cần dùng rồi Ctrl + C. Nhấn Ctrl + V trong một đoạn văn riêng trong nội dung chính. Không dán qua trình soạn thảo văn bản thuần nếu cần giữ ô gộp.
 - Có thể nhấn Dán bảng thông số → Ctrl + V → Chèn vào nội dung hoặc Hủy. Chú thích chuyển thành chú thích của khối WordPress. Kiểm tra ô gộp trước khi lưu. Nhấn ô để sửa, Ctrl + Z để hoàn tác. Dùng menu khối để xóa bảng. Để thêm bảng, dán vào đoạn khác.

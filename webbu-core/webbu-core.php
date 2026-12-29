@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name: MaxLab Core
- * Version: 2.6.0
+ * Version: 2.6.1
  * Requires PHP: 7.4
  * Requires at least: 6.2
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
 define('WBC_BRAND','MaxLab');
-define('WBC_PLUGIN_VERSION','2.6.0');
+define('WBC_PLUGIN_VERSION','2.6.1');
 define('WBC_VERSION','2.1.0'); // Existing data schema.
 define('WBC_TAX','wb_product_category');
 function wbc_acf(){

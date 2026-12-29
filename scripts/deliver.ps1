@@ -1,16 +1,11 @@
 $ErrorActionPreference='Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
-$out='dist/v2.6.0'
-git archive -o "$out/maxlab-spectrum-v2.6.0-source.zip" HEAD webbu-spectrum webbu-core docs tests scripts README.md AGENTS.md NOTES.md DECISIONS.md HANDOVER.md CHANGELOG.md PROJECT-STATUS.md .gitignore
+$out='dist/v2.6.1'
+git archive -o "$out/maxlab-spectrum-v2.6.1-source.zip" HEAD webbu-spectrum webbu-core docs tests scripts README.md AGENTS.md NOTES.md DECISIONS.md HANDOVER.md CHANGELOG.md PROJECT-STATUS.md .gitignore
 if($LASTEXITCODE){throw 'git archive'}
 $docs=@{
-    'UPGRADE-2.5-TO-2.6'='upgrade-guide'
-    'PRODUCT-EDITOR-GUIDE'='product-editor-guide'
-    'WB-008-AUDIT-REPORT'='audit-report'
-    'SMART-TABLE-PASTE'='smart-table-paste-guide'
-    'WB-008-TEST-MATRIX'='test-report'
-    'WB-008-PERFORMANCE'='performance-report'
-    'ROLLBACK-GUIDE'='rollback-guide'
+    'UPGRADE-2.6.0-TO-2.6.1'='upgrade-guide'
+    'WB-008-FIX01-TEST-MATRIX'='test-report'
 }
 foreach($name in $docs.Keys){
     $text=Get-Content -LiteralPath "docs/$name.md" -Raw -Encoding utf8
