@@ -39,6 +39,10 @@ function ml_product_settings(){
         'product_certificate_ko'=>['Nội dung tiếng Hàn','text',['default_value'=>'원산지증명서(CO) 및 품질증명서(CQ)가 제공됩니다.']],
         'show_certificate_icon'=>['Hiện dấu tích','true_false',$on],
         'show_product_summary'=>['Hiện mô tả ngắn','true_false',$on],
+        'show_product_specifications'=>['Hiện bảng thông số kỹ thuật','true_false',$on+[
+            'ui_on_text'=>'Hiển thị','ui_off_text'=>'Ẩn',
+            'instructions'=>'Bật hoặc tắt bảng thông số kỹ thuật tự động trên tất cả trang chi tiết sản phẩm. Không ảnh hưởng đến bảng được chèn trực tiếp trong nội dung mô tả sản phẩm.'
+        ]],
     ];
 }
 function wbc_schema_fields(){

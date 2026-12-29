@@ -110,3 +110,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 27/12/2026 · WB-008 · Ghi kết quả kiểm thử 25 ca, TinyMCE trực quan, 7 trang hiệu năng, 20 ảnh và PDF 6 trang đã mở kiểm tra.
 
 - 27/12/2026 · WB-008 · Nâng cấp từ 2.5 bằng hai ZIP cuối, giữ nguyên mã kiểm tra nội dung, thứ tự, ngày và cấu hình. Kiểm tra SHA-256 cho 31 tệp.
+
+- 29/12/2026 · WB-008-FIX01 · Core 2.6.1 thêm Hiện bảng thông số kỹ thuật. Đã lưu, tải lại và khôi phục JSON cả 0 và 1. Bản 2.6.0 thiếu khóa mới vẫn đọc được.
