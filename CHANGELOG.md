@@ -114,3 +114,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 29/12/2026 · WB-008-FIX01 · Core 2.6.1 thêm Hiện bảng thông số kỹ thuật. Đã lưu, tải lại và khôi phục JSON cả 0 và 1. Bản 2.6.0 thiếu khóa mới vẫn đọc được.
 
 - 29/12/2026 · WB-008-FIX01 · Spectrum 2.6.1 bỏ qua specs khi tắt, giữ bảng trong nội dung và CTA. Đối chiếu VI và KO, 9 kích thước, thử cả khi thiếu schema.
+
+- 29/12/2026 · WB-008-FIX01 · Kiểm tra giá trị chưa lưu, false, true, số và chuỗi 0/1. Thử nháp nhân bản, XLSX, lưu bảng gộp trong Gutenberg và nâng cấp ZIP từ 2.6.0.
