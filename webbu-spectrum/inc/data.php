@@ -25,7 +25,8 @@ function wb_sections(){
 }
 function wb_get($key,$default=''){
     static $options;
-    if(get_option('wbc_schema') && function_exists('wbc_acf') && wbc_acf()){
+    // The global switch also controls legacy specs before a data migration.
+    if((get_option('wbc_schema') || $key==='show_product_specifications') && function_exists('wbc_acf') && wbc_acf()){
         if(!isset($options)){
             $options=[];
             foreach(array_merge(function_exists('ml_appearance')?array_keys(ml_appearance()+ml_dates()+(function_exists('ml_contact_fields')?ml_contact_fields()+ml_qr_fields():[])):[],wbc_shared(),['vi','ko','hours_vi','hours_ko','intro_vi','intro_ko']) as $name){

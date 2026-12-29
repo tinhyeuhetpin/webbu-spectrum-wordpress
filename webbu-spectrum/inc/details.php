@@ -112,7 +112,10 @@ function wb_device_sections($id,$body,$docs){
     }
     $add('description',wb_t('Giới thiệu','제품 소개'));
     foreach(['features'=>wb_t('Đặc điểm','특징'),'uses'=>wb_t('Ứng dụng','응용'),'specs'=>wb_t('Thông số kỹ thuật','기술 사양')] as $field=>$label){
-        if($field==='specs' && in_array(wb_read('spec_source',$id),['content','off'],true)) continue;
+        if($field==='specs'){
+            if(!wb_get('show_product_specifications',1)) continue;
+            if(in_array(wb_read('spec_source',$id),['content','off'],true)) continue;
+        }
         ob_start();
         $items=wb_device_value($id,$field,($field==='specs'?'spec':$field).wb_t('','_ko'));
         if(is_string($items) && trim($items)!=='') echo '<p>'.nl2br(esc_html($items)).'</p>';
