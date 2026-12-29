@@ -118,3 +118,5 @@ Tách functions.php và index.php thành inc, header, footer và front-page. B�
 - 29/12/2026 · WB-008-FIX01 · Kiểm tra giá trị chưa lưu, false, true, số và chuỗi 0/1. Thử nháp nhân bản, XLSX, lưu bảng gộp trong Gutenberg và nâng cấp ZIP từ 2.6.0.
 
 - 29/12/2026 · WB-008-FIX01 · Ghi hướng dẫn bật tắt, nâng cấp và hoàn tác, kết quả 16 ca, hiệu năng và ảnh quản trị thật. Không thay production.
+
+- 29/12/2026 · WB-008-FIX01 · Xác minh 2 ZIP cài đặt, ZIP mã nguồn, 9 ảnh, 2 tài liệu và SHA-256. Giữ thư mục webbu-core và webbu-spectrum.
